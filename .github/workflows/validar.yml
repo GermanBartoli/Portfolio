@@ -71,3 +71,13 @@ jobs:
       - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  comprobar-produccion:
+    name: Comprobar producción sin sesión
+    needs: [cloudflare, github-pages]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/comprobar-produccion.mjs
