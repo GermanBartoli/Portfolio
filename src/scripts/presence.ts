@@ -28,12 +28,24 @@ const labels: Record<string, string> = {
   dnd: 'No molestar',
   offline: 'Desconectado',
 };
+function urlMusical(valor?: string) {
+  if (!valor || !URL.canParse(valor)) return;
+  const url = new URL(valor);
+  if (url.username || url.password) return;
+  const ruta = url.pathname + url.search + url.hash;
+  if (url.origin === 'https://music.youtube.com') return 'https://music.youtube.com' + ruta;
+  if (url.origin === 'https://open.spotify.com') return 'https://open.spotify.com' + ruta;
+}
 function assetUrl(activity: Activity) {
   const image = activity.assets?.large_image;
-  if (!image) return undefined;
+  if (typeof image !== 'string' || !image) return;
   if (image.startsWith('mp:'))
     return `https://media.discordapp.net/${image.slice(3)}`;
-  if (/^https:\/\//.test(image)) return image;
+  if (URL.canParse(image)) {
+    const url = new URL(image);
+    if (url.protocol !== 'https:' || url.username || url.password) return;
+    return 'https://' + url.host + url.pathname + url.search + url.hash;
+  }
   if (activity.application_id)
     return `https://cdn.discordapp.com/app-assets/${activity.application_id}/${image}.png`;
 }
@@ -149,14 +161,10 @@ function setupPresence() {
         timer.append(text('span', '0:00'), text('span', ''));
         card.append(progress, timer);
       }
-      if (
-        activity.details_url &&
-        /^https:\/\/(music\.youtube\.com|open\.spotify\.com)\//.test(
-          activity.details_url,
-        )
-      ) {
+      const destino = urlMusical(activity.details_url);
+      if (destino) {
         const link = document.createElement('a');
-        link.href = activity.details_url;
+        link.href = destino;
         link.target = '_blank';
         link.rel = 'noreferrer';
         link.textContent = 'Escuchar ↗';
@@ -219,11 +227,13 @@ function setupPresence() {
       try {
         const message = JSON.parse(event.data);
         if (message.op === 1) {
+          const intervalo = message.d?.heartbeat_interval;
+          if (!Number.isSafeInteger(intervalo) || intervalo < 1000 || intervalo > 120000) return;
           clearInterval(heartbeat);
           heartbeat = window.setInterval(() => {
             if (socket?.readyState === WebSocket.OPEN)
               socket.send(JSON.stringify({ op: 3 }));
-          }, message.d.heartbeat_interval);
+          }, Math.max(1000, Math.min(120000, intervalo)));
           socket?.send(JSON.stringify({ op: 2, d: { subscribe_to_id: id } }));
         } else if (message.op === 0 && message.d?.discord_user)
           render(message.d);

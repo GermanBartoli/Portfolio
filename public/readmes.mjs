@@ -7,7 +7,6 @@ export function prepararReadme(html, source) {
       const codigo = section.match(/<pre\b[^>]*>[\s\S]*?<\/pre>/i)?.[0] || "";
       return `<details><summary>Ver código del diagrama</summary>${codigo}<a href="${source.html_url}">Ver diagrama en GitHub ↗</a></details>`;
     })
-    .replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, '')
     .replace(/(?<![\w-])(src|href)="([^"]*)"/g, (attribute, name, value) => {
       if (!value) return attribute;
       if (value.startsWith('#')) return `${name}="#${value.slice(1).startsWith('user-content-') ? value.slice(1) : 'user-content-' + value.slice(1)}"`;
@@ -72,6 +71,11 @@ export async function getProjectReadme(request, context) {
       if (page.status === 404) return reply({ error: 'README no disponible.' }, 404);
       if (!page.ok) throw new Error('Página pública no disponible');
       html = extraerReadmePublico(await leerLimitado(page), url);
+    }
+    // El analizador HTML nativo del Worker elimina los marcos antes de responder y cachear.
+    if (/<iframe/i.test(html)) {
+      const sinMarcos = new HTMLRewriter().on('iframe', { element: marco => marco.remove() });
+      html = await sinMarcos.transform(new Response(html)).text();
     }
     const result = new Response(JSON.stringify({ html, url }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Content-Type-Options': 'nosniff' } });
     if (cache && context) context.waitUntil(cache.put(key, result.clone()));

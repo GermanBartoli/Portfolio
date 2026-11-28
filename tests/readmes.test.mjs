@@ -8,10 +8,9 @@ test('resuelve imágenes y enlaces desde la rama y carpeta reales', () => {
   assert.match(html, /href="https:\/\/github.com\/autor\/repo\/blob\/gh-pages\/docs\/uso.md"/);
   assert.match(html, /href="https:\/\/example.com"/);
 });
-test('mantiene los índices internos de GitHub y retira marcos incrustados', () => {
-  const html = prepararReadme('<a href="#instalación">Ir</a><a id="user-content-instalación" href="#user-content-instalación">Título</a><iframe src="https://example.com"></iframe>', source);
+test('mantiene los índices internos de GitHub', () => {
+  const html = prepararReadme('<a href="#instalación">Ir</a><a id="user-content-instalación" href="#user-content-instalación">Título</a>', source);
   assert.equal((html.match(/href="#user-content-instalación"/g) || []).length, 2);
-  assert.ok(!html.includes('iframe'));
 });
 
 test('los diagramas no quedan con un indicador de carga permanente', () => {
@@ -38,7 +37,7 @@ test('consulta GitHub sin secretos y conserva enlaces e imágenes', async t => {
   });
   const response = await getProjectReadme(request());
   assert.equal(response.status, 200);
-  assert.match((await response.json()).html, /raw.githubusercontent.com/);
+  assert.ok((await response.json()).html.includes('src="https://raw.githubusercontent.com/autor/repo/gh-pages/docs/imagen.png"'));
   assert.equal(response.headers.get('Cache-Control'), 'public, max-age=300');
 });
 test('distingue README ausente de límites temporales de GitHub', async t => {
@@ -74,7 +73,7 @@ test('recupera el HTML de la página pública cuando la API limita consultas', a
   const urls = [];
   t.mock.method(globalThis, 'fetch', async url => {
     urls.push(url);
-    return String(url).includes('api.github.com') ? new Response('', {status:403}) : new Response('<article class="markdown-body entry-content"><h1>Guía actual</h1><img src="/autor/repo/raw/otra-rama/docs/vista.png"><a href="#uso">Uso</a></article>');
+    return new URL(url).origin === 'https://api.github.com' ? new Response('', {status:403}) : new Response('<article class="markdown-body entry-content"><h1>Guía actual</h1><img src="/autor/repo/raw/otra-rama/docs/vista.png"><a href="#uso">Uso</a></article>');
   });
   const response = await getProjectReadme(request());
   assert.equal(response.status, 200);
