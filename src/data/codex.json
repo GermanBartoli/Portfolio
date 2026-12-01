@@ -1,13 +1,13 @@
 {
   "source": "https://chatgpt.com/u/bartoligerman497",
   "capturedAt": "2026-12-01",
-  "lastActivityDate": "2026-11-30",
+  "lastActivityDate": "2026-12-01",
   "start": "2025-10-30",
   "count": 398,
   "stats": [
     [
       "Tokens acumulados",
-      "4.346 M"
+      "4.356,4 M"
     ],
     [
       "Máximo de tokens",
@@ -19,11 +19,11 @@
     ],
     [
       "Racha más larga",
-      "58 días"
+      "59 días"
     ],
     [
       "Racha actual",
-      "58 días"
+      "59 días"
     ]
   ],
   "plugins": [
@@ -396,6 +396,10 @@
     [
       396,
       204.609247
+    ],
+    [
+      397,
+      10.46102
     ]
   ]
 }
