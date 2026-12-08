@@ -36,7 +36,6 @@ export const projects: Project[] = [
     imageNote: 'Portada de Franco a Platino con Leona de fondo, el título del ascenso y los once participantes de Discord',
     website: 'https://franco-a-platino.pages.dev/',
     featured: true,
-    privateRepo: true,
   },
   {
     slug: 'marco-rifa',

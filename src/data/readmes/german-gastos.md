@@ -1,10 +1,21 @@
-# Germán Gastos
+<h1 align="center">Germán Gastos</h1>
 
-**Todo en su lugar. Tus gastos fijos, claros y al día, en un espacio privado.**
+<p align="center"><strong>Todo en su lugar. Tus gastos fijos, claros y al día, en un espacio privado.</strong></p>
 
-[![Repositorio](https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github)](https://github.com/GermanBartoli/german-gastos)
+<p align="center">
+  <a href="https://github.com/GermanBartoli/german-gastos/releases"><img src="https://img.shields.io/badge/versión-v0.1.32-19675b?style=flat-square" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Plataforma-Cloudflare%20D1-19675b?style=flat-square" alt="Plataforma · Cloudflare D1" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Gastos%20recurrentes-19675b?style=flat-square" alt="Función · Gastos recurrentes" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-ARS%20y%20USD-19675b?style=flat-square" alt="Función · ARS y USD" />
+  <a href="https://github.com/GermanBartoli/german-gastos"><img src="https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github" alt="Repositorio" /></a>
+</p>
 
-[Abrir en Cloudflare](https://german-gastos.bartoligerman497.workers.dev/) · [Empezar](#primeros-pasos) · [Mapa del repositorio](#mapa-del-repositorio) · [Autoría](#autoría-de-esta-documentación)
+<p align="center">
+  <a href="https://german-gastos.bartoligerman497.workers.dev/">Abrir en Cloudflare</a> ·
+  <a href="#primeros-pasos">Empezar</a> ·
+  <a href="#mapa-del-repositorio">Mapa del repositorio</a> ·
+  <a href="#autoría-de-esta-documentación">Autoría</a>
+</p>
 
 ![Vista del proyecto: Germán Gastos](/images/german-gastos.png)
 

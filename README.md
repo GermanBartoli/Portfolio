@@ -1,11 +1,25 @@
-# Germán Bartoli · Portfolio
+<p align="center"><img src="public/favicon.svg" alt="Germán Bartoli · Portfolio" width="104" /></p>
 
-**Proyectos, recorrido y actividad de desarrollo en un portfolio construido con Astro.**
+<h1 align="center">Germán Bartoli · Portfolio</h1>
 
-[![Repositorio](https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github)](https://github.com/GermanBartoli/Portfolio)
-[![Verificaciones](https://github.com/GermanBartoli/Portfolio/actions/workflows/validar.yml/badge.svg)](https://github.com/GermanBartoli/Portfolio/actions/workflows/validar.yml)
+<p align="center"><strong>Proyectos, recorrido y actividad de desarrollo en un portfolio construido con Astro.</strong></p>
 
-[Abrir en Cloudflare](https://germanbartoli.pages.dev/) · [Abrir en GitHub Pages](https://germanbartoli.github.io/Portfolio/) · [Empezar](#primeros-pasos) · [Mapa del repositorio](#mapa-del-repositorio) · [Autoría](#autoría-de-esta-documentación)
+<p align="center">
+  <a href="https://github.com/GermanBartoli/Portfolio/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/Portfolio?label=versión&amp;style=flat-square&amp;color=495f34" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Proyecto-Astro-495f34?style=flat-square" alt="Proyecto · Astro" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Cuaderno%20personal-495f34?style=flat-square" alt="Función · Cuaderno personal" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Actividad%20de%20GitHub-495f34?style=flat-square" alt="Función · Actividad de GitHub" />
+  <a href="https://github.com/GermanBartoli/Portfolio"><img src="https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github" alt="Repositorio" /></a>
+  <a href="https://github.com/GermanBartoli/Portfolio/actions/workflows/validar.yml"><img src="https://github.com/GermanBartoli/Portfolio/actions/workflows/validar.yml/badge.svg" alt="Verificaciones" /></a>
+</p>
+
+<p align="center">
+  <a href="https://germanbartoli.pages.dev/">Abrir en Cloudflare</a> ·
+  <a href="https://germanbartoli.github.io/Portfolio/">Abrir en GitHub Pages</a> ·
+  <a href="#primeros-pasos">Empezar</a> ·
+  <a href="#mapa-del-repositorio">Mapa del repositorio</a> ·
+  <a href="#autoría-de-esta-documentación">Autoría</a>
+</p>
 
 ![Vista del proyecto: Germán Bartoli · Portfolio](docs/images/vista-actual.jpg)
 
