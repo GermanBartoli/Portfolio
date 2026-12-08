@@ -3,7 +3,7 @@
 <p align="center"><strong>Todo en su lugar. Tus gastos fijos, claros y al día, en un espacio privado.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/GermanBartoli/german-gastos/releases"><img src="https://img.shields.io/badge/versión-v0.1.32-19675b?style=flat-square" alt="Última versión publicada" /></a>
+  <a href="https://github.com/GermanBartoli/german-gastos/releases"><img src="https://img.shields.io/badge/versi%C3%B3n-v0.1.32-19675b?style=flat-square" alt="Última versión publicada" /></a>
   <img src="https://img.shields.io/badge/Plataforma-Cloudflare%20D1-19675b?style=flat-square" alt="Plataforma · Cloudflare D1" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Gastos%20recurrentes-19675b?style=flat-square" alt="Función · Gastos recurrentes" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-ARS%20y%20USD-19675b?style=flat-square" alt="Función · ARS y USD" />

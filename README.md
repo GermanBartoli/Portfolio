@@ -5,7 +5,7 @@
 <p align="center"><strong>Proyectos, recorrido y actividad de desarrollo en un portfolio construido con Astro.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/GermanBartoli/Portfolio/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/Portfolio?label=versión&amp;style=flat-square&amp;color=495f34" alt="Última versión publicada" /></a>
+  <a href="https://github.com/GermanBartoli/Portfolio/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/Portfolio?label=versi%C3%B3n&amp;style=flat-square&amp;color=495f34" alt="Última versión publicada" /></a>
   <img src="https://img.shields.io/badge/Proyecto-Astro-495f34?style=flat-square" alt="Proyecto · Astro" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Cuaderno%20personal-495f34?style=flat-square" alt="Función · Cuaderno personal" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Actividad%20de%20GitHub-495f34?style=flat-square" alt="Función · Actividad de GitHub" />
