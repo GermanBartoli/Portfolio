@@ -582,12 +582,15 @@ p {
 .visual-codexpulse:hover img {
   transform: none;
 }
+.visual-germanpulsowindows,
 .visual-winger {
   background: #0b1e30;
 }
+.visual-germanpulsowindows img,
 .visual-winger img {
   object-fit: contain;
 }
+.visual-germanpulsowindows:hover img,
 .visual-winger:hover img {
   transform: none;
 }
