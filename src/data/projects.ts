@@ -287,7 +287,7 @@ export const projects: Project[] = [
     title: 'Sobre mí · Perfiles y juegos',
     category: 'Web',
     year: 2026,
-    description: 'Un recorrido por mis perfiles de juegos, mis colecciones y los videos que comparto desde Villa Allende.',
+    description: 'Un recorrido por mis perfiles de juegos, mis películas favoritas y el cuaderno retro que reúne mis fotos e historias desde Villa Allende.',
     stack: ['Astro', 'Cloudflare Pages'],
     image: '/images/sobre-mi.svg',
     imageNote: 'Perfiles, juegos y colecciones del sitio personal.',

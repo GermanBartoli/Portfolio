@@ -1,0 +1,2 @@
+/sobre-mi https://germanbartoli-sobre-mi.pages.dev/retro/ 301
+/sobre-mi/* https://germanbartoli-sobre-mi.pages.dev/retro/:splat 301
