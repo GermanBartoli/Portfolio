@@ -16,18 +16,6 @@ export interface Project {
 // Orden editorial: proyectos recientes primero; el archivo conserva el recorrido anterior.
 export const projects: Project[] = [
   {
-    slug: 'GermanPulsoWindows',
-    title: 'Germán Pulso para Windows',
-    category: 'Software',
-    year: 2026,
-    description: 'Widgets para Windows 11 que muestran la cuota disponible de Codex y cuándo se renueva, con la sesión de cada usuario. También muestran temperaturas de CPU, GPU y RAM.',
-    stack: ['C#', '.NET 10', 'WPF', 'Windows App SDK'],
-    image: '/images/german-pulso-windows.svg',
-    imageNote: 'Widgets de Germán Pulso en el escritorio, la bandeja y el panel de Windows.',
-    website: 'https://github.com/GermanBartoli/GermanPulsoWindows/releases/latest',
-    featured: true,
-  },
-  {
     slug: 'german-opgg-refresh',
     title: 'German OPGG Refresh',
     category: 'Extensiones',
