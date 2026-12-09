@@ -586,10 +586,18 @@ p {
 .visual-winger {
   background: #0b1e30;
 }
+.visual-discord-vscode img,
+.visual-sobre-mi img,
+.visual-german-siglo21 img,
+.visual-portfolio img,
 .visual-germanpulsowindows img,
 .visual-winger img {
   object-fit: contain;
 }
+.visual-discord-vscode:hover img,
+.visual-sobre-mi:hover img,
+.visual-german-siglo21:hover img,
+.visual-portfolio:hover img,
 .visual-germanpulsowindows:hover img,
 .visual-winger:hover img {
   transform: none;
