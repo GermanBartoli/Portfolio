@@ -16,3 +16,4 @@ minimumReleaseAgeExclude:
 # Mantener el runtime WASM compatible con el compilador de Astro.
 overrides:
   '@emnapi/runtime': 1.11.3
+  '@emnapi/core': 1.11.3
