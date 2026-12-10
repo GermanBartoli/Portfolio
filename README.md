@@ -50,7 +50,7 @@ Astro genera páginas HTML rápidas y optimizadas; TypeScript organiza los datos
 
 ## Desarrollo
 
-Requisitos: Node.js 24 LTS y pnpm. La validación automática usa la misma versión principal.
+Requisitos: Node.js 26.15.0 LTS y pnpm. La validación automática usa la misma versión principal.
 
 ```powershell
 pnpm install --frozen-lockfile
