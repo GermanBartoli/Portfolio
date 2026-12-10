@@ -40,6 +40,7 @@ minimumReleaseAgeExclude:
   - "@astrojs/markdown-satteri@0.5.0"
   - "@astrojs/runtime@0.1.4"
   - "@astrojs/vite-plugin-astro@0.1.5"
+  - "@astrojs/ts-content-mapper@0.2.1"
 
 # Mantener el runtime WASM compatible con el compilador de Astro.
 overrides:

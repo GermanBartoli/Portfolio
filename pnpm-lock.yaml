@@ -240,8 +240,8 @@ importers:
         version: 7.1.0-dev.20261125.1
     devDependencies:
       '@astrojs/ts-content-mapper':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.2.1
+        version: 0.2.1
       wrangler:
         specifier: ^4.172.1
         version: 4.172.1(patch_hash=cc6bed7de66886c05b327b54697b223745619af8562ff7e6205f6a40f9cdcd51)(@types/node@26.6.12)
@@ -340,8 +340,8 @@ packages:
     resolution: {integrity: sha512-2JOMRUxJrBSfiVDfeKLv1wBmvSIx1Y6u2YEO8awZ9qSq3u/rNAiUyFdOYi8dHv91kHrmYEQX7pRDw0J4xyj3UA==}
     engines: {node: '>=22.23.4'}
 
-  '@astrojs/ts-content-mapper@0.2.0':
-    resolution: {integrity: sha512-+pfAziGnhsW/TBfeMeQewRID9UOXaAJVx+EJNBto0pZlQt9/p7wzr1YCD+PH9hfj8j/md6gEmmL6N/DeB4uxDg==}
+  '@astrojs/ts-content-mapper@0.2.1':
+    resolution: {integrity: sha512-RivmaL3S0R1I39rmCOiFJW/K511XXlDJMXyOrMeL/DPJpictXsT+F7qmRqSCYPghAj5sel65uqqR2vmmrkGrzQ==}
 
   '@astrojs/vite-plugin-astro@0.1.5':
     resolution: {integrity: sha512-Ega5CPtAqmfLplc9JO1rzWidaSxnO0cHWECbgKJweg/N43SU7+1gu0IhH1oJsjXzF7mIRmiOcfFd3jqftuYimg==}
@@ -1965,7 +1965,7 @@ snapshots:
       is-docker: 4.0.0
       package-manager-detector: 1.10.0
 
-  '@astrojs/ts-content-mapper@0.2.0':
+  '@astrojs/ts-content-mapper@0.2.1':
     dependencies:
       '@astrojs/astro2tsx': 0.1.6
       vscode-jsonrpc: 10.0.2

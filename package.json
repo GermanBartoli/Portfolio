@@ -18,7 +18,7 @@
     "typescript": "7.1.0-dev.20261125.1"
   },
   "devDependencies": {
-    "@astrojs/ts-content-mapper": "^0.2.0",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "wrangler": "^4.172.1"
   },
   "packageManager": "pnpm@12.28.0"
