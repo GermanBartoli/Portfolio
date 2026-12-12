@@ -46,6 +46,30 @@ function setup() {
   cleanup?.();
   const controller = new AbortController();
   const { signal } = controller;
+  const mostrarMiniatura = (enlace: Element) => {
+    const imagen = enlace.querySelector<HTMLImageElement>('img[data-origen]');
+    if (!imagen?.dataset.origen) return;
+    imagen.src = imagen.dataset.origen;
+    imagen.hidden = false;
+    delete imagen.dataset.origen;
+    miniaturas?.unobserve(enlace);
+  };
+  const miniaturas = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(
+    (entradas) => {
+      for (const entrada of entradas) {
+        if (entrada.isIntersecting) mostrarMiniatura(entrada.target);
+      }
+    },
+    { rootMargin: '180px 0px' },
+  );
+  signal.addEventListener('abort', () => miniaturas?.disconnect(), { once: true });
+  document.querySelectorAll('.project-image').forEach((enlace) => {
+    if (!enlace.querySelector('img[data-origen]')) return;
+    if (miniaturas) miniaturas.observe(enlace);
+    else mostrarMiniatura(enlace);
+    enlace.addEventListener('focus', () => mostrarMiniatura(enlace), { signal });
+  });
+
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(pointer: fine)').matches;
   const navigation = document.querySelector<HTMLElement>('.section-nav');

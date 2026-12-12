@@ -57,9 +57,10 @@ const guiaLocal = privateRepo && slug === 'german-gastos';
     .readme-content { max-height: none; overflow: visible; }
   }
   .readme-content .markdown-body { max-width: 960px; margin: auto; }
-  .readme-content h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.25; margin: 0 0 24px; }
-  .readme-content h2 { font-size: clamp(23px, 3vw, 30px); line-height: 1.35; margin: 36px 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-  .readme-content h3, .readme-content h4 { font-size: 20px; margin: 28px 0 14px; }
+  .readme-content :is(h3, h4, h5, h6)[data-nivel-guia] { font-family: var(--display); font-weight: 600; }
+  .readme-content :is(h1, [data-nivel-guia="1"]) { font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.065em; line-height: 1.25; margin: 0 0 24px; }
+  .readme-content :is(h2, [data-nivel-guia="2"]) { font-size: clamp(23px, 3vw, 30px); letter-spacing: -0.065em; line-height: 1.35; margin: 36px 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .readme-content :is(h3, h4):not([data-nivel-guia]), .readme-content :is([data-nivel-guia="3"], [data-nivel-guia="4"]) { font-size: 20px; margin: 28px 0 14px; }
   .readme-content p, .readme-content ul, .readme-content ol, .readme-content pre, .readme-content table { margin: 16px 0; }
   .readme-content ul, .readme-content ol { padding-left: 25px; }
   .readme-content ul { list-style: disc; }

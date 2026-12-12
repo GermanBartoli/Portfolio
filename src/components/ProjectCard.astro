@@ -10,7 +10,14 @@ const etiqueta = project.image
 ---
 <article class="project-card reveal" data-category={project.category}>
   <a class:list={['project-image', `visual-${project.slug.toLowerCase()}`]} href={`/proyectos/${project.slug}/`} aria-label={etiqueta}>
-    {project.image ? <img src={project.image} alt={`${project.title}: ${project.imageNote || 'captura del proyecto'}`} loading="lazy" width="1000" height="650" transition:name={`image-${project.slug}`} /> : <div class="project-placeholder"><span>{project.stack[0]}</span><strong>{project.title}</strong><small>{archivo}</small></div>}
+    {project.image ? (
+      <>
+        <img data-origen={project.image} hidden alt={`${project.title}: ${project.imageNote || 'captura del proyecto'}`} loading="lazy" width="1000" height="650" transition:name={`image-${project.slug}`} />
+        <noscript style="width: 100%; height: 100%">
+          <img src={project.image} alt={`${project.title}: ${project.imageNote || 'captura del proyecto'}`} loading="lazy" width="1000" height="650" />
+        </noscript>
+      </>
+    ) : <div class="project-placeholder"><span>{project.stack[0]}</span><strong>{project.title}</strong><small>{archivo}</small></div>}
     <span class="image-corner" aria-hidden="true">{numero}</span><span class="project-open" aria-hidden="true">↗</span>
   </a>
   <div class="project-meta"><span>{project.category} <i> / </i> {project.year}</span><span>{project.stack.slice(0, 2).join(' + ')}</span></div>

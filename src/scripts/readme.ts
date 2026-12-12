@@ -16,6 +16,19 @@ const observadorTablas = new ResizeObserver(entradas => {
   }
 });
 
+function adaptarTitulos(fragmento: DocumentFragment) {
+  // La ficha ya aporta el h1 del proyecto y el h2 de la guía.
+  const ajuste = fragmento.querySelector('h1') ? 2 : 1;
+  for (const titulo of fragmento.querySelectorAll('h1, h2, h3, h4, h5')) {
+    const nivel = Number(titulo.tagName[1]);
+    const nuevo = document.createElement('h' + Math.min(6, nivel + ajuste));
+    for (const atributo of titulo.attributes) nuevo.setAttribute(atributo.name, atributo.value);
+    nuevo.dataset.nivelGuia = String(nivel);
+    while (titulo.firstChild) nuevo.append(titulo.firstChild);
+    titulo.replaceWith(nuevo);
+  }
+}
+
 function prepararTablas(raiz: ParentNode) {
   for (const tabla of raiz.querySelectorAll<HTMLTableElement>('.readme-content table')) {
     if (tabla.parentElement?.classList.contains('tabla-desplazable')) continue;
@@ -68,6 +81,7 @@ async function cargarReadme() {
       }
     });
     if (controller.signal.aborted || !section.isConnected) return;
+    adaptarTitulos(template.content);
     content.replaceChildren(template.content);
     content.hidden = false;
     prepararTablas(section);
