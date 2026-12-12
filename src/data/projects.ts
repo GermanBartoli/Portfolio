@@ -155,6 +155,7 @@ export const projects: Project[] = [
     image: '/images/german-gastos.png',
     imageNote: 'Cabecera de Germán Gastos, sin importes ni datos financieros personales',
     website: 'https://german-gastos.bartoligerman497.workers.dev/',
+    etiquetaEnlace: 'Ingresar con una cuenta autorizada',
     featured: true,
     privateRepo: true,
   },
@@ -399,7 +400,6 @@ export const projects: Project[] = [
     description:
       'Sistema académico web desarrollado con C#, ASP.NET MVC y MySQL.',
     stack: ['C#', '.NET 6', 'MySQL'],
-    website: 'https://sistemasisi.com/',
   },
   {
     slug: 'Final-Project-TUP-UTN',

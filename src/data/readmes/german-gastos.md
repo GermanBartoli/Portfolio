@@ -1,13 +1,12 @@
-<h1 align="center">Germán Gastos</h1>
+<h3 align="center" data-nivel-guia="1">Germán Gastos</h3>
 
 <p align="center"><strong>Todo en su lugar. Tus gastos fijos, claros y al día, en un espacio privado.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/GermanBartoli/german-gastos/releases"><img src="https://img.shields.io/badge/versi%C3%B3n-v0.1.32-19675b?style=flat-square" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Acceso-Privado-19675b?style=flat-square" alt="Acceso privado" />
   <img src="https://img.shields.io/badge/Plataforma-Cloudflare%20D1-19675b?style=flat-square" alt="Plataforma · Cloudflare D1" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Gastos%20recurrentes-19675b?style=flat-square" alt="Función · Gastos recurrentes" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-ARS%20y%20USD-19675b?style=flat-square" alt="Función · ARS y USD" />
-  <a href="https://github.com/GermanBartoli/german-gastos"><img src="https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github" alt="Repositorio" /></a>
 </p>
 
 <p align="center">
@@ -21,14 +20,14 @@
 
 *Cabecera de la aplicación publicada, capturada el 9 de noviembre de 2026. Recorte a resolución original, sin recomprimir y sin importes personales.*
 
-## Primeros pasos
+<h4 id="primeros-pasos" data-nivel-guia="2">Primeros pasos</h4>
 
 1. [Abrí Germán Gastos](https://german-gastos.bartoligerman497.workers.dev/) e ingresá con tu cuenta autorizada mediante Cloudflare Access.
 2. Elegí el mes y la moneda para revisar cuánto tenés previsto, cuánto pagaste y cuánto queda pendiente.
 3. Usá **Agregar gasto** para cargar una recurrencia y **Marcar pagado** cuando resuelvas el pago del mes.
 4. En **Configuración**, exportá un respaldo o revisá un archivo JSON antes de importarlo.
 
-## Qué podés hacer
+<h4 id="qué-podés-hacer" data-nivel-guia="2">Qué podés hacer</h4>
 
 | Función | Para qué sirve |
 | --- | --- |
@@ -39,11 +38,11 @@
 | Respaldos | Exportar tus datos y revisar una importación antes de confirmarla. |
 | Acceso privado | Mantener los datos separados por cuenta autorizada. |
 
-## Tecnologías
+<h4 id="tecnologías" data-nivel-guia="2">Tecnologías</h4>
 
 React, TypeScript, Vite, Tailwind CSS, Lucide, Simple Icons y Cloudflare Workers con D1. Dependencias administradas con pnpm y lockfile versionado. En Windows se reutiliza el almacén personal configurado de pnpm.
 
-## Uso
+<h4 id="uso" data-nivel-guia="2">Uso</h4>
 
 - Elegir el mes y la moneda. Los totales ARS y USD se muestran por separado.
 - Agregar gastos recurrentes con nombre, importe, día, categoría e ícono.
@@ -53,7 +52,7 @@ React, TypeScript, Vite, Tailwind CSS, Lucide, Simple Icons y Cloudflare Workers
 - Configuración permite exportar JSON y revisar un respaldo antes de reemplazar los datos propios.
 - Importar el mismo respaldo reemplaza los datos de forma transaccional y no genera duplicados. Una revisión optimista evita sobrescribir cambios concurrentes.
 
-## Desarrollo y verificación
+<h4 id="desarrollo-y-verificación" data-nivel-guia="2">Desarrollo y verificación</h4>
 
 ```sh
 pnpm install --frozen-lockfile
@@ -65,7 +64,7 @@ pnpm exec wrangler dev
 
 La API requiere una identidad válida de Access también al ejecutar el Worker local. Las pruebas usan SQLite en memoria para verificar separación de cuentas, transacciones y concurrencia. No existe una puerta de acceso de desarrollo en producción.
 
-## Seguridad y publicación
+<h4 id="seguridad-y-publicación" data-nivel-guia="2">Seguridad y publicación</h4>
 
 El Worker verifica firma, emisor y audiencia del JWT de Access para todas las rutas. La autorización se limita a los correos configurados en `ALLOWED_EMAILS` y en la política de Cloudflare Access. Inicialmente solo Germán. La identidad procede de la sesión, nunca del cuerpo de una solicitud.
 
@@ -73,17 +72,17 @@ Las solicitudes de escritura verifican el origen, el formato, las relaciones y l
 
 GitHub Actions verifica y publica los pushes a `main`. Requiere los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`. El token de configuración y los datos financieros permanecen fuera del repositorio. Para sumar usuarios se actualizan tanto la política de Access como la lista autorizada del Worker.
 
-## Datos iniciales
+<h4 id="datos-iniciales" data-nivel-guia="2">Datos iniciales</h4>
 
 Los candidatos procedentes de Mercado Pago se cargan de manera privada en la base de Germán. Los importes recientes son referencias, y los candidatos tienen notas para revisar la recurrencia. Los PDF, sus extracciones y los importes personales no se versionan.
 
 La importación de la aplicación admite respaldos JSON. Los PDF de Mercado Pago se analizan por separado y no se leen automáticamente desde una carpeta del equipo.
 
-## Evolución
+<h4 id="evolución" data-nivel-guia="2">Evolución</h4>
 
 La primera versión usa una API de respaldo completo. Para volúmenes mayores, ampliar con operaciones por gasto y pago y consultas mensuales paginadas sobre las tablas existentes. Añadir importación guiada de extractos de Mercado Pago conservando identificadores de operación para evitar duplicados.
 
-## Mapa del repositorio
+<h4 id="mapa-del-repositorio" data-nivel-guia="2">Mapa del repositorio</h4>
 
 | Ruta | Contenido |
 | --- | --- |
@@ -95,6 +94,6 @@ La primera versión usa una API de respaldo completo. Para volúmenes mayores, a
 | `docs/images/` | Capturas utilizadas en esta documentación. |
 | `.github/workflows/publicar.yml` | Verificación y publicación automática. |
 
-## Autoría de esta documentación
+<h4 id="autoría-de-esta-documentación" data-nivel-guia="2">Autoría de esta documentación</h4>
 
 Proyecto de [Germán Bartoli](https://germanbartoli.pages.dev/). Documentación preparada con asistencia de Codex y basada en los archivos y la aplicación verificados.

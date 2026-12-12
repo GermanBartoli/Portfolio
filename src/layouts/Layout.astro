@@ -38,7 +38,7 @@ const { title = 'German Bartoli — Software, ideas y un poco de curiosidad', de
       <nav class="section-nav" aria-label="Navegación principal">
         <div class="nav-inline">{sections.map(([id, label, ruta]) => <a href={ruta ?? `/#${id}`} data-section-link={id}>{label}</a>)}</div>
         <details class="nav-overflow">
-          <summary aria-label="Mostrar secciones"><span class="nav-more-label">Más</span><span aria-hidden="true"> +</span></summary>
+          <summary aria-label="Más secciones"><span class="nav-more-label">Más</span><span aria-hidden="true"> +</span></summary>
           <div class="nav-dropdown">{sections.map(([id, label, ruta]) => <a href={ruta ?? `/#${id}`} data-overflow-link={id}>{label}<span aria-hidden="true">↗</span></a>)}</div>
         </details>
       </nav>

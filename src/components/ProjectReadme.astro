@@ -6,29 +6,26 @@ const { slug, title, privateRepo = false } = Astro.props;
 const url = `https://github.com/GermanBartoli/${slug}#readme`;
 const guiaLocal = privateRepo && slug === 'german-gastos';
 ---
-<section data-project-readme={privateRepo ? undefined : slug} class="project-readme" aria-label={`Guía de ${title}`}>
+{(!privateRepo || guiaLocal) && <section data-project-readme={privateRepo ? undefined : slug} class="project-readme" aria-label={`Guía de ${title}`}>
   <details open>
     <summary class="readme-header">
       <h2><span class="eyebrow">DOCUMENTACIÓN DEL PROYECTO</span>Guía de uso</h2>
     </summary>
     <div class="readme-info">
-      {guiaLocal ? <p>README publicado para consulta. El repositorio y la aplicación mantienen su acceso privado.</p>
-        : privateRepo ? <p>Para consultar el código y su README, abrí GitHub con una cuenta que tenga acceso al repositorio.</p>
+      {guiaLocal ? <p>Guía pública. El repositorio y la aplicación mantienen su acceso privado.</p>
         : <p data-readme-status role="status" tabindex="-1">Cargando documentación desde GitHub…</p>}
-      <a class="text-link" href={url} target="_blank" rel="noreferrer">Ver README en GitHub ↗</a>
+      {!privateRepo && <a class="text-link" href={url} target="_blank" rel="noreferrer">Ver README en GitHub ↗</a>}
     </div>
-    {(!privateRepo || guiaLocal) && (
-      <div class="readme-content" role="region" aria-label={`README de ${title}`} tabindex="0" data-readme-content={guiaLocal ? undefined : ''} hidden={!guiaLocal}>
-        {guiaLocal && <div class="markdown-body"><GuiaGastos /></div>}
-      </div>
-    )}
+    <div class="readme-content" role="region" aria-label={`README de ${title}`} tabindex="0" data-readme-content={guiaLocal ? undefined : ''} hidden={!guiaLocal}>
+      {guiaLocal && <div class="markdown-body"><GuiaGastos /></div>}
+    </div>
     {!privateRepo && <>
       <button class="button button-outline" data-readme-retry hidden>Reintentar</button>
       <noscript><p>Para leer la guía, abrí el enlace al README de GitHub.</p></noscript>
       <ProjectImageDialog id="imagen-guia" />
     </>}
   </details>
-</section>
+</section>}
 <script>import "../scripts/readme";</script>
 <style is:global>
   .project-readme { margin-top: 32px; min-width: 0; border-top: 1px solid var(--line); padding-top: 20px; }
