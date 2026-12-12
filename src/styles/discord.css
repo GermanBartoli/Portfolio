@@ -314,7 +314,7 @@
 .discord-frame:not([data-lateral]) #discord-ajustes { padding-block: 6px; }
 .discord-frame:not([data-lateral]) #discord-panel > section { padding-block: 8px; }
 .discord-frame:not([data-lateral]) {
-  #vista-actividad > h4 { display: none; }
+  #vista-actividad > h4 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .activity { padding: 8px; margin: 0 0 8px; }
   .activity-label { margin-bottom: 5px; }
   .activity-content img { max-width: 55px; }
