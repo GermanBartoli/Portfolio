@@ -1,26 +1,5 @@
-interface Activity {
-  name: string;
-  type: number;
-  details?: string;
-  state?: string;
-  application_id?: string;
-  details_url?: string;
-  assets?: { large_image?: string };
-  timestamps?: { start?: number; end?: number };
-  emoji?: { name: string };
-}
-interface Presence {
-  discord_status: string;
-  discord_user: {
-    id: string;
-    username: string;
-    global_name?: string;
-    avatar?: string;
-    avatar_decoration_data?: { asset: string };
-    primary_guild?: { tag?: string };
-  };
-  activities: Activity[];
-}
+import { actividadesPublicas, juegosDelPerfil, recientesDeVisita, type Ficha, type Presencia } from './actividadDiscord';
+
 let dispose: (() => void) | undefined;
 const labels: Record<string, string> = {
   online: 'En línea',
@@ -28,33 +7,69 @@ const labels: Record<string, string> = {
   dnd: 'No molestar',
   offline: 'Desconectado',
 };
-function urlMusical(valor?: string) {
-  if (!valor || !URL.canParse(valor)) return;
-  const url = new URL(valor);
-  if (url.username || url.password) return;
-  const ruta = url.pathname + url.search + url.hash;
-  if (url.origin === 'https://music.youtube.com') return 'https://music.youtube.com' + ruta;
-  if (url.origin === 'https://open.spotify.com') return 'https://open.spotify.com' + ruta;
-}
-function assetUrl(activity: Activity) {
-  const image = activity.assets?.large_image;
-  if (typeof image !== 'string' || !image) return;
-  if (image.startsWith('mp:'))
-    return `https://media.discordapp.net/${image.slice(3)}`;
-  if (URL.canParse(image)) {
-    const url = new URL(image);
-    if (url.protocol !== 'https:' || url.username || url.password) return;
-    return 'https://' + url.host + url.pathname + url.search + url.hash;
-  }
-  if (activity.application_id)
-    return `https://cdn.discordapp.com/app-assets/${activity.application_id}/${image}.png`;
-}
 function text(tag: string, value: string, className?: string) {
   const node = document.createElement(tag);
   node.textContent = value;
   if (className) node.className = className;
   return node;
 }
+function tarjeta(actividad: Ficha, reciente = false) {
+  const { tipo, nombre, titulo, estado, imagen, enlace, inicio, fin } = actividad;
+  const etiquetas = ['Jugando a', 'Transmitiendo', 'Escuchando', 'Viendo', '', 'Compitiendo en'];
+  const accion = etiquetas[tipo] || 'En actividad';
+  const etiqueta = reciente ? nombre : titulo === nombre ? accion.replace(/ a$/, '') : `${accion} ${nombre}`;
+  const ficha = text('div', '', reciente ? 'activity activity-recent' : 'activity');
+  const contenido = text('div', '', 'activity-content');
+  if (imagen) {
+    const portada = new Image();
+    portada.alt = '';
+    portada.loading = 'lazy';
+    portada.addEventListener('error', () => portada.remove(), { once: true });
+    portada.src = imagen;
+    contenido.append(portada);
+  }
+  const detalle = text('div', '', 'activity-text');
+  detalle.append(text('strong', titulo));
+  if (estado) detalle.append(text('p', estado));
+  contenido.append(detalle);
+  if (etiqueta !== titulo) ficha.append(text('div', etiqueta, 'activity-label'));
+  ficha.append(contenido);
+  if (!reciente && inicio && Number.isFinite(inicio)) {
+    const reloj = text('div', '', 'activity-time');
+    reloj.dataset.start = String(inicio);
+    if (fin && Number.isFinite(fin) && fin > inicio) {
+      const progreso = text('div', '', 'activity-progress');
+      progreso.append(text('span', ''));
+      reloj.dataset.end = String(fin);
+      ficha.append(progreso);
+    }
+    reloj.append(text('span', '0:00'), text('span', ''));
+    ficha.append(reloj);
+  }
+  if (enlace) {
+    const vinculo = document.createElement('a');
+    vinculo.href = enlace;
+    vinculo.target = '_blank';
+    vinculo.rel = 'noreferrer';
+    vinculo.textContent = 'Escuchar ↗';
+    vinculo.setAttribute('aria-label', `Escuchar ${titulo} en ${nombre}`);
+    ficha.append(vinculo);
+  }
+  return ficha;
+}
+
+function mostrarClan(grupo: Presencia['discord_user']['primary_guild']) {
+  const clan = document.getElementById('discord-clan')!;
+  clan.hidden = !grupo?.tag || grupo.identity_enabled === false;
+  clan.textContent = grupo?.tag || '';
+  if (clan.hidden || !grupo?.identity_guild_id || !grupo.badge) return;
+  const icono = new Image(14, 14);
+  icono.alt = '';
+  icono.addEventListener('error', () => icono.remove(), { once: true });
+  icono.src = `https://cdn.discordapp.com/guild-tag-badges/${grupo.identity_guild_id}/${grupo.badge}.png?size=32`;
+  clan.prepend(icono);
+}
+
 function setupPresence() {
   dispose?.();
   const root = document.querySelector<HTMLElement>('[data-discord-id]');
@@ -70,9 +85,33 @@ function setupPresence() {
   const status = document.getElementById('discord-status')!;
   const activities = document.getElementById('discord-activities')!;
   const dot = document.getElementById('discord-dot')!;
+  const resumen = document.getElementById('discord-resumen')!;
+  const placa = document.getElementById('discord-placa')!;
+  let actuales: Ficha[] = [];
+  let recientes: Ficha[] = [];
+  let ultimaVista = '';
+  function mostrarJuegos(actividades: Ficha[]) {
+    const contenedor = document.getElementById('discord-juegos')!;
+    const restantes = juegosDelPerfil.filter((juego) => !actividades.some((item) => item.nombre === juego.nombre));
+    contenedor.hidden = restantes.length === 0;
+    contenedor.replaceChildren(text('h5', 'Juegos de mi perfil', 'activity-recent-title'));
+    for (const juego of restantes) {
+      const fila = text('div', '', 'activity activity-recent activity-content');
+      const icono = new Image(40, 40);
+      icono.alt = '';
+      icono.loading = 'lazy';
+      icono.src = juego.imagen;
+      fila.append(icono, text('strong', juego.nombre));
+      contenedor.append(fila);
+    }
+  }
   function unavailable() {
+    mostrarJuegos([]);
+    ultimaVista = '';
+    resumen.textContent = 'Sin conexión';
+    document.getElementById('discord-custom')!.hidden = true;
     dot.className = 'status-dot';
-    status.textContent = 'Estado no disponible · reconectando';
+    status.textContent = 'Reconectando…';
     activities.replaceChildren(
       text(
         'p',
@@ -81,97 +120,67 @@ function setupPresence() {
       ),
     );
   }
-  function render(data: Presence) {
+  function render(data: Presencia) {
+    if (stopped || data.discord_user?.id !== id || !Array.isArray(data.activities)) return;
     lastUpdate = Date.now();
     failures = 0;
     const user = data.discord_user;
     document.getElementById('discord-name')!.textContent =
       user.global_name || user.username;
-    document.getElementById('discord-handle')!.textContent =
-      `${user.username}${user.primary_guild?.tag ? ` · ${user.primary_guild.tag}` : ''}`;
+    document.getElementById('discord-handle')!.textContent = user.username;
+    mostrarClan(user.primary_guild);
+    const sku = user.collectibles?.nameplate?.sku_id;
+    const actual = sku && /^\d+$/.test(sku) ? sku : '';
+    if (placa.dataset.actual !== actual) {
+      placa.dataset.actual = actual;
+      placa.dispatchEvent(new Event('placa-actualizada'));
+    }
     status.textContent = labels[data.discord_status] || 'Estado desconocido';
     dot.className = `status-dot ${data.discord_status}`;
+    const contenedor = document.getElementById('discord-avatar')!;
     if (user.avatar) {
-      const avatar = document.createElement('img');
+      const avatar = contenedor.querySelector('img') || new Image();
+      const ruta = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith('a_') ? 'gif' : 'png'}?size=128`;
       avatar.alt = `Avatar de ${user.global_name || user.username}`;
-      avatar.src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith('a_') ? 'gif' : 'png'}?size=128`;
-      document.getElementById('discord-avatar')!.replaceChildren(avatar);
-    }
+      if (avatar.src !== ruta) avatar.src = ruta;
+      if (!avatar.parentElement) contenedor.replaceChildren(avatar);
+    } else contenedor.textContent = user.username.slice(0, 2);
     const decoration = document.getElementById(
       'discord-decoration',
     ) as HTMLImageElement;
     decoration.hidden = !user.avatar_decoration_data;
-    if (user.avatar_decoration_data)
-      decoration.src = `https://cdn.discordapp.com/avatar-decoration-presets/${user.avatar_decoration_data.asset}.png?size=160`;
-    const custom = data.activities.find((activity) => activity.type === 4);
+    if (user.avatar_decoration_data) {
+      const ruta = `https://cdn.discordapp.com/avatar-decoration-presets/${user.avatar_decoration_data.asset}.png?size=160`;
+      if (decoration.src !== ruta) decoration.src = ruta;
+    }
+    const desconectado = data.discord_status === 'offline';
+    const custom = !desconectado && data.activities.find((activity) => activity.type === 4);
     const customElement = document.getElementById('discord-custom')!;
-    customElement.hidden = !custom;
     customElement.textContent = custom
       ? `${custom.emoji?.name || ''} ${custom.state || ''}`.trim()
       : '';
-    activities.replaceChildren();
-    const visible =
-      data.discord_status === 'offline'
-        ? []
-        : data.activities.filter((activity) => activity.type !== 4);
-    if (!visible.length)
-      activities.append(
-        text(
-          'p',
-          data.discord_status === 'offline'
-            ? 'Ahora estoy desconectado.'
-            : 'Sin una actividad pública en este momento.',
-          'presence-empty',
-        ),
-      );
-    visible.forEach((activity) => {
-      const card = text('div', '', 'activity');
-      card.append(
-        text(
-          'div',
-          `${activity.type === 2 ? 'Escuchando' : activity.type === 0 ? 'Jugando a' : 'En actividad'} ${activity.name}`,
-          'activity-label',
-        ),
-      );
-      const content = text('div', '', 'activity-content');
-      const imageUrl = assetUrl(activity);
-      if (imageUrl) {
-        const image = document.createElement('img');
-        image.src = imageUrl;
-        image.alt = '';
-        image.addEventListener('error', () => image.remove(), { once: true });
-        content.append(image);
-      }
-      const copy = text('div', '', 'activity-text');
-      copy.append(
-        text('strong', activity.details || activity.name),
-        text('p', activity.state || ''),
-        text('p', activity.name),
-      );
-      content.append(copy);
-      card.append(content);
-      if (activity.timestamps?.start) {
-        const progress = text('div', '', 'activity-progress');
-        const bar = text('span', '');
-        progress.append(bar);
-        const timer = text('div', '', 'activity-time');
-        timer.dataset.start = String(activity.timestamps.start);
-        if (activity.timestamps.end)
-          timer.dataset.end = String(activity.timestamps.end);
-        timer.append(text('span', '0:00'), text('span', ''));
-        card.append(progress, timer);
-      }
-      const destino = urlMusical(activity.details_url);
-      if (destino) {
-        const link = document.createElement('a');
-        link.href = destino;
-        link.target = '_blank';
-        link.rel = 'noreferrer';
-        link.textContent = 'Escuchar ↗';
-        card.append(link);
-      }
-      activities.append(card);
-    });
+    customElement.hidden = !customElement.textContent;
+    const visibles = actividadesPublicas(data);
+    const vista = JSON.stringify([desconectado, visibles]);
+    if (vista === ultimaVista) return;
+    ultimaVista = vista;
+    recientes = recientesDeVisita([...actuales, ...recientes], visibles);
+    actuales = visibles;
+    resumen.textContent = actuales.length
+      ? actuales[0].nombre + (actuales.length > 1 ? ` +${actuales.length - 1}` : '')
+      : 'Sin actividad';
+    const lista = document.createDocumentFragment();
+    if (!actuales.length) {
+      const mensaje = desconectado ? 'Ahora estoy desconectado.' : 'Sin actividad pública en este momento.';
+      lista.append(text('p', mensaje, 'presence-empty'));
+    }
+    for (const actividad of actuales) lista.append(tarjeta(actividad));
+    if (recientes.length) {
+      lista.append(text('h5', 'Antes en esta visita', 'activity-recent-title'));
+      for (const actividad of recientes) lista.append(tarjeta(actividad, true));
+    }
+    activities.replaceChildren(lista);
+    mostrarJuegos([...actuales, ...recientes]);
     tick();
   }
   function time(ms: number) {
@@ -180,7 +189,7 @@ function setupPresence() {
     return `${minutes >= 60 ? `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}` : minutes}:${String(seconds % 60).padStart(2, '0')}`;
   }
   function tick() {
-    root!.querySelectorAll<HTMLElement>('.activity-time').forEach((timer) => {
+    activities.querySelectorAll<HTMLElement>('.activity-time').forEach((timer) => {
       const start = Number(timer.dataset.start);
       const end = Number(timer.dataset.end);
       const elapsed = Math.max(
@@ -190,22 +199,18 @@ function setupPresence() {
       timer.children[0].textContent = time(elapsed);
       timer.children[1].textContent =
         end > start ? time(end - start) : 'transcurridos';
-      const bar = timer.previousElementSibling
-        ?.firstElementChild as HTMLElement | null;
-      if (bar)
-        bar.style.width =
-          end > start
-            ? `${Math.min(100, (elapsed / (end - start)) * 100)}%`
-            : '0%';
+      const bar = timer.parentElement?.querySelector<HTMLElement>('.activity-progress span');
+      if (bar && end > start) bar.style.width = `${(elapsed / (end - start)) * 100}%`;
     });
     if (
-      lastUpdate &&
+      ultimaVista &&
       Date.now() - lastUpdate > 90000 &&
       socket?.readyState !== WebSocket.OPEN
     )
       unavailable();
   }
   async function snapshot() {
+    const ultimaActualizacion = lastUpdate;
     try {
       const response = await fetch(`https://api.lanyard.rest/v1/users/${id}`, {
         signal: AbortSignal.any([
@@ -215,15 +220,18 @@ function setupPresence() {
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error('Sin presencia');
-      if (!stopped) render(result.data);
+      // El socket puede habernos enviado datos más nuevos durante la consulta.
+      if (ultimaActualizacion === lastUpdate) render(result.data);
     } catch {
       if (!stopped && !lastUpdate) unavailable();
     }
   }
   function connect() {
     if (stopped || document.hidden) return;
-    socket = new WebSocket('wss://api.lanyard.rest/socket');
-    socket.addEventListener('message', (event) => {
+    const canal = new WebSocket('wss://api.lanyard.rest/socket');
+    socket = canal;
+    canal.addEventListener('message', (event) => {
+      if (stopped || canal !== socket || document.hidden) return;
       try {
         const message = JSON.parse(event.data);
         if (message.op === 1) {
@@ -231,17 +239,19 @@ function setupPresence() {
           if (!Number.isSafeInteger(intervalo) || intervalo < 1000 || intervalo > 120000) return;
           clearInterval(heartbeat);
           heartbeat = window.setInterval(() => {
-            if (socket?.readyState === WebSocket.OPEN)
-              socket.send(JSON.stringify({ op: 3 }));
+            if (canal.readyState === WebSocket.OPEN)
+              canal.send(JSON.stringify({ op: 3 }));
           }, Math.max(1000, Math.min(120000, intervalo)));
-          socket?.send(JSON.stringify({ op: 2, d: { subscribe_to_id: id } }));
+          canal.send(JSON.stringify({ op: 2, d: { subscribe_to_id: id } }));
         } else if (message.op === 0 && message.d?.discord_user)
           render(message.d);
       } catch {
         /* Un mensaje inválido no reemplaza la última presencia válida. */
       }
     });
-    socket.addEventListener('close', () => {
+    canal.addEventListener('close', () => {
+      // Al volver a la pestaña, el canal anterior puede cerrar después de abrir el nuevo.
+      if (canal !== socket) return;
       clearInterval(heartbeat);
       if (!stopped && !document.hidden) {
         snapshot();
@@ -251,7 +261,7 @@ function setupPresence() {
         );
       }
     });
-    socket.addEventListener('error', () => socket?.close());
+    canal.addEventListener('error', () => canal.close());
   }
   document.addEventListener(
     'visibilitychange',

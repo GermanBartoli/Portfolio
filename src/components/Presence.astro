@@ -1,17 +1,118 @@
 ---
 import { profile } from '../data/profile';
+import { propias, imagenPlaca, placasBase } from '../data/discord';
+import '../styles/discord.css';
+
+const conexiones = [
+  { red: 'Epic Games', icono: 'epicgames', cuenta: 'KillerBiss' },
+  { red: 'GitHub', icono: 'github', cuenta: 'GermanBartoli', url: profile.github },
+  { red: 'PlayStation', icono: 'playstation', cuenta: 'KillerBiss1' },
+  { red: 'Reddit', icono: 'reddit', cuenta: 'KillerBiss', url: 'https://www.reddit.com/user/KillerBiss/' },
+];
+const vistas = [['actividad', 'Actividad'], ['insignias', 'Insignias'], ['placas', 'Placas']];
 ---
 <div class="discord-frame" data-discord-id={profile.discordId}>
-  <div class="discord-ornament" aria-hidden="true">✧ <span>✦</span> ✧</div>
-  <div class="discord-banner"><span>EN MI ÓRBITA</span><i aria-hidden="true">✧</i></div>
-  <div class="discord-body">
-    <div class="avatar-wrap"><div class="discord-avatar" id="discord-avatar">gb</div><img id="discord-decoration" alt="" hidden /><span class="status-dot" id="discord-dot"></span></div>
-    <div class="discord-heading"><h3 id="discord-name">German</h3><span class="live-label">↻ EN VIVO</span></div>
-    <p class="discord-handle" id="discord-handle">killerbiss</p>
-    <p id="discord-status" role="status">Conectando con Discord…</p>
-    <div id="discord-custom" hidden></div>
-    <div id="discord-activities"><p class="presence-empty">Consultando mi actividad actual.</p></div>
-    <div class="discord-footer"><span>Discord × Lanyard</span><a href={`https://discord.com/users/${profile.discordId}`} target="_blank" rel="noreferrer">Ver perfil ↗</a></div>
+  <div class="discord-conjunto">
+    <div class="discord-ficha">
+      <div class="discord-banner">
+        <img id="discord-gif" src="/images/discord/counter.gif" loading="lazy" alt="" width="500" height="282" />
+        <button type="button" id="discord-pausa" aria-label="Pausar GIF" title="Pausar GIF">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg>
+        </button>
+      </div>
+      <img class="discord-corona" src="/images/discord/corona.png" width="1169" height="1346" loading="lazy" alt="" />
+      <div class="discord-body">
+        <div class="discord-identidad">
+          <div class="avatar-wrap">
+            <div class="discord-avatar" id="discord-avatar">gb</div>
+            <img id="discord-decoration" alt="" hidden />
+            <span class="status-dot" id="discord-dot"></span>
+          </div>
+          <p id="discord-status" role="status">Conectando…</p>
+          <button type="button" class="discord-rotulo" data-abrir="placas" aria-label="Cambiar placa de nombre" title="Cambiar placa de nombre">
+            <img id="discord-placa" alt="" loading="lazy" src={imagenPlaca(placasBase[0].id)} />
+          </button>
+          <div class="discord-nombre">
+            <h3 id="discord-name">German</h3>
+            <div><span id="discord-handle">killerbiss</span><span id="discord-clan" hidden></span></div>
+          </div>
+        </div>
+        <div class="discord-fila">
+          <button type="button" data-abrir="insignias" id="discord-muestras" aria-label="Ver y personalizar insignias">
+            {propias.map(([archivo, nombre]) => <img src={`/images/discord/insignias/${archivo}`} loading="lazy" width="20" height="20" alt={nombre} title={nombre} />)}
+          </button>
+          <button type="button" class="discord-editar" data-abrir="placas" aria-label="Personalizar perfil" title="Personalizar perfil">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 5l4 4M4 16 17 3a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-6 2z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="discord-leyenda"><h4>Conexiones</h4><span>Miembro desde <time datetime="2017-09-11">11 sep 2017</time></span></div>
+        <div class="discord-conexiones">
+          {conexiones.map(({ red, icono, cuenta, url }) => {
+            const Elemento = url ? 'a' : 'span';
+            return <Elemento href={url} target={url && '_blank'} rel={url && 'noreferrer'} title={red}>
+              <img width="20" height="20" src={`/images/discord/${icono}.svg`} loading="lazy" alt={red} />
+              {cuenta}{url && <span aria-hidden="true">↗</span>}
+            </Elemento>;
+          })}
+        </div>
+        <div class="discord-pie">
+          <a href={`https://discord.com/users/${profile.discordId}`} target="_blank" rel="noreferrer">
+            <img width="18" height="18" src="/images/discord/discord.svg" alt="" loading="lazy" />Ver perfil ↗
+          </a>
+          <button type="button" data-abrir="actividad">
+            <svg aria-hidden="true" viewBox="0 0 19 18" width="18" height="18" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M2 8v3m5-8v12m5-10v8m5-6v4" />
+            </svg>
+            <span>Actividad<small id="discord-resumen">En vivo</small></span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="discord-panel" aria-label="Detalles del perfil de Discord" inert>
+      <div class="discord-menu">
+        {vistas.map(([id, titulo]) => <button type="button" data-vista={id} aria-controls={`vista-${id}`}>{titulo}</button>)}
+        <button type="button" id="discord-cerrar" aria-label="Cerrar detalles">×</button>
+      </div>
+      <section id="vista-actividad" hidden>
+        <h4>Actividad actual</h4>
+        <div id="discord-custom" hidden></div>
+        <div id="discord-activities"><p class="presence-empty">Consultando mi actividad actual.</p></div>
+        <div id="discord-juegos" hidden></div>
+        <small>Discord × Lanyard</small>
+      </section>
+      <section id="vista-insignias" hidden>
+        <div id="discord-logro"></div>
+        <div class="discord-leyenda">
+          <h4>Mis insignias</h4>
+          <button type="button" id="discord-todas">Elegir todas</button>
+        </div>
+        <div id="discord-propias" class="discord-insignias"></div>
+        <details id="discord-catalogo">
+          <summary>Más insignias</summary>
+          <div id="discord-extras"></div>
+        </details>
+      </section>
+      <section id="vista-placas" hidden>
+        <label class="sr-only" for="discord-buscar">Buscar una placa</label>
+        <input type="search" id="discord-buscar" placeholder="Buscar una placa…" autocomplete="off" />
+        <div class="discord-leyenda"><span id="discord-total" role="status"></span>
+          <a href="https://itemshop.gg/discord" target="_blank" rel="noreferrer">Datos de itemshop.gg ↗</a>
+        </div>
+        <div id="discord-placas"></div>
+        <button type="button" id="discord-mas" hidden>Mostrar más placas</button>
+      </section>
+      <div id="discord-ajustes" hidden>
+        <span id="discord-aviso" role="status">Solo en este navegador</span>
+        <button type="button" id="discord-restablecer">Restablecer</button>
+      </div>
+    </aside>
   </div>
 </div>
-<script>import '../scripts/presence';</script>
+<script>
+  import '../scripts/presence';
+  import '../scripts/perfilDiscord';
+</script>

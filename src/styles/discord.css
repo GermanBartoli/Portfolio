@@ -1,0 +1,319 @@
+/* La corona y el panel flotan sobre la misma huella de 350 × 405. */
+.discord-frame {
+  --oro: #f6d69a;
+  --tinta: #f4f1e9;
+  --suave: #bebcb2;
+  --ancho-detalle: 100%;
+  color: var(--tinta);
+  font-size: 12px;
+  line-height: 1.4;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.discord-frame button {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+.discord-frame :focus-visible { outline-offset: 1px; }
+.discord-frame :is(button, a, summary):hover { color: var(--oro); }
+.discord-conjunto, .discord-ficha { position: absolute; inset: 0; }
+.discord-conjunto { transition: transform .32s ease; }
+.discord-frame[data-abierto] .discord-conjunto { transform: translateX(var(--mover)); }
+.discord-ficha { inset-inline: 3%; transition: opacity .2s ease; }
+.discord-ficha[inert] { opacity: 0; }
+.discord-banner {
+  position: absolute;
+  inset: 59px 0 auto;
+  height: 106px;
+  background:
+    radial-gradient(ellipse at top, #b9985d50, transparent 70%),
+    repeating-linear-gradient(65deg, transparent 0 27px, #b9985d0c 28px 29px),
+    #25241b;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+#discord-gif { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+.discord-corona {
+  position: absolute;
+  z-index: 2;
+  width: 120%;
+  max-width: none;
+  height: auto;
+  left: -10%;
+  top: calc(60px - 26.8cqw);
+  mask-image: linear-gradient(transparent, #000 2.5%);
+  clip-path: inset(0 2%);
+  pointer-events: none;
+}
+#discord-pausa {
+  position: absolute;
+  z-index: 3;
+  bottom: 10px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #0b0c0cbb;
+}
+.discord-body {
+  position: absolute;
+  inset: 162px 0 0;
+  padding-inline: 18px;
+  background: radial-gradient(ellipse at 0 0, #b8872619, transparent 65%), #101210;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 25px 60px #0004;
+}
+.discord-identidad { height: 51px; position: relative; }
+.discord-identidad .avatar-wrap { position: absolute; left: -3px; bottom: 9px; z-index: 3; }
+#discord-status {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 81px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
+  border-radius: 12px;
+  background: #0a0b0bcb;
+}
+.discord-identidad .discord-rotulo {
+  position: absolute;
+  inset: -2px -7px 4px 77px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #24242b;
+}
+#discord-placa, #discord-placas button img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: right center;
+  mask-image: linear-gradient(to right, transparent 12%, #000 88%);
+}
+.discord-nombre {
+  position: relative;
+  margin-left: 87px;
+  width: fit-content;
+  max-width: calc(100% - 88px);
+  text-shadow: 0 1px 4px #08090a, 0 0 6px #08090a;
+  pointer-events: none;
+}
+#discord-name {
+  font: 700 22px/1.17 Georgia, serif;
+  background: linear-gradient(100deg, #d7f18d 5%, #ffe4a7 50%, #ffaed1 90%);
+  color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.discord-nombre > div, #discord-clan { display: flex; gap: 6px; align-items: center; }
+#discord-handle { max-width: 100px; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+#discord-clan {
+  background: #ffffff19;
+  border-radius: 5px;
+  gap: 3px;
+  padding: 1px 5px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.discord-fila, .discord-leyenda, .discord-pie, .discord-pie > *, .discord-menu, #discord-ajustes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+#discord-muestras, .discord-fila .discord-editar {
+  height: 31px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background: #ffffff0d;
+  font-weight: 600;
+}
+#discord-muestras { flex: 1; padding: 0 4px; }
+#discord-muestras img { width: min(9%, 21px); aspect-ratio: 1; object-fit: contain; height: auto; }
+#discord-muestras img:hover { transform: scale(1.18); }
+.discord-fila .discord-editar { width: 31px; color: var(--oro); }
+.discord-frame :is(#discord-muestras, .discord-editar, .discord-rotulo):hover { box-shadow: inset 0 0 0 1px #f6d69a70; }
+.discord-leyenda { font-size: 10px; color: var(--suave); margin: 12px 0 8px; }
+.discord-frame h4 { font: 600 12px var(--font); color: var(--tinta); }
+.discord-conexiones {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.discord-conexiones > * { display: flex; gap: 6px; align-items: center; }
+.discord-conexiones a > span { color: var(--suave); font-size: 11px; }
+.discord-conexiones img { padding: 3px; border-radius: 6px; background: white; }
+.discord-pie {
+  border-top: 1px solid #ffffff15;
+  margin-top: 12px;
+  padding-top: 9px;
+  font-weight: 600;
+}
+.discord-pie img { filter: invert(1); }
+.discord-pie button {
+  background: #edc88118;
+  color: var(--oro);
+  border-radius: 9px;
+  padding: 5px 11px;
+  min-height: 42px;
+  min-width: 51%;
+  max-width: 59%;
+  text-align: left;
+  line-height: 1.3;
+}
+.discord-pie button:hover, .discord-pie button[aria-expanded="true"] { background: #edc88130; }
+.discord-pie button span { min-width: 0; }
+.discord-pie button span:last-child { font-size: 17px; }
+#discord-resumen { display: block; font-weight: 500; color: #e0ddd4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* La actividad y los ajustes tienen desplazamiento propio. */
+#discord-panel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--ancho-detalle);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 4;
+  isolation: isolate;
+  background: radial-gradient(ellipse at top left, #352c1d, transparent 95%), #141511;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px #e3c48338;
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path .28s ease, width .32s ease, visibility 0s;
+}
+#discord-panel[inert] {
+  clip-path: inset(0 0 0 100%);
+  visibility: hidden;
+  transition: clip-path .28s ease, width .32s ease, visibility 0s .32s;
+}
+[data-lateral] #discord-panel {
+  inset: 59px auto 0 calc(100% - 10px);
+  padding-left: 10px;
+  border-radius: 0 15px 15px 0;
+  clip-path: none;
+  z-index: -1;
+}
+[data-lateral] #discord-panel[inert] { width: 0; padding: 0; }
+.discord-menu { margin-inline: 14px; flex: none; border-bottom: 1px solid #ffffff1f; }
+.discord-menu button {
+  font-weight: 600;
+  font-size: 12px;
+  height: 46px;
+  padding-inline: 3px;
+  color: var(--suave);
+  border-bottom: 2px solid transparent;
+}
+.discord-menu button[aria-pressed="true"] { color: var(--oro); border-color: currentColor; }
+#discord-cerrar { font-size: 22px; width: 32px; }
+#discord-panel > section {
+  min-height: 0;
+  flex: 1;
+  padding: 15px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #90816a66 transparent;
+  overflow-wrap: anywhere;
+}
+#discord-panel small, #discord-aviso { font-size: 11px; color: var(--suave); }
+#discord-custom, .presence-empty { font-size: 13px; color: var(--suave); padding: 12px 0; }
+.activity {
+  background: #ffffff0d;
+  border-radius: 11px;
+  margin: 10px 0;
+  padding: 14px;
+}
+.activity-label, .activity-recent-title { font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+.activity-recent-title { margin-top: 20px; }
+.activity-content { display: flex; align-items: center; gap: 12px; }
+.activity-content img { width: 32%; aspect-ratio: 1; object-fit: cover; border-radius: 7px; }
+.activity-recent img { width: 40px; }
+#discord-juegos .activity { padding: 8px 12px; font-size: 13px; }
+#discord-juegos img { object-fit: contain; }
+.activity-text { font-size: 14px; min-width: 0; }
+.activity-text p { font-size: 12px; margin-top: 5px; color: var(--suave); }
+.activity-progress { height: 4px; margin: 15px 0 5px; border-radius: 4px; background: #ffffff26; overflow: hidden; }
+.activity-progress span { display: block; height: 100%; background: var(--oro); }
+.activity-time { font-size: 11px; font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; margin-top: 6px; }
+.activity a { display: inline-block; margin-top: 12px; color: var(--oro); font-weight: 600; }
+#discord-ajustes { border-top: 1px solid #ffffff20; padding: 12px 15px; }
+#discord-ajustes button, #discord-todas, #discord-panel .discord-leyenda a { color: var(--oro); font-weight: 600; }
+#discord-logro { display: flex; align-items: center; gap: 12px; min-height: 80px; font-size: 11px; color: var(--suave); }
+#discord-logro img { width: 52px; height: 52px; object-fit: contain; }
+#discord-logro strong { display: block; color: var(--tinta); font-size: 15px; }
+#discord-logro div { flex: 1; }
+#discord-logro progress { display: block; margin: 6px 0 3px; height: 6px; width: 100%; accent-color: var(--oro); }
+.discord-insignias { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+.discord-insignias button, #discord-placas button {
+  padding: 6px;
+  background: #ffffff0d;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.discord-insignias button { aspect-ratio: 1; }
+.discord-insignias img { width: 100%; height: 100%; object-fit: contain; }
+.discord-insignias button:is([aria-pressed="true"],:hover), #discord-placas button:is([aria-pressed="true"],:hover) {
+  background: #f6d69a1f;
+  border-color: var(--oro);
+}
+#discord-catalogo summary { color: var(--oro); cursor: pointer; padding: 12px 0 6px; }
+#discord-extras h5 { font-size: 12px; margin: 12px 0 6px; }
+#discord-buscar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ffffff22;
+  background: #12130f;
+  color: var(--tinta);
+  font: inherit;
+}
+#discord-placas { display: grid; gap: 7px; }
+#discord-mas { display: block; padding: 12px; margin: auto; color: var(--oro); }
+#vista-placas { scroll-padding-top: 58px; }
+#discord-placas button {
+  position: relative;
+  padding: 6px 10px;
+  min-height: 35px;
+  text-align: left;
+  isolation: isolate;
+  overflow: hidden;
+  text-shadow: 0 1px 5px #000;
+  font-weight: 600;
+}
+#discord-placas button:has(img) { min-height: 48px; padding-right: 30%; }
+#discord-placas button img { z-index: -1; }
+@media (max-width: 700px) {
+  .discord-frame { overflow-x: clip; overflow-clip-margin: 16px; }
+}
+@media (min-width: 701px) and (max-width: 1000px), (max-width: 370px) {
+  .discord-body { padding-inline: 12px; }
+  .discord-conexiones { font-size: 11px; }
+  .discord-conexiones > * { gap: 4px; }
+  .discord-leyenda { font-size: 9px; }
+  .discord-nombre { margin-left: 81px; }
+  .discord-identidad .discord-rotulo { left: 74px; }
+  .discord-pie button { padding-inline: 8px; }
+}
