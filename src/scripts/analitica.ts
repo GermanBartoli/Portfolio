@@ -1,8 +1,9 @@
 type Valores = Record<string, number>;
 type Desglose = Record<string, Valores>;
-type Dia = { uso?: Desglose; mensajes?: Desglose; complementos?: Valores; skills?: Valores };
+type Saldo = { fecha: string; restante: number; reinicio: string };
+type Dia = { revision?: Desglose; saldo?: Saldo; uso?: Desglose; mensajes?: Desglose; complementos?: Valores; skills?: Valores };
 type Periodo = { inicio: string; fin: string; minutos: number; usado: number | null; completo: boolean; desgloses: Desglose };
-type Historial = { desde: string; hasta: string; dias: Record<string, Dia>; periodos: Periodo[]; tokens: { inicio: string; hasta: string; dias: [number, number][] } };
+type Historial = { desdeRevision: string; corteComplementos: string; corteSkills: string; desde: string; hasta: string; dias: Record<string, Dia>; periodos: Periodo[]; tokens: { inicio: string; hasta: string; dias: [number, number][] } };
 type Punto = { fecha: string; valores: Valores; disponible: boolean };
 const diaMs = 86400000;
 const marca = (fecha: string) => Date.parse(fecha + 'T00:00:00Z');
@@ -40,7 +41,7 @@ function dibujar(panel: HTMLElement, puntos: Punto[], tipo: string, elegida?: st
   const controles = new Map<string,HTMLButtonElement>();
   leyenda.replaceChildren();
   claves.forEach((k,i) => {
-    const boton = elemento('button', k); boton.type = 'button';
+    const boton = elemento('button', esUso ? k + ' · ' + formato(acumulados[k]) : k); boton.type = 'button';
     boton.style.setProperty('--serie', colores[i % colores.length]);
     boton.title = 'Aislar o volver a mostrar todas las series';
     boton.onclick = () => { activa = activa === k ? null : k; trazar(); };
@@ -54,7 +55,7 @@ function dibujar(panel: HTMLElement, puntos: Punto[], tipo: string, elegida?: st
       'aria-valuemin':1,'aria-valuemax':puntos.length});
     const ancho = 600 / puntos.length;
     const x = (i: number) => ancho * (i + .5);
-    const barras = esUso || tipo === 'tokens';
+    const barras = esUso || tipo === 'tokens' || tipo === 'revision';
     const maximo = Math.max(1e-12,...puntos.map(p => {
       const valores = visibles.map(k => p.valores[k] ?? 0);
       return barras ? valores.reduce((a,b)=>a+b,0) : Math.max(0,...valores);
@@ -83,7 +84,7 @@ function dibujar(panel: HTMLElement, puntos: Punto[], tipo: string, elegida?: st
       const p = puntos[indice];
       cursor.setAttribute('x1',String(x(indice))); cursor.setAttribute('x2',String(x(indice)));
       const detalles = visibles.filter(k => p.valores[k] > 0).map(k => k + ' ' + formato(p.valores[k]));
-      const valor = detalles.join(' · ') || (p.disponible ? 'Sin consumo registrado' : 'Sin datos informados');
+      const valor = detalles.join(' · ') || (p.disponible ? 'Sin actividad registrada' : 'Sin datos informados');
       lectura.textContent = fechaCorta(p.fecha) + ' ' + p.fecha.slice(0,4) + ' · ' + valor;
       svg.setAttribute('aria-valuenow', String(indice + 1)); svg.setAttribute('aria-valuetext', lectura.textContent);
     }
@@ -99,6 +100,53 @@ function dibujar(panel: HTMLElement, puntos: Punto[], tipo: string, elegida?: st
   }
   trazar();
 }
+const horaUTC = (fecha: string) => new Date(fecha).toLocaleString('es-AR', {
+  timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+}) + ' UTC';
+
+function pintarSaldo(panel: HTMLElement, fechas: string[], datos: Historial) {
+  const lecturas = fechas.map(fecha => datos.dias[fecha]?.saldo);
+  const ultima = lecturas.findLastIndex(s => !!s);
+  const barra = panel.querySelector('progress')!;
+  const corte = panel.querySelector<HTMLElement>('[data-corte]')!;
+  const total = panel.querySelector<HTMLElement>('[data-restante]')!;
+  const reinicio = panel.querySelector<HTMLElement>('[data-reinicio]')!;
+  const historia = panel.querySelector<HTMLElement>('[data-historia]')!;
+  historia.replaceChildren();
+  barra.hidden = ultima < 0;
+  if (ultima < 0) {
+    corte.textContent = 'Sin mediciones en este período';
+    total.textContent = 'Sin datos';
+    reinicio.textContent = '';
+    return;
+  }
+  function mostrar(s: Saldo) {
+    corte.textContent = 'Medición del ' + horaUTC(s.fecha);
+    total.textContent = porcentaje(s.restante) + ' disponible';
+    barra.value = s.restante;
+    reinicio.textContent = 'Restablecimiento previsto para el ' + horaUTC(s.reinicio);
+  }
+  mostrar(lecturas[ultima]!);
+  if (lecturas.filter(Boolean).length === 1) {
+    historia.append(elemento('p','Hay una sola medición en este intervalo. El historial se amplía con cada día de consulta.'));
+    return;
+  }
+  const grafico = elemento('div');
+  grafico.className = 'barras-saldo';
+  for (const s of lecturas) {
+    if (!s) { grafico.append(elemento('span')); continue; }
+    const boton = elemento('button');
+    boton.type = 'button';
+    boton.setAttribute('aria-label', horaUTC(s.fecha) + ' · ' + porcentaje(s.restante));
+    boton.style.setProperty('--saldo', s.restante + '%');
+    boton.onpointerenter = boton.onfocus = boton.onclick = () => mostrar(s);
+    grafico.append(boton);
+  }
+  const ejes = elemento('div'); ejes.className = 'ejes-analitica';
+  ejes.append(elemento('span',fechaCorta(fechas[0])), elemento('span','Saldo al cierre de cada consulta'), elemento('span',fechaCorta(fechas.at(-1)!)));
+  historia.append(grafico,ejes);
+}
+
 class AnaliticaCodex extends HTMLElement {
   connectedCallback() {
     const datos: Historial = JSON.parse(this.querySelector('script')!.textContent!);
@@ -125,14 +173,31 @@ class AnaliticaCodex extends HTMLElement {
               const indice = (marca(fecha)-marca(datos.tokens.inicio))/diaMs;
               return { fecha, disponible: fecha <= datos.tokens.hasta && indice >= 0, valores: { Tokens: Math.round((tokens.get(indice) ?? 0)*1e6) } };
             }
+            if (tipo === 'revision') {
+              const valores = d?.revision?.[clave];
+              return { fecha, disponible: fecha >= datos.desdeRevision, valores: valores ?? {} };
+            }
             const valores = tipo === 'herramientas' ? d?.[clave as 'complementos'|'skills'] : d?.[tipo as 'uso'|'mensajes']?.[clave];
             return { fecha, disponible: valores !== undefined, valores: valores ?? {} };
           });
+          const unidad = panel.querySelector<HTMLElement>('[data-unidad]')!;
+          if (tipo === 'herramientas') {
+            const corte = clave === 'skills' ? datos.corteSkills : datos.corteComplementos;
+            unidad.textContent = 'Invocaciones · Corte del ' + horaUTC(corte);
+          }
+          if (tipo === 'revision') {
+            const contar = (serie: string) => fechas.reduce((n,f) => n + suma(datos.dias[f]?.revision?.[serie] ?? {}),0);
+            const revisadas = contar('revisadas');
+            const incidencias = contar('incidencias');
+            unidad.textContent = revisadas + (revisadas === 1 ? ' revisión' : ' revisiones') + ' · ' +
+              incidencias + (incidencias === 1 ? ' incidencia' : ' incidencias');
+          }
           dibujar(panel,puntos,tipo,hasta.value);
         };
         if (selector) selector.onchange = pintar;
         pintar();
       });
+      pintarSaldo(this.querySelector<HTMLElement>('[data-saldo]')!,fechas,datos);
       const pintarPlan = () => {
         const lista = this.querySelector<HTMLElement>('[data-periodos]')!;
         lista.replaceChildren();

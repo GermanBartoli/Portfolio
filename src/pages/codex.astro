@@ -12,6 +12,7 @@ const graficos = [
   { id: 'tokens', titulo: 'Tokens procesados', unidad: 'Tokens del perfil público', opciones: [] },
   { id: 'mensajes', titulo: 'Mensajes', unidad: 'Mensajes enviados', opciones: dimensiones.slice(1,3) },
   { id: 'herramientas', titulo: 'Actividad de herramientas', unidad: 'Invocaciones', opciones: [['complementos','Complementos'],['skills','Skills']] },
+  { id: 'revision', titulo: 'Revisión de código', unidad: 'Actividad del período', opciones: [['revisadas','Pull requests revisadas'],['incidencias','Incidencias encontradas'],['prioridades','Incidencias por prioridad']] },
 ];
 ---
 <Layout title="Consumo de Codex · German Bartoli" description="Mi historial de uso de Codex. Explorá tokens, mensajes, herramientas y límites del plan por fecha.">
@@ -31,7 +32,7 @@ const graficos = [
     <noscript>Activá JavaScript para explorar los gráficos.</noscript>
     <div class="paneles-analitica">
       {graficos.map(g => <section class="panel-analitica" data-grafico={g.id}>
-        <header><div><h2>{g.titulo}</h2><p>{g.unidad}</p></div>
+        <header><div><h2>{g.titulo}</h2><p data-unidad>{g.unidad}</p></div>
           {g.opciones.length > 0 && <select aria-label={`Desglose de ${g.titulo}`}>{g.opciones.map(([k,v]) => <option value={k}>{v}</option>)}</select>}
         </header>
         <strong class="total-analitica" data-total></strong>
@@ -39,14 +40,21 @@ const graficos = [
         <div class="leyenda-analitica" data-leyenda></div>
         <div class="lectura-analitica" data-lectura aria-live="polite"></div>
       </section>)}
+      <section class="panel-analitica saldo-analitica" data-saldo>
+        <header><div><h2>Saldo semanal</h2><p data-corte>Última medición del período</p></div></header>
+        <strong class="total-analitica" data-restante></strong>
+        <progress max="100" aria-label="Porcentaje disponible del límite semanal"></progress>
+        <p class="detalle-saldo" data-reinicio></p>
+        <div class="historia-saldo" data-historia></div>
+      </section>
     </div>
     <section class="panel-analitica limites-analitica">
-      <header><div><h2>Historial del plan</h2><p>Porcentaje del límite usado en cada período. Corte del {new Date(analitica.cortePlan).toLocaleString('es-AR', {timeZone:'UTC',dateStyle:'short',timeStyle:'short'})} UTC.</p></div>
+      <header><div><h2>Historial del plan</h2><p>Consumo estimado por período. Corte del {new Date(analitica.cortePlan).toLocaleString('es-AR', {timeZone:'UTC',dateStyle:'short',timeStyle:'short'})} UTC.</p></div>
       <div class="filtros-plan"><select data-ventana aria-label="Duración del límite"><option value="10080">Semanal</option><option value="300">5 horas</option></select>
       <select data-dimension aria-label="Desglose del límite">{dimensiones.map(([k,v]) => <option value={k}>{v}</option>)}</select></div></header>
       <div data-periodos></div>
     </section>
-    <p class="nota-analitica">Los tokens provienen de mi perfil público. Las demás estadísticas provienen de la analítica de mi cuenta y usan fechas UTC. El día en curso puede estar incompleto.</p>
+    <p class="nota-analitica">Los tokens provienen de mi perfil público. Las demás estadísticas provienen de la analítica de mi cuenta y usan fechas UTC. El día en curso puede estar incompleto. El saldo semanal y el historial del plan se actualizan en momentos distintos.</p>
   </codex-analitica>
 </Layout>
 <script>import '../scripts/analitica';</script>

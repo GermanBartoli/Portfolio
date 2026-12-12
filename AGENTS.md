@@ -11,3 +11,9 @@ Las páginas de Astro están en `src/pages`, los componentes en `src/components`
 Corré `pnpm test` y `pnpm run build`. El build comprueba Astro y TypeScript. Si cambiás rutas o enlaces, probá también la copia que se sirve desde la subcarpeta de GitHub Pages.
 
 Consultá los pasos de publicación en [el flujo de GitHub Actions](.github/workflows/validar.yml). Para verificar los dos sitios publicados, seguí [la guía de publicación](docs/PUBLICACION.md).
+
+## Sincronización de Codex
+
+Ante cualquier cambio del perfil o de `/codex/`, revisá y actualizá en conjunto [Portfolio](https://github.com/GermanBartoli/Portfolio) y [actualizador-portfolio-codex](https://github.com/GermanBartoli/actualizador-portfolio-codex). Contrastá las métricas con la aplicación, sus fechas de corte y los últimos 7 y 30 días. Conservá el historial y publicá solo agregados, sin títulos de chats, identificadores, credenciales ni datos de facturación.
+
+Probá el lanzador manual de Windows y el flujo compartido `actualizar.yml` de GitHub Actions. Mantené la programación diaria solo en la nube a las 08:00 de Argentina. Comprobá las pruebas, el build, la última fecha con actividad y los datos publicados en Cloudflare Pages y GitHub Pages. Al terminar, sincronizá la copia local sin sobrescribir cambios propios de Germán.

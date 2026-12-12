@@ -38,3 +38,17 @@
 .limites-analitica dl, .limites-analitica details p { color: var(--muted); font-size: .82rem; margin: 12px 0 0; }
 .nota-analitica { margin-top: 20px; line-height: 1.6; }
 @media(max-width: 750px) { .paneles-analitica { grid-template-columns: 1fr; } .cabecera-analitica { flex-wrap: wrap; } .periodos-analitica button { padding-inline: 12px; } }
+
+.saldo-analitica progress { width: 100%; height: 12px; margin: 18px 0 4px; border: 0; border-radius: 8px; background: var(--line); accent-color: var(--accent); overflow: hidden; }
+.saldo-analitica progress::-webkit-progress-bar { background: var(--line); }
+.saldo-analitica progress::-webkit-progress-value { background: var(--accent); border-radius: 8px; }
+.detalle-saldo, .historia-saldo { color: var(--muted); font-size: .8rem; line-height: 1.6; }
+.historia-saldo { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; }
+.historia-saldo:empty { display: none; }
+.barras-saldo { display: flex; height: 112px; gap: 1px; }
+.barras-saldo > * { flex: 1; min-width: 0; }
+.barras-saldo button { cursor: pointer; border: none; padding: 0; background: linear-gradient(to top, #a8d789 max(2px,var(--saldo)), transparent 0); }
+.barras-saldo button:is(:hover,:focus-visible) { outline: 1px solid var(--accent); }
+.filtros-plan { flex-wrap: wrap; gap: .5rem; }
+.analitica select { max-width: 100%; }
+@media(max-width: 400px) { .periodos-analitica button { padding-inline: 9px; } .ejes-analitica { gap: .4rem; text-align: center; } }
