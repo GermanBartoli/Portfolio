@@ -748,6 +748,7 @@ p {
   font-family: monospace;
   color: var(--accent);
   font-size: 16px;
+  text-align: right;
 }
 .project-placeholder strong {
   font-family: var(--display);
