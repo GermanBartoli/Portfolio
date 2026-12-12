@@ -15,7 +15,7 @@ const next = projects[(projects.findIndex(p => p.slug === project.slug) + 1) % p
     {project.image && <figure data-primary-zoom><div data-primary-image><img fetchpriority="high" src={project.image} alt={project.title} transition:name={`image-${project.slug}`} width="1400" height="900" /></div><ProjectImageDialog id="imagen-proyecto" /><figcaption>{project.imageNote || 'Captura del proyecto'}</figcaption></figure>}
     {(repositorio || project.website) && <div class="detail-links">
       {repositorio && <a class="button button-outline" href={`https://github.com/GermanBartoli/${repositorio}`} target="_blank" rel="noreferrer">{project.privateRepo ? 'Repositorio privado ↗' : 'Explorar el código ↗'}</a>}
-      {project.website && <a class="button button-primary magnetic" href={project.website} target="_blank" rel="noreferrer">{project.slug === 'CodexPulse' ? 'Descargar APK ↗' : 'Visitar el sitio ↗'}</a>}
+      {project.website && <a class="button button-primary magnetic" href={project.website} target="_blank" rel="noreferrer">{project.etiquetaEnlace ?? 'Visitar el sitio'} ↗</a>}
     </div>}
     {repositorio && <ProjectReadme slug={repositorio} title={project.title} privateRepo={project.privateRepo} />}
     <a class="next-project" href={`/proyectos/${next.slug}/`}><span class="eyebrow">SEGUIR EXPLORANDO</span><h2>{next.title} ↗</h2></a>

@@ -1,21 +1,37 @@
+export const categorias = ['Web', 'Extensiones', 'Software', 'MCP'] as const;
+
 export interface Project {
   slug: string;
   // Si se omite se usa el slug. null indica una ficha sin enlaces ni consultas a GitHub.
   repositorio?: string | null;
   title: string;
-  category: 'Extensiones' | 'Web' | 'Software';
+  category: (typeof categorias)[number];
   year: number;
   description: string;
   stack: string[];
   image?: string;
   imageNote?: string;
   website?: string;
+  etiquetaEnlace?: string;
   featured?: boolean;
   privateRepo?: boolean;
 }
 
 // Orden editorial: proyectos recientes primero; el archivo conserva el recorrido anterior.
 export const projects: Project[] = [
+  {
+    slug: 'google-fotos-mcp',
+    title: 'Google Fotos MCP',
+    category: 'MCP',
+    year: 2026,
+    description: 'Buscá, mirá y descargá fotos desde Codex con tu sesión de Google Fotos en Chrome o Edge. Esta integración no oficial usa una extensión y un servidor local. No permite editar ni borrar fotos.',
+    stack: ['Node.js', 'Manifest V3', 'MCP'],
+    image: '/images/google-fotos-mcp.png',
+    imageNote: 'Ilustración creada con IA de tres paisajes en marcos de vidrio junto a un cable y una flecha de descarga.',
+    website: 'https://github.com/GermanBartoli/google-fotos-mcp/releases/latest',
+    etiquetaEnlace: 'Ver descargas',
+    featured: true,
+  },
   {
     slug: 'boveda-bartoli',
     title: 'Bóveda Bartoli',
@@ -112,6 +128,7 @@ export const projects: Project[] = [
     image: '/images/codex-pulse.svg',
     imageNote: 'Presentación ilustrativa de Codex Pulse con datos de ejemplo; no muestra una cuenta real',
     website: 'https://github.com/GermanBartoli/CodexPulse/releases/tag/v0.5.1',
+    etiquetaEnlace: 'Descargar APK',
     featured: true,
   },
   {

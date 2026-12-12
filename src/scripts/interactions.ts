@@ -211,7 +211,7 @@ function setup() {
             );
           }
           const status = document.getElementById('filter-status');
-          if (status) status.textContent = `${count} proyectos en ${filter}.`;
+          if (status) status.textContent = `${count} ${count === 1 ? 'proyecto' : 'proyectos'} en ${filter}.`;
         },
         { signal },
       );

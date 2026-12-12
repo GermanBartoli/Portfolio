@@ -7,7 +7,9 @@ test('el Worker conserva el documento y retira los marcos antes de responder', a
     local: true, port: 0, logLevel: 'error', experimental: { disableExperimentalWarning: true },
   });
   t.after(() => worker.stop());
-  const respuesta = await worker.fetch('/api/readme/obs-recording-beep');
-  assert.equal(respuesta.status, 200);
-  assert.equal((await respuesta.json()).html, '<h2>Guía</h2><p>Fin</p>');
+  for (const proyecto of ['obs-recording-beep', 'google-fotos-mcp']) {
+    const respuesta = await worker.fetch('/api/readme/' + proyecto);
+    assert.equal(respuesta.status, 200);
+    assert.equal((await respuesta.json()).html, '<h2>Guía</h2><p>Fin</p>');
+  }
 });
