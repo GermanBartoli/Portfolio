@@ -119,6 +119,11 @@ function setupActivity() {
         const section = document.createElement('section');
         const title = document.createElement('h3'); title.textContent = group.label; section.append(title);
         const list = document.createElement('div'); list.className = 'metric-list';
+        if (group.items.length > 1) {
+          list.tabIndex = 0;
+          list.setAttribute('role', 'region');
+          list.setAttribute('aria-label', group.label);
+        }
         group.items.forEach(item => {
           const row = document.createElement('div'); row.className = 'metric-row';
           const label = document.createElement('span'); label.textContent = item.name;

@@ -1,0 +1,95 @@
+<nav class="salto-secciones" aria-label="Recorrer secciones" hidden>
+  <button type="button" aria-label="Sección anterior">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 5-5 5 5" /></svg>
+  </button>
+  <svg class="raton" viewBox="0 0 20 30" aria-hidden="true">
+    <rect x="2" y="1.5" width="16" height="27" rx="8" />
+    <path d="M10 7v5" stroke="var(--accent)" stroke-width="2.5" />
+  </svg>
+  <button type="button" aria-label="Sección siguiente">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
+  </button>
+  <span class="pista">Usá la rueda para cambiar de sección</span>
+</nav>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const control = document.querySelector<HTMLElement>('.salto-secciones');
+    const secciones = Array.from(document.querySelectorAll<HTMLElement>('main > section[id]'));
+    if (!control || secciones.length < 2) return;
+    control.hidden = false;
+    const [anterior, siguiente] = control.querySelectorAll('button');
+    const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+    const avanzar = (paso: number) => {
+      const alFinal = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const actual = alFinal ? secciones.length - 1 :
+        secciones.findLastIndex(seccion => seccion.getBoundingClientRect().top <= Math.max(110, innerHeight * .2));
+      const indice = Math.max(0, actual) + paso;
+      const destino = secciones[indice];
+      if (!destino) return;
+      const top = indice === 0 ? 0 : scrollY + destino.getBoundingClientRect().top;
+      window.scrollTo({ top, behavior: reducirMovimiento.matches ? 'instant' : 'smooth' });
+    };
+    anterior.addEventListener('click', () => avanzar(-1));
+    siguiente.addEventListener('click', () => avanzar(1));
+
+    // La inercia del panel táctil puede emitir varios eventos en un solo gesto.
+    let ultimoGiro = -Infinity;
+    let ultimoSalto = -Infinity;
+    control.addEventListener('wheel', evento => {
+      if (evento.ctrlKey || evento.metaKey || evento.shiftKey || Math.abs(evento.deltaY) <= Math.abs(evento.deltaX)) return;
+      evento.preventDefault();
+      const ahora = performance.now();
+      const nuevoGesto = ahora - ultimoGiro > 150;
+      ultimoGiro = ahora;
+      if (!nuevoGesto || ahora - ultimoSalto < 500) return;
+      ultimoSalto = ahora;
+      avanzar(Math.sign(evento.deltaY));
+    }, { passive: false });
+  });
+</script>
+
+<style>
+  .salto-secciones { display: none; }
+  @media (any-pointer: fine) and (min-width: 701px) {
+    .salto-secciones {
+      display: grid;
+      justify-items: center;
+      position: fixed;
+      z-index: 9;
+      right: clamp(8px, (100vw - 1440px) / 4, 28px);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      background: #111311dc;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      opacity: .75;
+    }
+    .salto-secciones:is(:hover, :focus-within) { opacity: 1; }
+    button { display: grid; place-items: center; width: 38px; height: 36px; padding: 0; border: 0; background: none; border-radius: 50%; }
+    button:is(:hover, :focus-visible) { color: var(--accent); }
+    svg { width: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .raton { width: 18px; }
+    .pista {
+      position: absolute;
+      right: calc(100% + 10px);
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 6px 12px;
+      white-space: nowrap;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+      font-size: 12px;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .salto-secciones:is(:hover, :has(:focus-visible)) .pista { visibility: visible; }
+  }
+  @media (max-width: 1000px) {
+    .salto-secciones { right: 2px; }
+    button { width: 26px; }
+  }
+</style>

@@ -205,7 +205,7 @@ function setup() {
           const archive =
             document.querySelector<HTMLDetailsElement>('.project-archive');
           if (archive) {
-            archive.open = filter !== 'Todos';
+            archive.open = true;
             archive.hidden = !archive.querySelector(
               '[data-category]:not([hidden])',
             );

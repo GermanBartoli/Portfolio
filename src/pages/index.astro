@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import NavegacionSecciones from '../components/NavegacionSecciones.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Presence from '../components/Presence.astro';
 import Contact from '../components/Contact.astro';
@@ -11,6 +12,7 @@ import { categorias, projects } from '../data/projects';
 import { profile, experience, education, videos } from '../data/profile';
 ---
 <Layout>
+  <NavegacionSecciones />
   <section id="inicio" class="hero section-shell">
     <div class="hero-top"><span class="eyebrow"><i class="small-dot"></i> GERMAN BARTOLI / DESARROLLADOR</span><span class="hero-coordinate">CÓRDOBA, AR <span id="local-time"></span></span></div>
     <div class="hero-main">
@@ -23,9 +25,12 @@ import { profile, experience, education, videos } from '../data/profile';
   <section id="intro" class="intro section-shell"><span class="eyebrow">01 / LA CURIOSIDAD COMO PUNTO DE PARTIDA</span><h2 class="story-text">Del primer <span>«¿y si…?»</span><br />a algo que podés <em>usar.</em></h2><div class="intro-bottom"><span class="asterisk" aria-hidden="true">✳</span><p>Soy German, desarrollador de software y Técnico Universitario en Programación. Entre aplicaciones, extensiones y proyectos personales, convierto problemas cotidianos en herramientas concretas. Este espacio reúne lo que hago, lo que aprendo y lo que viene.<br /><a class="text-link" href="https://germanbartoli-sobre-mi.pages.dev/">Visitá mi página Sobre mí ↗</a></p></div></section>
   <section id="proyectos" class="projects section-shell">
     <div class="section-heading"><div><span class="eyebrow">02 / DEL CÓDIGO AL MUNDO REAL</span><h2>Trabajo <em>seleccionado.</em></h2></div><span class="section-count">{String(projects.length).padStart(2, '0')} PROYECTOS / 2022—2026</span></div>
-    <div class="filters" role="group" aria-label="Filtrar proyectos">{['Todos', ...categorias].map((category) => <button type="button" data-filter={category} aria-pressed={category === 'Todos'}>{category}<span>{category === 'Todos' ? projects.length : projects.filter(p => p.category === category).length}</span></button>)}</div>
+    <div class="project-controls">
+      <div class="filters" role="group" aria-label="Filtrar proyectos">{['Todos', ...categorias].map((category) => <button type="button" data-filter={category} aria-pressed={category === 'Todos'}>{category}<span>{category === 'Todos' ? projects.length : projects.filter(p => p.category === category).length}</span></button>)}</div>
+      <label class="project-view"><input type="checkbox" /> Mostrar descripciones</label>
+    </div>
     <div class="project-grid">{projects.filter(p => p.featured).map((project, index) => <ProjectCard project={project} index={index} />)}</div>
-    <details class="project-archive"><summary>Los proyectos que me trajeron hasta acá <span>ARCHIVO / 08 <b>+</b></span></summary><div class="project-grid">{projects.filter(p => !p.featured).map((project, index) => <ProjectCard project={project} index={index + projects.filter(p => p.featured).length} />)}</div></details>
+    <details class="project-archive" open><summary>Los proyectos que me trajeron hasta acá <span>ARCHIVO / 08 <b>+</b></span></summary><div class="project-grid">{projects.filter(p => !p.featured).map((project, index) => <ProjectCard project={project} index={index + projects.filter(p => p.featured).length} />)}</div></details>
     <p id="filter-status" class="sr-only" role="status"></p>
     <a class="text-link" href={profile.github} target="_blank" rel="noreferrer">Más código y experimentos en GitHub ↗</a>
   </section>
