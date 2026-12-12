@@ -18,12 +18,12 @@ const graficos = [
 <Layout title="Consumo de Codex · German Bartoli" description="Mi historial de uso de Codex. Explorá tokens, mensajes, herramientas y límites del plan por fecha.">
   <codex-analitica class="analitica section-shell" data-analitica-hash={huella}>
     <script type="application/json" is:inline set:html={JSON.stringify(datos).replaceAll('<','\\u003c')} />
-    <a class="volver-codex" href="/#codex">← Volver al perfil de Codex</a>
     <header class="cabecera-analitica">
-      <div><p class="eyebrow">GERMAN BARTOLI / CODEX</p><h1>Mi historial<br />de <em>consumo.</em></h1></div>
-      <div class="origen-analitica"><i class="small-dot"></i><span>Última consulta<br /><strong>{new Date(analitica.hasta + 'T12:00Z').toLocaleDateString('es-AR',{day:'numeric', month:'long',year:'numeric',timeZone:'UTC'})}</strong></span></div>
+      <a class="volver-codex" href="/#codex">← Volver al perfil de Codex</a>
+      <h1>Mi historial de <em>consumo.</em></h1>
     </header>
     <div class="controles-analitica">
+      <div class="origen-analitica"><i class="small-dot"></i><span>Última consulta<br /><strong>{new Date(analitica.hasta + 'T12:00Z').toLocaleDateString('es-AR',{day:'numeric', month:'long',year:'numeric',timeZone:'UTC'})}</strong></span></div>
       <div class="periodos-analitica" role="group" aria-label="Intervalo de los gráficos">
         {[[7,'7 días'],[30,'30 días'],[90,'90 días'],[0,'Todo']].map(([dias,etiqueta]) => <button type="button" data-rango={dias} aria-pressed={dias === 7}>{etiqueta}</button>)}
       </div>
