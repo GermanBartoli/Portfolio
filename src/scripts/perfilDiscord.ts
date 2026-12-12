@@ -50,10 +50,6 @@ function prepararBanner() {
     boton.querySelector('path')!.setAttribute('d', pausado ? 'M4 2v12l10-6z' : 'M4 2h3v12H4zm5 0h3v12H9z');
   }
   boton.onclick = cambiar;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    if (gif.complete) cambiar();
-    else gif.addEventListener('load', cambiar, { once: true });
-  }
 }
 
 function prepararPerfil() {
@@ -63,7 +59,6 @@ function prepararPerfil() {
   const control = new AbortController();
   const { signal } = control;
   document.addEventListener('astro:before-swap', () => control.abort(), { once: true });
-  const ficha = raiz.querySelector<HTMLElement>('.discord-ficha')!;
   const panel = document.getElementById('discord-panel')!;
   const ajustes = document.getElementById('discord-ajustes')!;
   const rotulo = document.querySelector<HTMLImageElement>('#discord-placa')!;
@@ -77,7 +72,7 @@ function prepararPerfil() {
   const { elegidas } = preferencia;
   const accesos = raiz.querySelectorAll<HTMLButtonElement>('[data-abrir]');
   const opciones = panel.querySelectorAll<HTMLButtonElement>('[data-vista]');
-  let origen: HTMLButtonElement;
+  let origen = raiz.querySelector<HTMLButtonElement>('[data-abrir="actividad"]')!;
   let tienda: Placa[] = [];
   let cargando = false;
   const mas = document.getElementById('discord-mas')!;
@@ -248,17 +243,16 @@ function prepararPerfil() {
     const lateral = rect.left - mover > texto + 24;
     raiz.toggleAttribute('data-lateral', lateral);
     raiz.style.setProperty('--mover', lateral ? `-${mover}px` : '0px');
-    raiz.style.setProperty('--ancho-detalle', lateral ? `${ancho}px` : '100%');
-    ficha.inert = !lateral;
+    if (lateral) raiz.style.setProperty('--ancho-detalle', `${ancho}px`);
+    else raiz.style.removeProperty('--ancho-detalle');
   }
   function cerrar() {
     panel.inert = true;
-    ficha.inert = false;
     raiz!.removeAttribute('data-abierto');
     accesos.forEach((boton) => boton.setAttribute('aria-expanded', 'false'));
     origen.focus({ preventScroll: true });
   }
-  function abrir(vista: string) {
+  function abrir(vista: string, enfocar = true) {
     panel.inert = false;
     ubicar();
     raiz!.setAttribute('data-abierto', vista);
@@ -268,7 +262,7 @@ function prepararPerfil() {
     opciones.forEach((boton) => {
       const activo = boton.dataset.vista === vista;
       boton.setAttribute('aria-pressed', String(activo));
-      if (activo) boton.focus({ preventScroll: true });
+      if (activo && enfocar) boton.focus({ preventScroll: true });
     });
     if (vista === 'placas') void cargarTienda();
   }
@@ -289,6 +283,7 @@ function prepararPerfil() {
   window.addEventListener('resize', ubicar, { signal });
   mostrarInsignias();
   mostrarPlaca();
+  abrir('actividad', false);
 }
 
 document.addEventListener('astro:page-load', prepararPerfil);

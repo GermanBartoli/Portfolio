@@ -1,9 +1,10 @@
-/* La corona y el panel flotan sobre la misma huella de 350 × 405. */
+/* El perfil y el panel comparten la altura disponible en la sección. */
 .discord-frame {
   --oro: #f6d69a;
   --tinta: #f4f1e9;
   --suave: #bebcb2;
-  --ancho-detalle: 100%;
+  --ancho-detalle: 94%;
+  --fin-banner: 182px;
   color: var(--tinta);
   font-size: 12px;
   line-height: 1.4;
@@ -22,12 +23,12 @@
 .discord-conjunto, .discord-ficha { position: absolute; inset: 0; }
 .discord-conjunto { transition: transform .32s ease; }
 .discord-frame[data-abierto] .discord-conjunto { transform: translateX(var(--mover)); }
-.discord-ficha { inset-inline: 3%; transition: opacity .2s ease; }
-.discord-ficha[inert] { opacity: 0; }
+.discord-ficha { inset-inline: 3%; }
+.discord-frame:not([data-lateral])[data-abierto] .discord-body > :not(.discord-identidad) { display: none; }
 .discord-banner {
   position: absolute;
   inset: 59px 0 auto;
-  height: 106px;
+  height: calc(var(--fin-banner) - 56px);
   background:
     radial-gradient(ellipse at top, #b9985d50, transparent 70%),
     repeating-linear-gradient(65deg, transparent 0 27px, #b9985d0c 28px 29px),
@@ -40,10 +41,14 @@
   position: absolute;
   z-index: 2;
   width: 120%;
-  max-width: none;
-  height: auto;
   left: -10%;
   top: calc(60px - 26.8cqw);
+  bottom: -16px;
+  /* Estirar solo las cadenas. La corona, el sol y la luna conservan su proporción. */
+  border-style: solid;
+  border-color: transparent;
+  border-width: 52.1cqw 13.7cqw 13.3cqw;
+  border-image: url('/images/discord/corona.png') 540 142 138 fill stretch;
   mask-image: linear-gradient(transparent, #000 2.5%);
   clip-path: inset(0 2%);
   pointer-events: none;
@@ -62,14 +67,14 @@
 }
 .discord-body {
   position: absolute;
-  inset: 162px 0 0;
+  inset: var(--fin-banner) 0 0;
   padding-inline: 18px;
   background: radial-gradient(ellipse at 0 0, #b8872619, transparent 65%), #101210;
   border-radius: 0 0 15px 15px;
   box-shadow: 0 25px 60px #0004;
 }
-.discord-identidad { height: 51px; position: relative; }
-.discord-identidad .avatar-wrap { position: absolute; left: -3px; bottom: 9px; z-index: 3; }
+.discord-identidad { height: 57px; position: relative; }
+.discord-identidad .avatar-wrap { position: absolute; left: -3px; bottom: 15px; z-index: 3; }
 #discord-status {
   position: absolute;
   bottom: calc(100% + 6px);
@@ -83,7 +88,7 @@
 }
 .discord-identidad .discord-rotulo {
   position: absolute;
-  inset: -2px -7px 4px 77px;
+  inset: -2px -7px 10px 77px;
   overflow: hidden;
   border-radius: 9px;
   background: #24242b;
@@ -152,7 +157,7 @@
 .discord-conexiones {
   display: grid;
   grid-template-columns: 43% 1fr;
-  gap: 8px;
+  gap: 12px 8px;
   font-size: 12px;
   font-weight: 500;
 }
@@ -161,8 +166,8 @@
 .discord-conexiones img { padding: 3px; border-radius: 6px; background: white; }
 .discord-pie {
   border-top: 1px solid #ffffff15;
-  margin-top: 12px;
-  padding-top: 9px;
+  margin-top: 18px;
+  padding-top: 13px;
   font-weight: 600;
 }
 .discord-pie img { filter: invert(1); }
@@ -185,17 +190,17 @@
 /* La actividad y los ajustes tienen desplazamiento propio. */
 #discord-panel {
   position: absolute;
-  right: 0;
-  top: 0;
+  right: 3%;
+  top: calc(var(--fin-banner) + 57px);
   bottom: 0;
   width: var(--ancho-detalle);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  z-index: 4;
+  z-index: 1;
   isolation: isolate;
   background: radial-gradient(ellipse at top left, #352c1d, transparent 95%), #141511;
-  border-radius: 16px;
+  border-radius: 0 0 15px 15px;
   box-shadow: inset 0 0 0 1px #e3c48338;
   clip-path: inset(0 0 0 0);
   visibility: visible;
@@ -228,7 +233,7 @@
 #discord-panel > section {
   min-height: 0;
   flex: 1;
-  padding: 15px;
+  padding: 12px 15px;
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -244,7 +249,7 @@
   padding: 14px;
 }
 .activity-label, .activity-recent-title { font-size: 12px; font-weight: 600; margin-bottom: 10px; }
-.activity-recent-title { margin-top: 20px; }
+.activity-recent-title { margin-top: 14px; }
 .activity-content { display: flex; align-items: center; gap: 12px; }
 .activity-content img { width: 32%; aspect-ratio: 1; object-fit: cover; border-radius: 7px; }
 .activity-recent img { width: 40px; }
@@ -252,10 +257,10 @@
 #discord-juegos img { object-fit: contain; }
 .activity-text { font-size: 14px; min-width: 0; }
 .activity-text p { font-size: 12px; margin-top: 5px; color: var(--suave); }
-.activity-progress { height: 4px; margin: 15px 0 5px; border-radius: 4px; background: #ffffff26; overflow: hidden; }
+.activity-progress { height: 4px; margin: 9px 0 5px; border-radius: 4px; background: #ffffff26; overflow: hidden; }
 .activity-progress span { display: block; height: 100%; background: var(--oro); }
 .activity-time { font-size: 11px; font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; margin-top: 6px; }
-.activity a { display: inline-block; margin-top: 12px; color: var(--oro); font-weight: 600; }
+.activity a { display: inline-block; margin-top: 6px; color: var(--oro); font-weight: 600; }
 #discord-ajustes { border-top: 1px solid #ffffff20; padding: 12px 15px; }
 #discord-ajustes button, #discord-todas, #discord-panel .discord-leyenda a { color: var(--oro); font-weight: 600; }
 #discord-logro { display: flex; align-items: center; gap: 12px; min-height: 80px; font-size: 11px; color: var(--suave); }
@@ -305,6 +310,19 @@
 }
 #discord-placas button:has(img) { min-height: 48px; padding-right: 30%; }
 #discord-placas button img { z-index: -1; }
+.discord-frame:not([data-lateral]) .discord-menu button { height: 35px; }
+.discord-frame:not([data-lateral]) #discord-ajustes { padding-block: 6px; }
+.discord-frame:not([data-lateral]) #discord-panel > section { padding-block: 8px; }
+.discord-frame:not([data-lateral]) {
+  #vista-actividad > h4 { display: none; }
+  .activity { padding: 8px; margin: 0 0 8px; }
+  .activity-label { margin-bottom: 5px; }
+  .activity-content img { max-width: 55px; }
+  .activity-text { font-size: 12px; }
+  .activity-text p { margin-top: 2px; font-size: 11px; }
+  .activity-progress { margin-block: 7px 3px; }
+  .activity-time { margin-top: 3px; }
+}
 @media (max-width: 700px) {
   .discord-frame { overflow-x: clip; overflow-clip-margin: 16px; }
 }
