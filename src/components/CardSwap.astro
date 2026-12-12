@@ -1,0 +1,159 @@
+---
+import '../styles/card-swap.css';
+
+interface Props {
+  id?: string;
+  fotos: { src: string; titulo: string; alt: string; encuadre?: string; rotuloDerecho?: boolean }[];
+  etiqueta: string;
+  // Desactivado por defecto para que las fotos no se muevan mientras se lee la página.
+  auto?: boolean;
+  // Segundos entre cambios cuando se activa el avance automático.
+  every?: number;
+}
+
+const { id, fotos, etiqueta, auto = false, every = 4 } = Astro.props;
+---
+<card-swap id={id} class="csw" role="group" aria-label={etiqueta} data-intervalo={auto ? every : undefined}>
+  <div class="csw-pila" style={{ '--ultimo': Math.max(1, fotos.length - 1) }}>
+    <div class="csw-stage">
+      {fotos.map(({ src, titulo, alt, encuadre, rotuloDerecho }, indice) => (
+        <div class="csw-card" style={{ '--k': indice }} inert={indice !== 0}>
+          <button type="button" class="csw-pasar" aria-label={`${titulo}. Pasar a la foto siguiente`} aria-description={alt}>
+            <img class="csw-photo" style={{ objectPosition: encuadre }} src={src} alt={alt} loading="lazy" draggable="false" />
+            <span class="csw-tag" data-derecha={rotuloDerecho}>{titulo}</span>
+          </button>
+          <button type="button" class="csw-ampliar" data-photo={src} data-caption={alt}
+            aria-label={`Ampliar foto: ${alt}`} title="Ampliar foto" aria-haspopup="dialog">↗</button>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="csw-titulo"><slot /></div>
+  <div class="csw-controles">
+    <p>Tocá o arrastrá la foto para pasar a la siguiente.</p>
+    <div class="csw-navegacion">
+      <button type="button" data-paso="-1" aria-label="Foto anterior">←</button>
+      <span aria-live="polite" aria-atomic="true"><b>01</b> / {String(fotos.length).padStart(2, '0')}</span>
+      <button type="button" data-paso="1" aria-label="Foto siguiente">→</button>
+    </div>
+  </div>
+</card-swap>
+
+<script>
+  /* Card swap de Bencho · Copyright (c) 2026 Lorenzo Cabra · MIT · https://bencho.dev/licence
+     Las fotos se apilan en profundidad, hacia arriba y a la derecha. Al tocar
+     o lanzar la primera, pasa al fondo y el resto se adelanta un lugar.
+
+     Cada tarjeta ocupa una posición fija. Solo cambia el orden. La tarjeta
+     enviada al fondo recibe su nuevo z-index de inmediato y viaja detrás de
+     las demás. Por eso la perspectiva va en el escenario plano y la profundidad
+     no decide qué tarjeta se pinta primero. */
+  class CardSwap extends HTMLElement {
+    private eventos?: AbortController;
+
+    disconnectedCallback() {
+      this.eventos?.abort();
+    }
+
+    connectedCallback() {
+      this.eventos = new AbortController();
+      const { signal } = this.eventos;
+      const tarjetas = Array.from(this.querySelectorAll<HTMLElement>('.csw-card'));
+      const contador = this.querySelector('.csw-navegacion b');
+      if (tarjetas.length < 2 || !contador) return;
+      let frente = tarjetas.findIndex(tarjeta => !tarjeta.inert);
+      let arrastre: AbortController | undefined;
+      let gestoReal = false;
+
+      // Ningún arrastre sobrevive al cambio. Al soltar, cada tarjeta vuelve
+      // a su posición aunque se la haya dejado lejos de la pila.
+      const soltar = () => {
+        arrastre?.abort();
+        arrastre = undefined;
+        const { style } = tarjetas[frente];
+        style.transition = '';
+        style.transform = '';
+      };
+
+      const pasar = (paso = 1) => {
+        soltar();
+        const foco = document.activeElement;
+        const mantenerFoco = tarjetas[frente].contains(foco);
+        frente = (frente + paso + tarjetas.length) % tarjetas.length;
+        tarjetas.forEach((tarjeta, indice) => {
+          // El CSS convierte la posición en --t. El arrastre escribe transform
+          // directamente y tiene prioridad hasta que se suelta la tarjeta.
+          tarjeta.style.setProperty('--k', String((indice - frente + tarjetas.length) % tarjetas.length));
+          tarjeta.inert = indice !== frente;
+        });
+        contador.textContent = String(frente + 1).padStart(2, '0');
+        if (mantenerFoco) {
+          const destino = foco?.matches('[data-photo]') ? '[data-photo]' : '.csw-pasar';
+          tarjetas[frente].querySelector<HTMLButtonElement>(destino)?.focus({ preventScroll: true });
+        }
+      };
+
+      /* Solo se mueve la tarjeta tomada. La ventana sigue el gesto aunque el
+         puntero salga de la pila o pase sobre otra foto. Un gesto real tiene
+         prioridad sobre uno simulado. La resistencia elástica limita el
+         recorrido a 160 px aunque el arrastre sea mucho más largo. */
+      for (const tarjeta of tarjetas) {
+        const boton = tarjeta.querySelector<HTMLButtonElement>('.csw-pasar')!;
+        boton.addEventListener('click', evento => {
+          // El teclado y los lectores de pantalla activan el botón sin puntero.
+          if (evento.detail === 0) pasar();
+        }, { signal });
+        boton.addEventListener('pointerdown', inicio => {
+          if (tarjeta.inert || !inicio.isPrimary || inicio.button !== 0) return;
+          if (arrastre && inicio.isTrusted && !gestoReal) soltar();
+          if (arrastre) return;
+          gestoReal = inicio.isTrusted;
+          arrastre = new AbortController();
+          const opciones = { signal: arrastre.signal };
+          const mismoGesto = (evento: PointerEvent) =>
+            evento.pointerId === inicio.pointerId && evento.isTrusted === inicio.isTrusted;
+          const limitar = (d: number) => 160 * Math.tanh(d / 160);
+          tarjeta.style.transition = 'none';
+          window.addEventListener('pointermove', evento => {
+            if (!mismoGesto(evento)) return;
+            const x = limitar(evento.clientX - inicio.clientX);
+            const y = limitar(evento.clientY - inicio.clientY);
+            tarjeta.style.transform = `var(--t) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(x * .05).toFixed(2)}deg)`;
+          }, opciones);
+          const terminar = (evento: PointerEvent) => {
+            if (!mismoGesto(evento)) return;
+            const distancia = Math.hypot(evento.clientX - inicio.clientX, evento.clientY - inicio.clientY);
+            const rapido = distancia / Math.max(1, evento.timeStamp - inicio.timeStamp) > .6;
+            // Un toque, un recorrido largo o un lanzamiento rápido mandan la foto al fondo.
+            if (evento.type !== 'pointercancel' && (distancia < 6 || distancia > 70 || (rapido && distancia > 24))) pasar();
+            // Si el gesto se cancela o no alcanza, la foto vuelve al frente.
+            else soltar();
+          };
+          window.addEventListener('pointerup', terminar, opciones);
+          window.addEventListener('pointercancel', terminar, opciones);
+          window.addEventListener('blur', soltar, opciones);
+        }, { signal });
+      }
+      this.querySelectorAll<HTMLButtonElement>('[data-paso]').forEach(boton => {
+        boton.addEventListener('click', () => pasar(Number(boton.dataset.paso)), { signal });
+      });
+      this.addEventListener('keydown', evento => {
+        if (evento.key !== 'ArrowLeft' && evento.key !== 'ArrowRight') return;
+        evento.preventDefault();
+        pasar(evento.key === 'ArrowLeft' ? -1 : 1);
+      }, { signal });
+
+      // Con avance automático, se pausa al apuntar, arrastrar o usar el teclado.
+      const segundos = Number(this.dataset.intervalo);
+      if (segundos) {
+        const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+        const reloj = window.setInterval(() => {
+          if (!reducir.matches && !document.hidden && !arrastre && !this.matches(':hover, :focus-within')) pasar();
+        }, Math.max(1.5, segundos) * 1000);
+        signal.addEventListener('abort', () => clearInterval(reloj));
+      }
+      signal.addEventListener('abort', soltar);
+    }
+  }
+  customElements.define('card-swap', CardSwap);
+</script>

@@ -1,0 +1,125 @@
+/* Card swap de Bencho. Cada foto comparte centro de curvatura con su marco.
+   La propia pila y un borde fino crean la profundidad, sin sombras difusas. */
+.csw {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 16px clamp(32px, 6vw, 90px);
+  align-items: center;
+  max-width: 1160px;
+  margin: 40px auto;
+  font-family: var(--font);
+}
+.csw-pila {
+  position: relative;
+  grid-row: 1 / 3;
+  isolation: isolate;
+  aspect-ratio: 1 / .69;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.csw-stage {
+  position: absolute;
+  left: 2%;
+  bottom: 8%;
+  width: 75%;
+  aspect-ratio: 1.6;
+  /* El escenario plano respeta el z-index de inmediato. La perspectiva
+     apunta al centro de la pila y escala con ella, también en el celular. */
+  perspective: 155cqw;
+  perspective-origin: 64% 38%;
+}
+.csw-card {
+  /* Las ocho fotos se reparten la profundidad disponible. Así la última
+     asoma por arriba y a la derecha sin salirse del ancho de la galería. */
+  --paso: calc(var(--k) / var(--ultimo));
+  --t: translate3d(calc(43% * var(--paso)), calc(-36% * var(--paso)), calc(-32cqw * var(--paso))) skewY(6deg);
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--ultimo) - var(--k) + 1);
+  padding: 3px;
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
+  transform: var(--t);
+  transition: transform 600ms cubic-bezier(.22, 1, .36, 1);
+  backface-visibility: hidden;
+}
+.csw-pasar, .csw-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 17px;
+}
+.csw-pasar {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.csw-pasar:active { cursor: grabbing; }
+.csw-photo { object-fit: cover; pointer-events: none; }
+.csw-tag, .csw-ampliar {
+  position: absolute;
+  bottom: 14px;
+  background: var(--panel);
+  border-radius: 999px;
+}
+.csw-tag {
+  left: 14px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  pointer-events: none;
+}
+.csw-ampliar, .csw-navegacion button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 21px;
+  line-height: 1;
+  transition: background .2s, color .2s;
+}
+.csw-ampliar { right: 14px; }
+/* En algunas fotos hay caras en la esquina inferior izquierda. */
+.csw-tag[data-derecha] { left: auto; right: 66px; bottom: 19px; }
+.csw-card[inert] :is(.csw-ampliar, .csw-tag) { visibility: hidden; }
+.csw-titulo {
+  align-self: end;
+  font: 600 clamp(28px, 3vw, 44px)/1.1 var(--display);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.csw-controles { align-self: start; }
+.csw-navegacion {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.csw-navegacion b { color: var(--ink); }
+.csw-navegacion button { background: transparent; }
+.csw-ampliar:is(:hover, :focus-visible), .csw-navegacion button:is(:hover, :focus-visible) {
+  background: var(--accent);
+  color: var(--bg);
+}
+@container (max-width: 480px) {
+  .csw-tag { left: 10px; bottom: 10px; font-size: 11px; padding: 5px 9px; }
+  .csw-tag[data-derecha] { right: 58px; bottom: 16px; }
+  .csw-ampliar { bottom: 8px; right: 8px; }
+}
+@media (max-width: 760px) {
+  .csw { grid-template-columns: 1fr; margin: 32px auto; max-width: 480px; }
+  .csw-pila { grid-row: 2; }
+  .csw-titulo { font-size: clamp(23px, 6vw, 30px); }
+  .csw-navegacion { margin-top: 14px; }
+}

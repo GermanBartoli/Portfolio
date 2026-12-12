@@ -2058,13 +2058,6 @@ dialog > p {
 .fidelity-links .fidelia-original { background: url("/images/fidelity/fidelia.jpg") center / cover; }
 .fidelity-links span { display: flex; justify-content: space-between; padding: 14px 16px; font-size: 14px; }
 .fidelity-links b { color: var(--accent); }
-.fidelity-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
-.fidelity-photos button { position: relative; cursor: pointer; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #1c201b; }
-.fidelity-photos img { width: 100%; height: 175px; object-fit: cover; transition: transform .3s; }
-.fidelity-photos button[data-photo="/images/fidelity/equipo-5.jpg"] img { object-position: center 15%; }
-.fidelity-photos button:hover img { transform: scale(1.04); }
-.fidelity-photos span { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; border-radius: 50%; width: 28px; height: 28px; color: white; background: #111b; }
-.gallery-hint { font-size: 12px; color: var(--muted); margin: 16px 0; }
 #photo-dialog { width: min(1100px, 95vw); max-height: 94dvh; padding: 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--text); }
 #photo-dialog::backdrop { background: #000d; backdrop-filter: blur(10px); }
 #photo-expanded { display: block; max-width: none; max-height: none; height: auto; margin: auto; }
@@ -2160,8 +2153,6 @@ dialog > p {
   .fidelity-links { grid-template-columns: 1fr; }
   .fidelity-links > * { display: grid; grid-template-columns: 100px 1fr; align-items: center; }
   .fidelity-links img { height: 70px; }
-  .fidelity-photos { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-  .fidelity-photos img { height: 125px; }
   .activity-section { padding: 18px 0; }
   .activity-profile { grid-template-columns: auto 1fr; gap: 2px 12px; margin-bottom: 10px; }
   .activity-profile h2 { font-size: 22px; }
