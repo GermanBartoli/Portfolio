@@ -1,6 +1,7 @@
 export interface Project {
   slug: string;
-  repositorio?: string;
+  // Si se omite se usa el slug. null indica una ficha sin enlaces ni consultas a GitHub.
+  repositorio?: string | null;
   title: string;
   category: 'Extensiones' | 'Web' | 'Software';
   year: number;
@@ -15,6 +16,45 @@ export interface Project {
 
 // Orden editorial: proyectos recientes primero; el archivo conserva el recorrido anterior.
 export const projects: Project[] = [
+  {
+    slug: 'boveda-bartoli',
+    title: 'Bóveda Bartoli',
+    category: 'Web',
+    year: 2026,
+    description: 'Reúne mis sitios en un solo panel. Desde ahí organizo los accesos y veo qué proyectos necesitan actualizaciones.',
+    stack: ['TypeScript', 'Cloudflare Workers', 'D1'],
+    image: '/images/boveda-bartoli.png',
+    imageNote: 'Ilustración creada con IA de una caja fuerte con fichas de vidrio.',
+    featured: true,
+    privateRepo: true,
+    repositorio: null,
+  },
+  {
+    slug: 'actualizador-codex',
+    title: 'Actualizador de Codex',
+    category: 'Software',
+    year: 2026,
+    description: 'Cada día actualiza los gráficos de consumo de Codex en este portfolio y conserva el historial para comparar períodos.',
+    stack: ['Node.js', 'JavaScript'],
+    image: '/images/actualizador-codex.png',
+    imageNote: 'Ilustración creada con IA de un gráfico de barras rodeado por una flecha de actualización.',
+    featured: true,
+    privateRepo: true,
+    repositorio: null,
+  },
+  {
+    slug: 'secretaria-german',
+    title: 'Secretaría de Germán',
+    category: 'Web',
+    year: 2026,
+    description: 'Mi asistente personal sigue tareas programadas y me avisa por Telegram cuando hay novedades, incluso con la computadora apagada.',
+    stack: ['JavaScript', 'Cloudflare Workers', 'Telegram'],
+    image: '/images/secretaria-german.png',
+    imageNote: 'Ilustración creada con IA de una agenda de tareas y un avión de papel azul.',
+    featured: true,
+    privateRepo: true,
+    repositorio: null,
+  },
   {
     slug: 'GermanPulsoWindows',
     title: 'Germán Pulso para Windows',
