@@ -31,6 +31,13 @@ const graficos = [
     </div>
     <noscript>Activá JavaScript para explorar los gráficos.</noscript>
     <div class="paneles-analitica">
+      <section class="panel-analitica saldo-analitica" data-saldo>
+        <header><div><h2>Saldo semanal</h2><p data-corte>Última medición del período</p></div></header>
+        <strong class="total-analitica" data-restante></strong>
+        <progress max="100" aria-label="Porcentaje disponible del límite semanal"></progress>
+        <p class="detalle-saldo" data-reinicio></p>
+        <div class="historia-saldo" data-historia></div>
+      </section>
       {graficos.map(g => <section class="panel-analitica" data-grafico={g.id}>
         <header><div><h2>{g.titulo}</h2><p data-unidad>{g.unidad}</p></div>
           {g.opciones.length > 0 && <select aria-label={`Desglose de ${g.titulo}`}>{g.opciones.map(([k,v]) => <option value={k}>{v}</option>)}</select>}
@@ -40,13 +47,6 @@ const graficos = [
         <div class="leyenda-analitica" data-leyenda></div>
         <div class="lectura-analitica" data-lectura aria-live="polite"></div>
       </section>)}
-      <section class="panel-analitica saldo-analitica" data-saldo>
-        <header><div><h2>Saldo semanal</h2><p data-corte>Última medición del período</p></div></header>
-        <strong class="total-analitica" data-restante></strong>
-        <progress max="100" aria-label="Porcentaje disponible del límite semanal"></progress>
-        <p class="detalle-saldo" data-reinicio></p>
-        <div class="historia-saldo" data-historia></div>
-      </section>
     </div>
     <section class="panel-analitica limites-analitica">
       <header><div><h2>Historial del plan</h2><p>Consumo estimado por período. Corte del {new Date(analitica.cortePlan).toLocaleString('es-AR', {timeZone:'UTC',dateStyle:'short',timeStyle:'short'})} UTC.</p></div>
