@@ -5,17 +5,17 @@ minimumReleaseAgeExclude:
   - "@cloudflare/workers-types@5.20261208.1 || 5.20261210.1"
   - "ws@8.23.2"
   - '@rolldown/pluginutils@1.1.2'
-  - "@cloudflare/workerd-darwin-64@1.20261109.1 || 1.20261208.1"
-  - "@cloudflare/workerd-darwin-arm64@1.20261109.1 || 1.20261208.1"
-  - "@cloudflare/workerd-linux-64@1.20261109.1 || 1.20261208.1"
-  - "@cloudflare/workerd-linux-arm64@1.20261109.1 || 1.20261208.1"
-  - "@cloudflare/workerd-windows-64@1.20261109.1 || 1.20261208.1"
+  - "@cloudflare/workerd-darwin-64@1.20261109.1 || 1.20261208.1 || 1.20261210.1"
+  - "@cloudflare/workerd-darwin-arm64@1.20261109.1 || 1.20261208.1 || 1.20261210.1"
+  - "@cloudflare/workerd-linux-64@1.20261109.1 || 1.20261208.1 || 1.20261210.1"
+  - "@cloudflare/workerd-linux-arm64@1.20261109.1 || 1.20261208.1 || 1.20261210.1"
+  - "@cloudflare/workerd-windows-64@1.20261109.1 || 1.20261208.1 || 1.20261210.1"
   - astro@7.4.8 || 7.5.0 || 7.5.1
   - miniflare@5.20261109.0-beta || 5.20261117.0-beta || 5.20261123.1-beta || 5.20261127.1-beta || 5.20261129.0-beta || 5.20261207.1
-  - workerd@1.20261109.1 || 1.20261208.1
+  - workerd@1.20261109.1 || 1.20261208.1 || 1.20261210.1
   - wrangler@4.159.0 || 4.164.0 || 4.168.0 || 4.169.1 || 4.170.0 || 4.172.1
   - '@cloudflare/workers-utils@0.59.0 || 0.60.0 || 0.63.0'
-  - devtools-protocol@0.0.1768055
+  - devtools-protocol@0.0.1770789
   - srvx@1.0.9
   - "@rolldown/binding-android-arm-eabi@1.5.0"
   - "@rolldown/binding-android-arm64@1.5.0"
@@ -41,9 +41,12 @@ minimumReleaseAgeExclude:
   - "@astrojs/runtime@0.1.4"
   - "@astrojs/vite-plugin-astro@0.1.5 || 0.1.6"
   - "@astrojs/ts-content-mapper@0.2.1"
+  - postcss@8.5.35
 
 # Mantener el runtime WASM compatible con el compilador de Astro.
 overrides:
+  postcss: 8.5.35
+  unifont: 1.1.0
   "@types/node": 26.6.12
   "unstorage>lru-cache": 11.6.0
   # Wrangler fija el SDK anterior. El parche elimina la carga del adaptador web retirado en la versión 7.
@@ -53,9 +56,9 @@ overrides:
   '@emnapi/wasi-threads': 2.3.0
   '@tybys/wasm-util': 0.11.0
   "wrangler@4.173.1>cloudflare": 7.5.0
-  workerd: 1.20261208.1
-  "wrangler@4.173.1>devtools-protocol": 0.0.1768055
-  "@babel/parser": "8.1.6"
+  workerd: 1.20261210.1
+  "wrangler@4.173.1>devtools-protocol": 0.0.1770789
+  "@babel/parser": "8.1.7"
   "@babel/types": "8.1.6"
   "@cloudflare/workers-types": "5.20261210.1"
   "@jridgewell/trace-mapping": "0.3.31"
@@ -65,13 +68,13 @@ overrides:
   "@types/ws": "8.18.2"
   "@types/yargs": "17.0.35"
   "chalk": "6.0.1"
-  "chokidar": "6.0.0"
+  "chokidar": "6.0.1"
   "commander": "15.1.0"
   "css-select": "7.0.0"
   "css-tree": "3.2.1"
   "dotenv": "18.0.10"
   "error-stack-parser-es": "2.0.1"
-  "h3": "2.0.8"
+  "h3": "2.1.1"
   "mdn-data": "2.38.1"
   "nanoid": "6.0.2"
   "path-to-regexp": "9.0.1"
