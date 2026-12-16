@@ -88,7 +88,16 @@ test('el tablero conserva el orden, las portadas locales y los destinos de cada 
     'League of Legends', 'Counter-Strike 2', 'Minecraft: Java Edition', 'AdventureQuest Worlds: Infinity',
     'Dead by Daylight', 'Resident Evil 4: Ultimate HD Edition', 'The Talos Principle', 'Minecraft Dungeons',
   ]);
-  assert.match(meGustan[5].url, /\/254700\//);
+  assert.deepEqual(meGustan.map(({ url }) => url), [
+    'https://www.leagueoflegends.com/es-ar/',
+    'https://www.counter-strike.net/cs2?l=spanish',
+    'https://www.minecraft.net/es-es/store/minecraft-java-bedrock-edition-pc',
+    'https://aq2d.com/',
+    'https://deadbydaylight.com/',
+    'https://www.residentevil.com/4/',
+    'https://www.croteam.com/talosprinciple/',
+    'https://www.minecraft.net/es-es/about-dungeons',
+  ]);
   for (const { portada } of meGustan) {
     assert.ok(existsSync(new URL('../public/images/discord/tablero/' + portada, import.meta.url)), portada);
   }

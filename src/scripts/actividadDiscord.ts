@@ -54,15 +54,15 @@ function portada({ assets, application_id }: Actividad) {
 
 // El tablero es una selección del perfil, independiente de la actividad en vivo.
 export const favorito = { nombre: 'League of Legends', url: 'https://www.leagueoflegends.com/es-ar/', portada: 'league-of-legends.png' };
-const counter = { nombre: 'Counter-Strike 2', url: 'https://store.steampowered.com/app/730/', portada: 'counter-strike-2.png' };
+const counter = { nombre: 'Counter-Strike 2', url: 'https://www.counter-strike.net/cs2?l=spanish', portada: 'counter-strike-2.png' };
 export const enRotacion = [favorito];
 export const meGustan = [
   favorito, counter,
   { nombre: 'Minecraft: Java Edition', url: 'https://www.minecraft.net/es-es/store/minecraft-java-bedrock-edition-pc', portada: 'minecraft-java.png' },
-  { nombre: 'AdventureQuest Worlds: Infinity', url: 'https://store.steampowered.com/app/1979810/', portada: 'aqworlds-infinity.png' },
-  { nombre: 'Dead by Daylight', url: 'https://store.steampowered.com/app/381210/', portada: 'dead-by-daylight.png' },
-  { nombre: 'Resident Evil 4: Ultimate HD Edition', url: 'https://store.steampowered.com/app/254700/', portada: 'resident-evil-4-hd.png' },
-  { nombre: 'The Talos Principle', url: 'https://store.steampowered.com/app/257510/', portada: 'the-talos-principle.png' },
+  { nombre: 'AdventureQuest Worlds: Infinity', url: 'https://aq2d.com/', portada: 'aqworlds-infinity.png' },
+  { nombre: 'Dead by Daylight', url: 'https://deadbydaylight.com/', portada: 'dead-by-daylight.png' },
+  { nombre: 'Resident Evil 4: Ultimate HD Edition', url: 'https://www.residentevil.com/4/', portada: 'resident-evil-4-hd.png' },
+  { nombre: 'The Talos Principle', url: 'https://www.croteam.com/talosprinciple/', portada: 'the-talos-principle.png' },
   { nombre: 'Minecraft Dungeons', url: 'https://www.minecraft.net/es-es/about-dungeons', portada: 'minecraft-dungeons.jpg' },
 ];
 
