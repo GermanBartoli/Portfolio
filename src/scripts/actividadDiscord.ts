@@ -52,11 +52,24 @@ function portada({ assets, application_id }: Actividad) {
     return `https://cdn.discordapp.com/app-assets/${application_id}/${imagen}.png`;
 }
 
-// Selección visible en el perfil compartido. No representa un historial en vivo.
+// El tablero es una selección del perfil, independiente de la actividad en vivo.
+export const favorito = { nombre: 'League of Legends', url: 'https://www.leagueoflegends.com/es-ar/', portada: 'league-of-legends.png' };
+const counter = { nombre: 'Counter-Strike 2', url: 'https://store.steampowered.com/app/730/', portada: 'counter-strike-2.png' };
+export const enRotacion = [favorito];
+export const meGustan = [
+  favorito, counter,
+  { nombre: 'Minecraft: Java Edition', url: 'https://www.minecraft.net/es-es/store/minecraft-java-bedrock-edition-pc', portada: 'minecraft-java.png' },
+  { nombre: 'AdventureQuest Worlds: Infinity', url: 'https://store.steampowered.com/app/1979810/', portada: 'aqworlds-infinity.png' },
+  { nombre: 'Dead by Daylight', url: 'https://store.steampowered.com/app/381210/', portada: 'dead-by-daylight.png' },
+  { nombre: 'Resident Evil 4: Ultimate HD Edition', url: 'https://store.steampowered.com/app/254700/', portada: 'resident-evil-4-hd.png' },
+  { nombre: 'The Talos Principle', url: 'https://store.steampowered.com/app/257510/', portada: 'the-talos-principle.png' },
+  { nombre: 'Minecraft Dungeons', url: 'https://www.minecraft.net/es-es/about-dungeons', portada: 'minecraft-dungeons.jpg' },
+];
+
 export const juegosDelPerfil = [
-  { nombre: 'League of Legends', imagen: '/images/discord/league-of-legends.png' },
-  { nombre: 'How to Fish', imagen: '/images/discord/how-to-fish.png' },
-  { nombre: 'Counter-Strike 2', imagen: '/images/discord/counter-strike-2.png' },
+  { ...favorito, imagen: '/images/discord/league-of-legends.png' },
+  { nombre: 'How to Fish', url: 'https://store.steampowered.com/app/4001890/', imagen: '/images/discord/how-to-fish.png' },
+  { ...counter, imagen: '/images/discord/counter-strike-2.png' },
 ];
 
 function ficha(actividad: Actividad) {
@@ -68,6 +81,7 @@ function ficha(actividad: Actividad) {
   return {
     clave, nombre: name, tipo: type, titulo: details || name, estado: state,
     imagen: portada(actividad) ?? juegosDelPerfil.find((juego) => juego.nombre === name)?.imagen,
+    juego: type === 0 ? [...juegosDelPerfil, ...meGustan].find((juego) => juego.nombre === name)?.url : undefined,
     enlace, inicio: timestamps?.start, fin: timestamps?.end,
   };
 }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { imagenPlaca, insignias, placasBase, placasDeTienda, propias } from '../src/data/discord.ts';
-import { actividadesPublicas, recientesDeVisita } from '../src/scripts/actividadDiscord.ts';
+import { actividadesPublicas, recientesDeVisita, favorito, enRotacion, meGustan, juegosDelPerfil } from '../src/scripts/actividadDiscord.ts';
 
 const juego = { type: 0, name: 'Un juego', application_id: '100', assets: { large_image: '99' } };
 const musica = {
@@ -79,6 +79,29 @@ test('el juego del perfil usa su icono local y nunca se agrega como actividad po
   const [ficha] = actividadesPublicas({ activities: [{ type: 0, name: 'How to Fish' }] });
   assert.equal(ficha.imagen, '/images/discord/how-to-fish.png');
   assert.ok(existsSync(new URL('../public' + ficha.imagen, import.meta.url)));
+});
+
+test('el tablero conserva el orden, las portadas locales y los destinos de cada edición', () => {
+  assert.equal(favorito.nombre, 'League of Legends');
+  assert.deepEqual(enRotacion, [favorito]);
+  assert.deepEqual(meGustan.map(({ nombre }) => nombre), [
+    'League of Legends', 'Counter-Strike 2', 'Minecraft: Java Edition', 'AdventureQuest Worlds: Infinity',
+    'Dead by Daylight', 'Resident Evil 4: Ultimate HD Edition', 'The Talos Principle', 'Minecraft Dungeons',
+  ]);
+  assert.match(meGustan[5].url, /\/254700\//);
+  for (const { portada } of meGustan) {
+    assert.ok(existsSync(new URL('../public/images/discord/tablero/' + portada, import.meta.url)), portada);
+  }
+});
+
+test('solo los juegos conocidos enlazan a una página del catálogo al jugar', () => {
+  for (const { nombre, url } of [...juegosDelPerfil, ...meGustan]) {
+    const [ficha] = actividadesPublicas({ activities: [{ type: 0, name: nombre, details_url: 'https://otro.example/' }] });
+    assert.equal(ficha.juego, url);
+    assert.equal(new URL(url).protocol, 'https:');
+  }
+  assert.equal(actividadesPublicas({ activities: [juego] })[0].juego, undefined);
+  assert.equal(actividadesPublicas({ activities: [{ ...musica, name: favorito.nombre }] })[0].juego, undefined);
 });
 
 test('la tienda acepta placas únicas, conserva la precisión del identificador y limita las imágenes al CDN', () => {

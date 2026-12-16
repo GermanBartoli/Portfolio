@@ -1,6 +1,7 @@
 ---
 import { profile } from '../data/profile';
 import { propias, imagenPlaca, placasBase } from '../data/discord';
+import { favorito, enRotacion, meGustan } from '../scripts/actividadDiscord';
 import '../styles/discord.css';
 
 const conexiones = [
@@ -9,7 +10,12 @@ const conexiones = [
   { red: 'PlayStation', icono: 'playstation', cuenta: 'KillerBiss1' },
   { red: 'Reddit', icono: 'reddit', cuenta: 'KillerBiss', url: 'https://www.reddit.com/user/KillerBiss/' },
 ];
-const vistas = [['actividad', 'Actividad'], ['insignias', 'Insignias'], ['placas', 'Placas']];
+const vistas = [['actividad', 'Actividad'], ['tablero', 'Tablero'], ['insignias', 'Insignias'], ['placas', 'Placas']];
+const tablero = [
+  { titulo: 'Favorite Game', juegos: [favorito] },
+  { titulo: 'Games in Rotation', juegos: enRotacion },
+  { titulo: 'Games I Like', juegos: meGustan },
+];
 ---
 <div class="discord-frame" data-discord-id={profile.discordId}>
   <div class="discord-conjunto">
@@ -83,6 +89,21 @@ const vistas = [['actividad', 'Actividad'], ['insignias', 'Insignias'], ['placas
         <div id="discord-activities"><p class="presence-empty">Consultando mi actividad actual.</p></div>
         <div id="discord-juegos" hidden></div>
         <small>Discord × Lanyard</small>
+      </section>
+      <section id="vista-tablero" hidden>
+        {tablero.map(({ titulo, juegos }) => (
+          <div class="discord-grupo">
+            <h4 lang="en">{titulo}</h4>
+            <div class:list={['discord-portadas', { 'discord-destacado': juegos.length === 1 }]}>
+              {juegos.map(({ nombre, url, portada }) => (
+                <a href={url} target="_blank" rel="noreferrer" title={nombre}>
+                  <img src={`/images/discord/tablero/${portada}`} width="90" height="120" loading="lazy" alt={juegos.length === 1 ? '' : nombre} />
+                  {juegos.length === 1 && <><strong>{nombre}</strong><span aria-hidden="true">↗</span></>}
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
       <section id="vista-insignias" hidden>
         <div id="discord-logro"></div>

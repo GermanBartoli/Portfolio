@@ -256,7 +256,7 @@ function prepararPerfil() {
     panel.inert = false;
     ubicar();
     raiz!.setAttribute('data-abierto', vista);
-    ajustes.hidden = vista === 'actividad';
+    ajustes.hidden = vista !== 'insignias' && vista !== 'placas';
     panel.querySelectorAll('section').forEach((seccion) => { seccion.hidden = seccion.id !== 'vista-' + vista; });
     accesos.forEach((boton) => boton.setAttribute('aria-expanded', String(boton.dataset.abrir === vista)));
     opciones.forEach((boton) => {

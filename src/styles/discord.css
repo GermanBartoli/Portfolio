@@ -1,4 +1,4 @@
-/* El perfil y el panel comparten la altura disponible en la sección. */
+/* El perfil y el detalle crecen juntos sin cambiar el tamaño de la foto ni de la corona. */
 .discord-frame {
   --oro: #f6d69a;
   --tinta: #f4f1e9;
@@ -20,10 +20,13 @@
 }
 .discord-frame :focus-visible { outline-offset: 1px; }
 .discord-frame :is(button, a, summary):hover { color: var(--oro); }
-.discord-conjunto, .discord-ficha { position: absolute; inset: 0; }
-.discord-conjunto { transition: transform .32s ease; }
+.discord-conjunto {
+  position: relative;
+  min-height: 544px;
+  transition: transform .32s ease;
+}
 .discord-frame[data-abierto] .discord-conjunto { transform: translateX(var(--mover)); }
-.discord-ficha { inset-inline: 3%; }
+.discord-ficha { position: absolute; inset: 0 3%; }
 .discord-frame:not([data-lateral])[data-abierto] .discord-body > :not(.discord-identidad) { display: none; }
 .discord-banner {
   position: absolute;
@@ -68,6 +71,9 @@
 .discord-body {
   position: absolute;
   inset: var(--fin-banner) 0 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 13px;
   padding-inline: 18px;
   background: radial-gradient(ellipse at 0 0, #b8872619, transparent 65%), #101210;
   border-radius: 0 0 15px 15px;
@@ -156,17 +162,18 @@
 .discord-frame h4 { font: 600 12px var(--font); color: var(--tinta); }
 .discord-conexiones {
   display: grid;
-  grid-template-columns: 43% 1fr;
-  gap: 12px 8px;
-  font-size: 12px;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  font-size: 13px;
   font-weight: 500;
 }
-.discord-conexiones > * { display: flex; gap: 6px; align-items: center; }
-.discord-conexiones a > span { color: var(--suave); font-size: 11px; }
-.discord-conexiones img { padding: 3px; border-radius: 6px; background: white; }
+.discord-conexiones > * { display: flex; gap: 10px; align-items: center; }
+.discord-conexiones > * + * { border-top: 1px solid #ffffff0d; }
+.discord-conexiones img { width: 24px; height: 24px; padding: 3px; border-radius: 6px; background: white; }
+.discord-conexiones a > span { margin-left: auto; font-size: 14px; color: var(--suave); }
 .discord-pie {
   border-top: 1px solid #ffffff15;
-  margin-top: 18px;
+  margin-top: 8px;
   padding-top: 13px;
   font-weight: 600;
 }
@@ -187,7 +194,7 @@
 .discord-pie button span:last-child { font-size: 17px; }
 #discord-resumen { display: block; font-weight: 500; color: #e0ddd4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* La actividad y los ajustes tienen desplazamiento propio. */
+/* Solo los catálogos de personalización necesitan desplazamiento propio. */
 #discord-panel {
   position: absolute;
   right: 3%;
@@ -219,7 +226,18 @@
   z-index: -1;
 }
 [data-lateral] #discord-panel[inert] { width: 0; padding: 0; }
-.discord-menu { margin-inline: 14px; flex: none; border-bottom: 1px solid #ffffff1f; }
+.discord-frame:is([data-abierto="actividad"], [data-abierto="tablero"]) {
+  .discord-conjunto {
+    display: grid;
+    grid-template-columns: 100%;
+    padding-top: calc(var(--fin-banner) + 57px);
+  }
+  #discord-panel { position: relative; inset: auto; margin-left: 3%; }
+  &[data-lateral] .discord-conjunto { padding-top: 59px; }
+  &[data-lateral] #discord-panel { margin-left: calc(100% - 10px); }
+  #discord-panel > section { flex: none; overflow: visible; }
+}
+.discord-menu { margin-inline: 14px; gap: 2px; flex: none; border-bottom: 1px solid #ffffff1f; }
 .discord-menu button {
   font-weight: 600;
   font-size: 12px;
@@ -230,6 +248,11 @@
 }
 .discord-menu button[aria-pressed="true"] { color: var(--oro); border-color: currentColor; }
 #discord-cerrar { font-size: 22px; width: 32px; }
+@container (max-width: 320px) {
+  .discord-menu { margin-inline: 8px; }
+  .discord-menu [data-vista] { font-size: 11px; padding-inline: 2px; }
+  #discord-cerrar { width: 24px; }
+}
 #discord-panel > section {
   min-height: 0;
   flex: 1;
@@ -243,6 +266,7 @@
 #discord-panel small, #discord-aviso { font-size: 11px; color: var(--suave); }
 #discord-custom, .presence-empty { font-size: 13px; color: var(--suave); padding: 12px 0; }
 .activity {
+  display: block;
   background: #ffffff0d;
   border-radius: 11px;
   margin: 10px 0;
@@ -255,6 +279,31 @@
 .activity-recent img { width: 40px; }
 #discord-juegos .activity { padding: 8px 12px; font-size: 13px; }
 #discord-juegos img { object-fit: contain; }
+a.activity::after { content: '↗'; }
+a.activity::after, .discord-destacado span { margin-left: auto; color: var(--oro); }
+#discord-activities a.activity::after { position: absolute; top: 8px; right: 12px; }
+#discord-activities a.activity { position: relative; padding-right: 30px; }
+.discord-grupo { border-radius: 12px; padding: 12px; background: #ffffff0d; }
+.discord-grupo + .discord-grupo { margin-top: 10px; }
+.discord-portadas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 9px; }
+.discord-portadas a { display: block; border-radius: 7px; }
+.discord-portadas img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 7px; }
+.discord-destacado { grid-template-columns: 1fr; }
+.discord-destacado a { display: flex; align-items: center; gap: 12px; padding-right: 8px; font-size: 13px; }
+.discord-destacado img { width: 54px; }
+@media (min-height: 851px) {
+  [data-lateral] .discord-conjunto { min-height: 575px; }
+}
+@media (max-height: 850px) {
+  .discord-grupo { padding: 8px 12px; }
+  .discord-destacado img { width: 42px; }
+  .discord-portadas { margin-top: 5px; }
+  [data-lateral] .activity { padding-block: 9px; margin-block: 7px; }
+  [data-lateral] .activity-content img { max-width: 70px; }
+  [data-lateral] #discord-juegos .activity { padding-block: 5px; }
+  [data-lateral] .activity-recent-title { margin-block: 8px; }
+}
+.discord-frame :is(a.activity, .discord-portadas a):is(:hover, :focus-visible) { outline: 2px solid var(--oro); outline-offset: 2px; }
 .activity-text { font-size: 14px; min-width: 0; }
 .activity-text p { font-size: 12px; margin-top: 5px; color: var(--suave); }
 .activity-progress { height: 4px; margin: 9px 0 5px; border-radius: 4px; background: #ffffff26; overflow: hidden; }
@@ -328,8 +377,6 @@
 }
 @media (min-width: 701px) and (max-width: 1000px), (max-width: 370px) {
   .discord-body { padding-inline: 12px; }
-  .discord-conexiones { font-size: 11px; }
-  .discord-conexiones > * { gap: 4px; }
   .discord-leyenda { font-size: 9px; }
   .discord-nombre { margin-left: 81px; }
   .discord-identidad .discord-rotulo { left: 74px; }

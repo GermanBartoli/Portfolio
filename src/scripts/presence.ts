@@ -13,12 +13,21 @@ function text(tag: string, value: string, className?: string) {
   if (className) node.className = className;
   return node;
 }
+function enlaceJuego(url: string, nombre: string) {
+  const enlace = document.createElement('a');
+  enlace.href = url;
+  enlace.target = '_blank';
+  enlace.rel = 'noreferrer';
+  enlace.title = nombre;
+  return enlace;
+}
 function tarjeta(actividad: Ficha, reciente = false) {
   const { tipo, nombre, titulo, estado, imagen, enlace, inicio, fin } = actividad;
   const etiquetas = ['Jugando a', 'Transmitiendo', 'Escuchando', 'Viendo', '', 'Compitiendo en'];
   const accion = etiquetas[tipo] || 'En actividad';
   const etiqueta = reciente ? nombre : titulo === nombre ? accion.replace(/ a$/, '') : `${accion} ${nombre}`;
-  const ficha = text('div', '', reciente ? 'activity activity-recent' : 'activity');
+  const ficha = actividad.juego ? enlaceJuego(actividad.juego, nombre) : document.createElement('div');
+  ficha.className = reciente ? 'activity activity-recent' : 'activity';
   const contenido = text('div', '', 'activity-content');
   if (imagen) {
     const portada = new Image();
@@ -46,7 +55,7 @@ function tarjeta(actividad: Ficha, reciente = false) {
     reloj.append(text('span', '0:00'), text('span', ''));
     ficha.append(reloj);
   }
-  if (enlace) {
+  if (enlace && !actividad.juego) {
     const vinculo = document.createElement('a');
     vinculo.href = enlace;
     vinculo.target = '_blank';
@@ -96,7 +105,8 @@ function setupPresence() {
     contenedor.hidden = restantes.length === 0;
     contenedor.replaceChildren(text('h5', 'Juegos de mi perfil', 'activity-recent-title'));
     for (const juego of restantes) {
-      const fila = text('div', '', 'activity activity-recent activity-content');
+      const fila = enlaceJuego(juego.url, juego.nombre);
+      fila.className = 'activity activity-recent activity-content';
       const icono = new Image(40, 40);
       icono.alt = '';
       icono.loading = 'lazy';

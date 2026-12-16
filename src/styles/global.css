@@ -1078,7 +1078,6 @@ main > :where(section[id]:not(.hero)) {
 .discord-frame {
   width: 350px;
   max-width: 100%;
-  height: 445px;
   margin: 0 auto;
   position: relative;
 }
@@ -1830,6 +1829,11 @@ dialog > p {
 .location { border-top: 1px solid var(--line); }
 @media (min-width: 1001px) {
   .now, .location { padding-block: 5svh; }
+  /* Conservar los márgenes que tenía la ficha centrada al crecer el detalle. */
+  .discord-frame[data-lateral] {
+    --alto-original: 445px;
+    margin-block: max(0px, (100dvh - 10svh - var(--alto-original) - 1px) / 2);
+  }
 }
 .location-map { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
 .location-map iframe { display: block; border: 0; }
