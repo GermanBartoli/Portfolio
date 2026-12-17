@@ -20,6 +20,21 @@ export interface Project {
 // Orden editorial: proyectos recientes primero; el archivo conserva el recorrido anterior.
 export const projects: Project[] = [
   {
+    slug: 'german-rewind',
+    title: 'Germán Rewind',
+    category: 'Web',
+    year: 2026,
+    description: 'Guardo mis resúmenes anuales por plataforma y temporada. El primero reúne mis partidas, campeones y estadísticas de League of Legends de 2026.',
+    stack: ['JavaScript', 'Node.js', 'Cloudflare Pages'],
+    image: '/images/german-rewind.png',
+    imageNote: 'Portada de Germán Rewind con el resumen de League of Legends de KillerBiss de 2026.',
+    website: 'https://german-rewind.pages.dev/',
+    etiquetaEnlace: 'Ver mis recaps',
+    featured: true,
+    privateRepo: true,
+    repositorio: null,
+  },
+  {
     slug: 'google-fotos-mcp',
     title: 'Google Fotos MCP',
     category: 'MCP',
