@@ -20,6 +20,19 @@ export interface Project {
 // Orden editorial: proyectos recientes primero; el archivo conserva el recorrido anterior.
 export const projects: Project[] = [
   {
+    slug: 'a-duo',
+    title: 'A Dúo',
+    category: 'Web',
+    year: 2026,
+    description: 'Una sala privada para escuchar música de a dos. Los dos podemos sumar canciones de YouTube, YouTube Music y Spotify, controlar la reproducción y dejarnos notitas en vivo.',
+    stack: ['JavaScript', 'Cloudflare Workers', 'Durable Objects', 'WebSockets'],
+    image: '/images/a-duo.png',
+    imageNote: 'A Dúo con la lista vacía y el panel de notitas. Captura de prueba con un nombre ficticio.',
+    website: 'https://a-duo.bartoligerman497.workers.dev/',
+    etiquetaEnlace: 'Ingresar con una cuenta autorizada',
+    featured: true,
+  },
+  {
     slug: 'german-rewind',
     title: 'Germán Rewind',
     category: 'Web',
