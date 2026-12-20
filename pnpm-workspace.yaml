@@ -3,7 +3,7 @@ allowBuilds:
   workerd: true
 minimumReleaseAgeExclude:
   - "@cloudflare/workers-types@5.20261208.1 || 5.20261210.1 || 5.20261211.1 || 5.20261217.1"
-  - "ws@8.23.2 || 8.23.3"
+  - "ws@8.23.2 || 8.23.3 || 8.23.4"
   - '@rolldown/pluginutils@1.1.2'
   - "@cloudflare/workerd-darwin-64@1.20261109.1 || 1.20261208.1 || 1.20261210.1 || 1.20261211.1 || 1.20261217.1"
   - "@cloudflare/workerd-darwin-arm64@1.20261109.1 || 1.20261208.1 || 1.20261210.1 || 1.20261211.1 || 1.20261217.1"
@@ -15,8 +15,8 @@ minimumReleaseAgeExclude:
   - workerd@1.20261109.1 || 1.20261208.1 || 1.20261210.1 || 1.20261211.1 || 1.20261217.1
   - wrangler@4.159.0 || 4.164.0 || 4.168.0 || 4.169.1 || 4.170.0 || 4.172.1 || 4.174.0 || 4.176.0
   - '@cloudflare/workers-utils@0.59.0 || 0.60.0 || 0.63.0 || 0.65.0 || 0.67.0'
-  - devtools-protocol@0.0.1770789 || 0.0.1774225 || 0.0.1777173
-  - srvx@1.0.9
+  - devtools-protocol@0.0.1770789 || 0.0.1774225 || 0.0.1777173 || 0.0.1778351
+  - srvx@1.0.9 || 1.0.11
   - "@rolldown/binding-android-arm-eabi@1.5.0 || 1.5.1"
   - "@rolldown/binding-android-arm64@1.5.0 || 1.5.1"
   - "@rolldown/binding-darwin-arm64@1.5.0 || 1.5.1"
@@ -35,7 +35,8 @@ minimumReleaseAgeExclude:
   - "@rolldown/binding-win32-x64-msvc@1.5.0 || 1.5.1"
   - rolldown@1.5.0 || 1.5.1
   - "@types/node@26.6.12"
-  - lru-cache@11.6.0
+  - lru-cache@11.6.0 || 11.6.2 || 11.6.3
+  - tinyexec@1.6.0
   - "@astrojs/internal-helpers@0.14.0"
   - "@astrojs/markdown-satteri@0.5.0"
   - "@astrojs/runtime@0.1.4"
@@ -61,7 +62,7 @@ minimumReleaseAgeExclude:
   - "@babel/types@8.1.8"
   - "@babel/helper-validator-identifier@8.1.8"
   - "@babel/helper-string-parser@8.1.8"
-  - "@babel/parser@8.1.8"
+  - "@babel/parser@8.1.8 || 8.1.9"
   - "@typescript/typescript-aix-ppc64@7.1.2"
   - "@typescript/typescript-android-arm64@7.1.2"
   - "@typescript/typescript-freebsd-arm64@7.1.2"
@@ -76,6 +77,7 @@ minimumReleaseAgeExclude:
   - "@typescript/typescript-openbsd-arm64@7.1.2"
   - "@typescript/typescript-openbsd-x64@7.1.2"
   - "@typescript/typescript-sunos-x64@7.1.2"
+  - h3@2.1.2
 overrides:
   sax: 2.0.0
   vite: 8.4.4
@@ -83,7 +85,7 @@ overrides:
   postcss: 8.5.35
   unifont: 1.1.0
   "@types/node": 26.6.12
-  "unstorage>lru-cache": 11.6.0
+  "unstorage>lru-cache": 11.6.3
   # Wrangler fija el SDK anterior. El parche elimina la carga del adaptador web retirado en la versión 7.
   "@types/node@26.6.12>undici-types": 8.14.1
   '@astrojs/compiler-rs': 0.6.0
@@ -92,8 +94,8 @@ overrides:
   '@tybys/wasm-util': 0.11.2
   "wrangler@4.176.0>cloudflare": 7.5.0
   workerd: 1.20261217.1
-  "wrangler@4.176.0>devtools-protocol": 0.0.1777173
-  "@babel/parser": "8.1.8"
+  "wrangler@4.176.0>devtools-protocol": 0.0.1778351
+  "@babel/parser": "8.1.9"
   "@babel/types": "8.1.8"
   "@cloudflare/workers-types": "5.20261217.1"
   "@jridgewell/trace-mapping": "0.3.31"
@@ -109,7 +111,7 @@ overrides:
   "css-tree": "3.2.1"
   "dotenv": "18.0.10"
   "error-stack-parser-es": "2.0.1"
-  "h3": "2.1.1"
+  "h3": "2.1.2"
   "mdn-data": "2.39.0"
   "nanoid": "6.0.2"
   "path-to-regexp": "9.0.1"
@@ -119,7 +121,7 @@ overrides:
   "supports-color": "11.0.0"
   "undici": "8.14.1"
   "vscode-jsonrpc": "10.0.2"
-  "ws": "8.23.3"
+  "ws": "8.23.4"
   "youch": "4.1.1"
   "zod": "4.6.7"
   '@emnapi/runtime': 1.11.3

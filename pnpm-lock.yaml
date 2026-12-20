@@ -188,7 +188,7 @@ overrides:
   postcss: 8.5.35
   unifont: 1.1.0
   '@types/node': 26.6.12
-  unstorage>lru-cache: 11.6.0
+  unstorage>lru-cache: 11.6.3
   '@types/node@26.6.12>undici-types': 8.14.1
   '@astrojs/compiler-rs': 0.6.0
   '@napi-rs/wasm-runtime': 1.3.0
@@ -196,8 +196,8 @@ overrides:
   '@tybys/wasm-util': 0.11.2
   wrangler@4.176.0>cloudflare: 7.5.0
   workerd: 1.20261217.1
-  wrangler@4.176.0>devtools-protocol: 0.0.1777173
-  '@babel/parser': 8.1.8
+  wrangler@4.176.0>devtools-protocol: 0.0.1778351
+  '@babel/parser': 8.1.9
   '@babel/types': 8.1.8
   '@cloudflare/workers-types': 5.20261217.1
   '@jridgewell/trace-mapping': 0.3.31
@@ -213,7 +213,7 @@ overrides:
   css-tree: 3.2.1
   dotenv: 18.0.10
   error-stack-parser-es: 2.0.1
-  h3: 2.1.1
+  h3: 2.1.2
   mdn-data: 2.39.0
   nanoid: 6.0.2
   path-to-regexp: 9.0.1
@@ -223,7 +223,7 @@ overrides:
   supports-color: 11.0.0
   undici: 8.14.1
   vscode-jsonrpc: 10.0.2
-  ws: 8.23.3
+  ws: 8.23.4
   youch: 4.1.1
   zod: 4.6.7
   '@emnapi/runtime': 1.11.3
@@ -361,8 +361,8 @@ packages:
     resolution: {integrity: sha512-AsMTyD+ItvJOXOuGcAWztopWLgcJ1lm8EJzuaPLRF73jsQoQav09idG8ytLXKVixDZuaaU/x0Udp8+c9ixlj9w==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@babel/parser@8.1.8':
-    resolution: {integrity: sha512-vkFZwndN5f1M+pAPAYVqZo8G00Sc4UA3YnHfPbv5yKAgyPq6PwmDnX/W16/7cW3/p52EF1S6aoh+Ex8oSEGo3w==}
+  '@babel/parser@8.1.9':
+    resolution: {integrity: sha512-TzWdWYNtpmAFzJ/CVivK0FpOSUuh0DpYrPYFPp7jFv3TzNEmPJwLDtPXLx/4owCcQPQTdvIFJDRIl6Xpf5fmXw==}
     engines: {node: ^22.18.0 || >=24.11.0}
     hasBin: true
 
@@ -1277,8 +1277,8 @@ packages:
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
 
-  devtools-protocol@0.0.1777173:
-    resolution: {integrity: sha512-+06wc4oPXdR2gXlv+GKj5AHUIvzB54FCNUx7X433RE62tSNMu+YyJep9gI/yFUdrvICRuCFszIL/yLiLrT8Mww==}
+  devtools-protocol@0.0.1778351:
+    resolution: {integrity: sha512-5OnXmMeyq6xDymZ0pUUU1oQ8hBFb9Rle3LhPWBuXj7POCmMr+3WSoUikA/1uC7IR7JslyEI7+T9BodrPe5yy4g==}
 
   diff@9.0.0:
     resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
@@ -1379,8 +1379,8 @@ packages:
   github-slugger@2.0.0:
     resolution: {integrity: sha512-IaOQ9puYtjrkq7Y0Ygl9KDZnrf/aiUJYUpVf89y8kyaxbRG7Y1SrX/jaumrv81vc61+kiMempujsM3Yw7w5qcw==}
 
-  h3@2.1.1:
-    resolution: {integrity: sha512-yRUnPlR5YTaEjF7QMv1EupeJK8AiWot2VVyIJzMM/7dgdEvWGYCD1bDlTfm0o0tglpagRBlQKmnDliLS+0nFmA==}
+  h3@2.1.2:
+    resolution: {integrity: sha512-dg3f8qE/v9U5KORmzTo8uTpp9HdjnQkEfRrEow0V5t4gxzrLJEA1jR2A+XP4CwaVrVsYN36d02JaS/gezHttTA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
@@ -1497,8 +1497,8 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  lru-cache@11.6.0:
-    resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
+  lru-cache@11.6.3:
+    resolution: {integrity: sha512-bRx0MIfLd1NVOLmgnbTRw81pAj6UkXquFg2M3n6e2f8Bsw2C3Woh0gNMIgYdeZ8pbiPCEGAMBC1iy1FOjVLosg==}
     engines: {node: 20 || >=22}
 
   magic-string@1.5.1:
@@ -1697,8 +1697,8 @@ packages:
   space-separated-tokens@2.0.2:
     resolution: {integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==}
 
-  srvx@1.0.10:
-    resolution: {integrity: sha512-3kIzb8RHaNTTuQEy/9hgh/UQudSzqYP6kZzyzBBULm1D4kGbgBU867Q/2kCfWS0X3GZuVEgmOKcY0nAXXBePXg==}
+  srvx@1.0.11:
+    resolution: {integrity: sha512-EiQ9BorpHby+cp3qjYhQ/zIV4TYW7MrFqj20c64nkpScOpSC5Vx66kvmonm61q4oWm3dlk94KpWFntbo9sLVmg==}
     engines: {node: '>=20.16.0'}
     hasBin: true
 
@@ -1721,8 +1721,8 @@ packages:
     resolution: {integrity: sha512-0ZOndeM1XbPFlRTxgJUImbmtGXBvd6sUjre1BjKQwHMBFh2RRNakMprCG11wS087vPmJAyDX62e23jJ1N3a7QQ==}
     engines: {node: ^16.14.0 || >= 17.3.0}
 
-  tinyexec@1.5.1:
-    resolution: {integrity: sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw==}
+  tinyexec@1.6.0:
+    resolution: {integrity: sha512-0NVlXz0MHQ2c6UkCEgasj3w0M8hMj3KBF1Gy35yH0yJtOowfcoRj3pei9jZYJz5a4Z4MMLL/S7/5d2Tg0fX4Cw==}
     engines: {node: '>=18'}
 
   tinyglobby@0.2.17:
@@ -1920,8 +1920,8 @@ packages:
     engines: {node: '>=22.19.0'}
     hasBin: true
 
-  ws@8.23.3:
-    resolution: {integrity: sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -2076,7 +2076,7 @@ snapshots:
 
   '@babel/helper-validator-identifier@8.1.8': {}
 
-  '@babel/parser@8.1.8':
+  '@babel/parser@8.1.9':
     dependencies:
       '@babel/types': 8.1.8
 
@@ -2654,7 +2654,7 @@ snapshots:
       smol-toml: 1.9.1
       svgo: 4.1.0
       tinyclip: 1.0.4
-      tinyexec: 1.5.1
+      tinyexec: 1.6.0
       tinyglobby: 0.2.17
       tinyps: 0.5.2
       ultrahtml: 1.7.0
@@ -2768,7 +2768,7 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  devtools-protocol@0.0.1777173: {}
+  devtools-protocol@0.0.1778351: {}
 
   diff@9.0.0: {}
 
@@ -2870,10 +2870,10 @@ snapshots:
 
   github-slugger@2.0.0: {}
 
-  h3@2.1.1:
+  h3@2.1.2:
     dependencies:
       rou3: 1.0.0
-      srvx: 1.0.10
+      srvx: 1.0.11
 
   hast-util-to-html@9.0.7:
     dependencies:
@@ -2956,7 +2956,7 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  lru-cache@11.6.0: {}
+  lru-cache@11.6.3: {}
 
   magic-string@1.5.1:
     dependencies:
@@ -2964,7 +2964,7 @@ snapshots:
 
   magicast@0.5.5:
     dependencies:
-      '@babel/parser': 8.1.8
+      '@babel/parser': 8.1.9
       '@babel/types': 8.1.8
       source-map-js: 1.3.0
 
@@ -3007,7 +3007,7 @@ snapshots:
       sharp: 0.35.6(@types/node@26.6.12)
       undici: 8.14.1
       workerd: 1.20261217.1
-      ws: 8.23.3
+      ws: 8.23.4
       youch: 4.1.1
       zod: 4.6.7
     transitivePeerDependencies:
@@ -3203,7 +3203,7 @@ snapshots:
 
   space-separated-tokens@2.0.2: {}
 
-  srvx@1.0.10: {}
+  srvx@1.0.11: {}
 
   stringify-entities@4.0.5:
     dependencies:
@@ -3226,7 +3226,7 @@ snapshots:
 
   tinyclip@1.0.4: {}
 
-  tinyexec@1.5.1: {}
+  tinyexec@1.6.0: {}
 
   tinyglobby@0.2.17:
     dependencies:
@@ -3321,8 +3321,8 @@ snapshots:
       anymatch: 3.1.3
       chokidar: 6.0.1
       destr: 2.0.5
-      h3: 2.1.1
-      lru-cache: 11.6.0
+      h3: 2.1.2
+      lru-cache: 11.6.3
       node-fetch-native: 1.6.7
       ofetch: 1.5.1
       ufo: 1.6.4
@@ -3379,7 +3379,7 @@ snapshots:
       '@cspotcode/source-map-support': 0.8.1
       '@types/yargs': 17.0.35
       cloudflare: 7.5.0
-      devtools-protocol: 0.0.1777173
+      devtools-protocol: 0.0.1778351
       esbuild: 0.28.2
       miniflare: 5.20261216.0(@types/node@26.6.12)
       path-to-regexp: 9.0.1
@@ -3395,7 +3395,7 @@ snapshots:
       - utf-8-validate
       - vitest
 
-  ws@8.23.3: {}
+  ws@8.23.4: {}
 
   xxhash-wasm@1.1.0: {}
 
