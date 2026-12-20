@@ -1,13 +1,13 @@
 {
   "source": "https://chatgpt.com/u/bartoligerman497",
-  "capturedAt": "2026-12-19",
+  "capturedAt": "2026-12-20",
   "lastActivityDate": "2026-12-19",
   "start": "2025-10-30",
-  "count": 416,
+  "count": 417,
   "stats": [
     [
       "Tokens acumulados",
-      "7.327,8 M"
+      "7.343,5 M"
     ],
     [
       "Máximo de tokens",
@@ -49,11 +49,11 @@
     ],
     [
       "Total de skills usadas",
-      "1260"
+      "1261"
     ],
     [
       "Chats de Codex",
-      "2.926"
+      "2.938"
     ]
   ],
   "daily": [
@@ -475,7 +475,7 @@
     ],
     [
       415,
-      32.053992
+      47.757753
     ]
   ]
 }
