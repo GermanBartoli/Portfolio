@@ -15,7 +15,7 @@ minimumReleaseAgeExclude:
   - workerd@1.20261109.1 || 1.20261208.1 || 1.20261210.1 || 1.20261211.1 || 1.20261217.1
   - wrangler@4.159.0 || 4.164.0 || 4.168.0 || 4.169.1 || 4.170.0 || 4.172.1 || 4.174.0 || 4.176.0
   - '@cloudflare/workers-utils@0.59.0 || 0.60.0 || 0.63.0 || 0.65.0 || 0.67.0'
-  - devtools-protocol@0.0.1770789 || 0.0.1774225 || 0.0.1777173 || 0.0.1778351
+  - devtools-protocol@0.0.1770789 || 0.0.1774225 || 0.0.1777173 || 0.0.1778351 || 0.0.1778591
   - srvx@1.0.9 || 1.0.11
   - "@rolldown/binding-android-arm-eabi@1.5.0 || 1.5.1"
   - "@rolldown/binding-android-arm64@1.5.0 || 1.5.1"
@@ -94,7 +94,7 @@ overrides:
   '@tybys/wasm-util': 0.11.2
   "wrangler@4.176.0>cloudflare": 7.5.0
   workerd: 1.20261217.1
-  "wrangler@4.176.0>devtools-protocol": 0.0.1778351
+  "wrangler@4.176.0>devtools-protocol": 0.0.1778591
   "@babel/parser": "8.1.9"
   "@babel/types": "8.1.8"
   "@cloudflare/workers-types": "5.20261217.1"
