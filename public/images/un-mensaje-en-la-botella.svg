@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 936" width="1440" height="936" role="img" aria-labelledby="titulo">
+  <title id="titulo">Un mensaje en la botella, de Juanjo Vargas</title>
+  <defs>
+    <path id="ola" d="M-50 0 Q10 -22 70 0 T190 0 T310 0 T430 0 T550 0 T670 0 T790 0 T910 0 T1030 0 T1150 0 T1270 0 T1390 0 T1510 0"/>
+    <pattern id="mar" width="240" height="54" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#37617b" stroke-width="3">
+        <path d="M0 14q60 -22 120 0t120 0M0 41q60 22 120 0t120 0"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1440" height="936" fill="#faf6ec"/>
+  <circle cx="720" cy="650" r="171" fill="#efc681"/>
+  <g text-anchor="middle" fill="#152f48">
+    <text x="720" y="117" font-family="Arial,sans-serif" font-size="27" letter-spacing="8" font-weight="bold">JUANJO VARGAS</text>
+    <path d="M320 108H480 M960 108H1120" stroke="#ae8245" stroke-width="2"/>
+    <text font-family="Georgia,serif" font-size="143" letter-spacing="-5">
+      <tspan x="720" y="275">Un mensaje</tspan>
+      <tspan x="720" y="412" font-style="italic" fill="#275374">en la botella</tspan>
+    </text>
+  </g>
+  <g fill="none" stroke="#28435a" stroke-width="5" stroke-linecap="round">
+    <path d="M315 527q21 -4 33 12q7 -20 32 -27m5 58q12 -4 21 8q3 -15 21 -19m606 -90q15 -4 28 9q7 -19 24 -20"/>
+  </g>
+  <g transform="translate(715 635) rotate(-27)" stroke="#153852" stroke-width="7" stroke-linejoin="round">
+    <rect x="148" y="-26" width="57" height="52" rx="7" fill="#c38b52"/>
+    <path d="M-163 -77H15C68 -77 52 -27 108 -27H162V27H108C52 27 68 77 15 77H-163Q-186 77 -186 54V-54Q-186 -77 -163 -77Z" fill="#94caca"/>
+    <rect x="140" y="-34" width="30" height="68" rx="6" fill="#bddfd9"/>
+    <path d="M-152 -44H21Q4 -24 21 39H-152Q-169 10 -152 -44Z" fill="#fff8dd"/>
+    <path d="M-69 -44V39" stroke="#b4563a" stroke-width="14"/>
+    <path d="M-146 -60H6" stroke="#fff" stroke-linecap="round"/>
+  </g>
+  <path d="M-50 680Q10 658 70 680T190 680T310 680T430 680T550 680T670 680T790 680T910 680T1030 680T1150 680T1270 680T1390 680T1510 680V936H-50Z" fill="#153852"/>
+  <use href="#ola" y="680" fill="none" stroke="#faf6ec" stroke-width="8"/>
+  <rect y="702" width="1440" height="234" fill="url(#mar)"/>
+</svg>

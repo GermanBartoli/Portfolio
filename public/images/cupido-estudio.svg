@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="315" viewBox="0 0 480 315">
+ <defs>
+  <linearGradient id="cielo" x2=".26" y2="1"><stop stop-color="#caace6"/><stop offset=".42" stop-color="#ffa9ac"/><stop offset=".77" stop-color="#ffdcad"/><stop offset="1" stop-color="#ff9271"/></linearGradient>
+  <linearGradient id="agua" x2="0" y2="1"><stop stop-color="#ffe4bf"/><stop offset=".4" stop-color="#f59e9a"/><stop offset="1" stop-color="#ba6a9d"/></linearGradient>
+  <linearGradient id="tierra" x2="0" y2="1"><stop stop-color="#963a61"/><stop offset="1" stop-color="#582947"/></linearGradient>
+  <clipPath id="recorte"><path d="M74 260Q75 49 219 25Q369-4 400 195L410 258Q299 301 165 284Z"/></clipPath>
+  <filter id="grano"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/></filter>
+  <path id="brillo" d="M0-14Q1-1 11 0Q1 1 0 14Q-1 1-11 0Q-1-1 0-14"/>
+  <g id="hoja"><path d="M0 0Q2-15 33-18Q17 2 0 0"/></g>
+  <g id="rama">
+    <path d="M0 0 Q7-53 43-99" stroke="currentColor" fill="none" stroke-width="2.5"/>
+    <use href="#hoja" y="-25" x="5"/><use href="#hoja" y="-41" x="11" transform="rotate(12 11 -41)"/><use href="#hoja" y="-62" x="20" transform="rotate(14 20 -62)"/>
+    <use href="#hoja" y="-28" x="6" transform="rotate(-85 6 -28)"/><use href="#hoja" y="-50" x="15" transform="rotate(-77 15 -50)"/><use href="#hoja" y="-70" x="25" transform="rotate(-62 25 -70)"/><use href="#hoja" y="-85" x="33" transform="rotate(-27 33 -85)"/>
+  </g>
+ </defs>
+ <g clip-path="url(#recorte)">
+  <path fill="url(#cielo)" d="M60 0H420V310H60Z"/>
+  <circle cx="244" cy="141" r="58" fill="#fff3ca"/>
+  <path fill="#ffdfc3" d="M60 110Q115 96 129 104Q142 89 158 103L201 110ZM273 79Q296 73 311 75Q329 62 349 70Q387 65 405 79Z"/>
+  <path fill="#ec8e91" d="M74 147Q149 126 218 193L315 148Q360 122 415 151V207H65"/>
+  <path fill="#be6890" d="M71 119Q90 108 119 143C152 151 157 180 239 192H72M277 190Q349 173 399 126L420 199Z"/>
+  <path fill="url(#agua)" d="M66 189H419V302H66Z"/>
+  <path fill="#fff3ca" d="M201 191H287L251 195L279 198L216 201L258 204L187 213L274 211L244 216L265 218L207 224L278 225L198 236L258 232L225 246L271 235L206 261L249 239L192 248L221 236L181 237L252 220L186 224L232 216L174 216L216 207L200 200L241 196Z"/>
+  <path fill="#9a476c" d="M66 164Q102 144 141 188L184 196L112 205L219 230L119 244L61 227M427 140C381 144 375 193 309 194L368 202L267 231L424 224Z"/>
+  <rect width="480" height="310" filter="url(#grano)" opacity=".13"/>
+ </g>
+ <path fill="url(#tierra)" d="M53 222Q123 209 224 274Q265 276 318 245Q405 199 439 222Q421 265 335 284Q177 323 53 222"/>
+ <g color="#713354" fill="currentColor"><use href="#rama" transform="translate(124 252) scale(-1.14 1.15) rotate(-6)"/><use href="#rama" transform="translate(390 248) rotate(8)"/><use href="#rama" transform="translate(84 236) scale(-.68 .68) rotate(-33)"/></g>
+ <g color="#dc5a71" fill="currentColor"><use href="#rama" transform="translate(341 272) rotate(-10) scale(.86)"/><use href="#rama" transform="translate(155 270) scale(-.9 .9) rotate(12)"/></g>
+ <g fill="#fff"><use href="#brillo" x="156" y="92"/><use href="#brillo" x="323" y="115"/><use href="#brillo" x="233" y="57"/></g>
+ <g fill="#d44870"><use href="#brillo" transform="translate(101 66) scale(1.4)"/><use href="#brillo" x="390" y="70"/><use href="#brillo" x="370" y="45"/><use href="#brillo" x="67" y="98"/></g>
+ <path fill="none" stroke="#893558" stroke-width="2.6" stroke-linecap="round" d="M206 111q11-1 16 7q3-10 14-13M270 126q8-2 12 5q2-7 11-9M250 98q6 0 9 4q3-7 8-7"/>
+</svg>
