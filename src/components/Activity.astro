@@ -27,7 +27,7 @@ const iconos: Record<string, string> = {
 <section id="wakatime" class="activity-section waka-section section-shell">
   <div class="section-heading"><div><span class="eyebrow">WAKATIME / EL TIEMPO DETRÁS DEL CÓDIGO</span><h2>La práctica de <em>construir.</em></h2></div><p>Lenguajes, herramientas y horas.<br />Mi actividad real de programación.</p></div>
   <div class="activity-panel" data-wakatime>
-    <p class="activity-source" data-waka-status role="status">Consultando mi actividad en WakaTime…</p>
+    <p class="activity-source" data-waka-status role="status" tabindex="-1">Consultando mi actividad en WakaTime…</p>
     <div data-waka-content hidden>
       <dl class="activity-totals waka-totals"><div><dd data-waka-total></dd><dt>Tiempo programando desde julio de 2022</dt></div><div><dd data-waka-average></dd><dt>Promedio diario de programación</dt></div></dl>
       <h3>Actividad del último año</h3>
@@ -35,6 +35,7 @@ const iconos: Record<string, string> = {
       <p class="activity-detail" data-waka-detail aria-live="polite">Explorá los días para ver tu actividad.</p>
       <div class="waka-charts" data-waka-charts></div>
     </div>
+    <button type="button" class="button button-outline" data-waka-retry hidden>Reintentar</button>
     <a class="text-link" href="https://wakatime.com/@GermanBartoli" target="_blank" rel="noreferrer">Mi perfil en WakaTime ↗</a>
   </div>
 </section>

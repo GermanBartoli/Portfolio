@@ -504,7 +504,9 @@ main > :where(section[id]:not(.hero)) {
   /* Mantener los filtros en su lugar aunque cambie la cantidad de filas. */
   align-content: start;
   padding: clamp(14px, 18svh - 125px, 76px) 0 14px;
-  border-top: 1px solid var(--line);
+}
+.projects > .text-link {
+  border-bottom: 0;
 }
 .projects .section-heading {
   margin-bottom: 14px;
@@ -785,7 +787,6 @@ main > :where(section[id]:not(.hero)) {
 }
 .project-archive {
   margin: 18px 0 12px;
-  border-block: 1px solid var(--line);
 }
 .project-archive summary {
   display: flex;
@@ -884,7 +885,6 @@ main > :where(section[id]:not(.hero)) {
   grid-template-columns: 1fr 1fr;
   gap: 90px;
   padding: 100px 0 110px;
-  border-top: 1px solid var(--line);
 }
 .history-sticky {
   position: sticky;
@@ -945,7 +945,6 @@ main > :where(section[id]:not(.hero)) {
 }
 .toolbox {
   padding: 70px 0 100px;
-  border-top: 1px solid var(--line);
   overflow: hidden;
 }
 .toolbox h2 {
@@ -995,7 +994,6 @@ main > :where(section[id]:not(.hero)) {
 }
 .videos {
   padding: 70px 0 110px;
-  border-top: 1px solid var(--line);
 }
 .section-heading > p {
   font-size: 13px;
@@ -1070,7 +1068,6 @@ main > :where(section[id]:not(.hero)) {
   gap: 100px;
   align-items: center;
   padding: 110px 0;
-  border-top: 1px solid var(--line);
 }
 .now h2 {
   margin: 25px 0;
@@ -1147,7 +1144,6 @@ main > :where(section[id]:not(.hero)) {
   grid-template-columns: 1fr 1fr;
   gap: 90px;
   padding: 90px 0 120px;
-  border-top: 1px solid var(--line);
 }
 .contact h2 {
   margin: 25px 0;
@@ -1231,8 +1227,10 @@ main > :where(section[id]:not(.hero)) {
   height: 1px;
   overflow: hidden;
 }
-.site-footer {
+main:not(:has(> .hero)) + .site-footer {
   border-top: 1px solid var(--line);
+}
+.site-footer {
   padding: 35px 56px;
   display: flex;
   align-items: center;
@@ -1849,7 +1847,7 @@ dialog > p {
 /* Música y ubicación: un cierre personal para el recorrido. */
 .coding-music, .location { padding-block: clamp(64px, 7vw, 110px); }
 .location h2 { margin-top: 24px; }
-.coding-music { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; border-top: 1px solid var(--line); }
+.coding-music { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
 .music-copy, .music-player { min-width: 0; }
 .music-copy h2, .location h2 { font-size: clamp(36px, 4vw, 62px); line-height: 1.12; }
 .music-copy p { color: var(--muted); max-width: 420px; margin: 24px 0; }
@@ -1860,7 +1858,6 @@ dialog > p {
 .player-heading span:last-child { font-size: 24px; }
 .music-player iframe { display: block; border: 0; border-radius: 12px; }
 .music-player p { font-size: 11px; color: var(--muted); margin-top: 18px; }
-.location { border-top: 1px solid var(--line); }
 @media (min-width: 1001px) {
   .now, .location { padding-block: 5svh; }
   /* Conservar los márgenes que tenía la ficha centrada al crecer el detalle. */
@@ -1931,7 +1928,7 @@ dialog > p {
 .photo-controls p { font-size: 12px; text-align: center; }
 .photo-controls button { background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 50%; min-width: 40px; height: 40px; cursor: pointer; }
 /* Al cargar los gráficos, el navegador debe mantener la sección en su lugar. */
-.activity-section { padding: clamp(24px, 4svh, 44px) 0; border-top: 1px solid var(--line); overflow-anchor: none; }
+.activity-section { padding: clamp(24px, 4svh, 44px) 0; overflow-anchor: none; }
 .activity-profile, .codex-panel { max-width: clamp(1000px, 136svh, 1320px); margin-inline: auto; }
 .activity-profile { display: grid; grid-template-columns: auto 1fr auto; align-items: center; justify-items: start; gap: 2px 18px; margin-bottom: 16px; }
 .retrato-analitica { grid-area: 1 / 1 / 4 / 2; }
@@ -1982,6 +1979,7 @@ dialog > p {
 .waka-section .section-heading { margin-bottom: 16px; }
 .waka-section .section-heading h2 { font-size: clamp(28px, 3vw, 40px); margin-top: 6px; text-wrap: balance; }
 .waka-section .activity-source { margin: 0 0 12px; }
+.waka-section .button { margin-right: 16px; background: transparent; color: var(--accent); }
 .waka-totals { grid-template-columns: 1fr 1fr; }
 .waka-totals dd { font-size: clamp(18px, 2vw, 24px); color: var(--accent); }
 .waka-section .heatmap-day, .waka-section .heatmap-empty { max-height: 16px; width: 100%; }

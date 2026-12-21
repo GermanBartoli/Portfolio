@@ -1,7 +1,5 @@
-export {};
+import { consultarWakaTime } from './wakatime.ts';
 type Day = { date: string; value: number; level?: number };
-type Metric = { name: string; percent: number; seconds?: number };
-type WakaData = { updatedAt: string; total: number; average: number; days: { date: string; total: number }[]; groups: { key: string; label: string; items: Metric[] }[] };
 let cleanup: (() => void) | undefined;
 const savedActivityPanels = new Map<string, HTMLElement>();
 const dateLabel = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -100,13 +98,19 @@ function setupActivity() {
     codex.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button => button.addEventListener('click', () => draw(button.dataset.mode || 'daily'), { signal }));
   }
   const waka = document.querySelector<HTMLElement>('[data-wakatime]');
+  const reintentar = waka?.querySelector<HTMLButtonElement>('[data-waka-retry]');
+  let consultando = false;
   const loadWaka = async () => {
-    if (!waka) return;
-    const status = waka.querySelector<HTMLElement>('[data-waka-status]');
+    if (!waka || consultando) return;
+    consultando = true;
+    const status = waka.querySelector<HTMLElement>('[data-waka-status]')!;
+    const contenido = waka.querySelector<HTMLElement>('[data-waka-content]')!;
+    if (reintentar) reintentar.setAttribute('aria-disabled', 'true');
+    if (contenido.hidden || !reintentar?.hidden) status.textContent = 'Consultando mi actividad en WakaTime…';
     try {
-      const response = await fetch('/api/activity/wakatime', { signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]) });
-      if (!response.ok) throw new Error('WakaTime no disponible');
-      const data: WakaData = await response.json();
+      const data = await consultarWakaTime(signal, (numero, cantidad) => {
+        status.textContent = `WakaTime está tardando en responder. Reintento ${numero} de ${cantidad}…`;
+      });
       if (signal.aborted) return;
       waka.querySelector('[data-waka-total]')!.textContent = duration(data.total);
       waka.querySelector('[data-waka-average]')!.textContent = duration(data.average);
@@ -134,14 +138,23 @@ function setupActivity() {
         });
         section.append(list); charts.append(section);
       });
-      waka.querySelector<HTMLElement>('[data-waka-content]')!.hidden = false;
-      if (status) status.textContent = `Sincronizado con WakaTime · ${new Date(data.updatedAt).toLocaleString('es-AR')} · caché de 15 minutos. El calendario público muestra estimaciones; las estadísticas se actualizan al ritmo de WakaTime.`;
+      contenido.hidden = false;
+      status.textContent = `Sincronizado con WakaTime · ${new Date(data.updatedAt).toLocaleString('es-AR')} · caché de 15 minutos. El calendario público muestra estimaciones; las estadísticas se actualizan al ritmo de WakaTime.`;
+      if (document.activeElement === reintentar) status.focus({ preventScroll: true });
+      if (reintentar) reintentar.hidden = true;
     } catch {
-      if (!signal.aborted && status) status.textContent = 'WakaTime no está disponible en este momento. Podés consultar mi perfil con el enlace de abajo.';
+      if (signal.aborted) return;
+      status.textContent = contenido.hidden
+        ? 'No se pudo cargar WakaTime. Podés reintentar o visitar mi perfil.'
+        : 'No se pudo actualizar WakaTime. Se muestran los últimos datos disponibles.';
+      if (reintentar) reintentar.hidden = false;
     } finally {
+      consultando = false;
+      reintentar?.removeAttribute('aria-disabled');
       if (!signal.aborted) document.dispatchEvent(new Event('portfolio:activity-ready'));
     }
   };
+  reintentar?.addEventListener('click', loadWaka, { signal });
   void loadWaka();
   const timer = window.setInterval(() => { if (!document.hidden) void loadWaka(); }, 15 * 60 * 1000);
   cleanup = () => { controller.abort(); clearInterval(timer); };
