@@ -79,15 +79,14 @@ function setup() {
   const arrangeNavigation = () => {
     if (!navigation || !overflow) return;
     const mobile = matchMedia('(max-width: 700px)').matches;
-    overflow.hidden = false;
+    overflow.hidden = !mobile;
     inlineLinks.forEach(link => { link.hidden = mobile; });
-    const available = navigation.clientWidth - overflow.offsetWidth - 24;
     const row = navigation.querySelector<HTMLElement>('.nav-inline');
-    for (let index = inlineLinks.length - 1; !mobile && row && row.scrollWidth > available && index >= 0; index--) {
+    for (let index = inlineLinks.length - 1; !mobile && row && row.scrollWidth > row.clientWidth && index >= 0; index--) {
+      overflow.hidden = false;
       inlineLinks[index].hidden = true;
     }
     menuLinks.forEach((link, index) => { link.hidden = !inlineLinks[index].hidden; });
-    overflow.hidden = !inlineLinks.some(link => link.hidden);
     const label = overflow.querySelector('.nav-more-label');
     if (label) label.textContent = mobile ? 'Secciones' : 'Más';
   };
@@ -154,10 +153,6 @@ function setup() {
     if (progress)
       progress.style.transform = `scaleX(${distance > 0 ? scrollY / distance : 0})`;
     if (!reduced) {
-      const art = document.querySelector<HTMLElement>('.hero-art');
-      if (art)
-        art.style.translate = finePointer && innerWidth > 700 && scrollY < innerHeight
-          ? `0 ${scrollY * 0.09}px` : '';
       if (story) {
         const ratio = Math.min(
           1,
@@ -282,6 +277,7 @@ function setup() {
   }
   const orbit = document.querySelector<HTMLElement>('.orbit-scene');
   if (orbit) {
+    let visible = false;
     let rotationX = 0;
     let rotationY = 0;
     let pointer: number | undefined;
@@ -307,11 +303,18 @@ function setup() {
     const updateAnimation = () => {
       cancelAnimationFrame(frame);
       previousTime = 0;
-      if (!document.hidden && !motion.matches) frame = requestAnimationFrame(animate);
+      if (visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(animate);
     };
+    const visibilidad = new IntersectionObserver(([entrada]) => {
+      visible = entrada.isIntersecting;
+      updateAnimation();
+    });
+    visibilidad.observe(orbit);
     motion.addEventListener('change', updateAnimation, { signal });
-    signal.addEventListener('abort', () => cancelAnimationFrame(frame), { once: true });
-    updateAnimation();
+    signal.addEventListener('abort', () => {
+      visibilidad.disconnect();
+      cancelAnimationFrame(frame);
+    }, { once: true });
     orbit.addEventListener('pointerdown', (event) => {
       if (!event.isPrimary || event.button !== 0 || pointer !== undefined) return;
       pointer = event.pointerId;
