@@ -14,12 +14,12 @@
     "node": ">=24.0.0"
   },
   "dependencies": {
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "typescript": "7.1.2"
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
-    "wrangler": "^4.176.0"
+    "wrangler": "^4.176.2"
   },
   "packageManager": "pnpm@12.30.1"
 }
