@@ -1,13 +1,13 @@
 {
   "source": "https://chatgpt.com/u/bartoligerman497",
-  "capturedAt": "2026-12-20",
-  "lastActivityDate": "2026-12-19",
+  "capturedAt": "2026-12-21",
+  "lastActivityDate": "2026-12-21",
   "start": "2025-10-30",
-  "count": 417,
+  "count": 418,
   "stats": [
     [
       "Tokens acumulados",
-      "7.343,5 M"
+      "7.456,1 M"
     ],
     [
       "Máximo de tokens",
@@ -19,11 +19,11 @@
     ],
     [
       "Racha más larga",
-      "77 días"
+      "79 días"
     ],
     [
       "Racha actual",
-      "77 días"
+      "79 días"
     ]
   ],
   "plugins": [
@@ -37,11 +37,11 @@
   "facts": [
     [
       "Modo rápido",
-      "4,3%"
+      "4,2%"
     ],
     [
       "Razonamiento más usado",
-      "Medio · 83%"
+      "Medio · 82%"
     ],
     [
       "Skills exploradas",
@@ -49,11 +49,11 @@
     ],
     [
       "Total de skills usadas",
-      "1261"
+      "1263"
     ],
     [
       "Chats de Codex",
-      "2.938"
+      "2.957"
     ]
   ],
   "daily": [
@@ -476,6 +476,14 @@
     [
       415,
       47.757753
+    ],
+    [
+      416,
+      67.467026
+    ],
+    [
+      417,
+      45.14575
     ]
   ]
 }
