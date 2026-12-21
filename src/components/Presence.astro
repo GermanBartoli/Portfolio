@@ -21,7 +21,7 @@ const tablero = [
   <div class="discord-conjunto">
     <div class="discord-ficha">
       <div class="discord-banner">
-        <img id="discord-gif" src="/images/discord/counter.gif" loading="eager" alt="" width="500" height="282" />
+        <img id="discord-gif" src="/images/discord/counter.gif" loading="lazy" alt="" width="500" height="282" />
         <button type="button" id="discord-pausa" aria-label="Pausar GIF" title="Pausar GIF">
           <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg>
         </button>
@@ -31,7 +31,7 @@ const tablero = [
         <div class="discord-identidad">
           <div class="avatar-wrap">
             <div class="discord-avatar" id="discord-avatar">gb</div>
-            <img id="discord-decoration" alt="" hidden />
+            <img id="discord-decoration" alt="" loading="lazy" hidden />
             <span class="status-dot" id="discord-dot"></span>
           </div>
           <p id="discord-status" role="status">Conectando…</p>
