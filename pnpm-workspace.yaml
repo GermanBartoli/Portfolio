@@ -2,11 +2,19 @@ allowBuilds:
   esbuild: true
   workerd: true
 minimumReleaseAgeExclude:
-  - 'vite@8.4.5'
+  - '@shikijs/engine-javascript@4.8.2'
+  - '@shikijs/core@4.8.2'
+  - '@shikijs/engine-oniguruma@4.8.2'
+  - '@shikijs/langs@4.8.2'
+  - '@shikijs/primitive@4.8.2'
+  - '@shikijs/themes@4.8.2'
+  - '@shikijs/types@4.8.2'
+  - 'shiki@4.8.2'
+  - vite@8.4.3 || 8.4.5
   - 'shiki@4.7.0'
   - 'satteri@0.12.0'
-  - 'miniflare@5.20261217.1'
-  - 'lru-cache@11.6.4'
+  - miniflare@5.20261109.0-beta || 5.20261117.0-beta || 5.20261123.1-beta || 5.20261127.1-beta || 5.20261129.0-beta || 5.20261207.1 || 5.20261210.0 || 5.20261216.0 || 5.20261217.1
+  - lru-cache@11.6.0 || 11.6.2 || 11.6.3 || 11.6.4 || 11.6.6
   - 'magic-string@1.5.2'
   - '@shikijs/primitive@4.7.0'
   - '@shikijs/types@4.7.0'
@@ -15,8 +23,8 @@ minimumReleaseAgeExclude:
   - '@shikijs/engine-oniguruma@4.7.0'
   - '@shikijs/engine-javascript@4.7.0'
   - '@shikijs/core@4.7.0'
-  - '@oxc-project/types@0.164.0'
-  - '@cloudflare/workers-utils@0.67.1'
+  - "@oxc-project/types@0.163.0 || 0.164.0"
+  - "@cloudflare/workers-utils@0.59.0 || 0.60.0 || 0.63.0 || 0.65.0 || 0.67.0 || 0.67.1"
   - '@bruits/satteri-win32-arm64-msvc@0.12.0'
   - '@bruits/satteri-win32-x64-msvc@0.12.0'
   - '@bruits/satteri-linux-x64-musl@0.12.0'
@@ -27,12 +35,12 @@ minimumReleaseAgeExclude:
   - '@bruits/satteri-darwin-x64@0.12.0'
   - '@bruits/satteri-android-arm64@0.12.0'
   - '@bruits/satteri-darwin-arm64@0.12.0'
-  - '@astrojs/vite-plugin-astro@0.1.8'
-  - '@astrojs/internal-helpers@0.14.1'
-  - '@astrojs/markdown-satteri@0.5.1'
-  - '@astrojs/runtime@0.1.5'
-  - 'wrangler@4.176.2'
-  - 'astro@7.5.3'
+  - "@astrojs/vite-plugin-astro@0.1.5 || 0.1.6 || 0.1.8"
+  - "@astrojs/internal-helpers@0.14.0 || 0.14.1"
+  - "@astrojs/markdown-satteri@0.5.0 || 0.5.1"
+  - "@astrojs/runtime@0.1.4 || 0.1.5"
+  - wrangler@4.159.0 || 4.164.0 || 4.168.0 || 4.169.1 || 4.170.0 || 4.172.1 || 4.174.0 || 4.176.0 || 4.176.2 || 4.177.0
+  - astro@7.4.8 || 7.5.0 || 7.5.1 || 7.5.2 || 7.5.3
   - "@cloudflare/workers-types@5.20261208.1 || 5.20261210.1 || 5.20261211.1 || 5.20261217.1"
   - "ws@8.23.2 || 8.23.3 || 8.23.4"
   - '@rolldown/pluginutils@1.1.2'
@@ -41,12 +49,8 @@ minimumReleaseAgeExclude:
   - "@cloudflare/workerd-linux-64@1.20261109.1 || 1.20261208.1 || 1.20261210.1 || 1.20261211.1 || 1.20261217.1"
   - "@cloudflare/workerd-linux-arm64@1.20261109.1 || 1.20261208.1 || 1.20261210.1 || 1.20261211.1 || 1.20261217.1"
   - "@cloudflare/workerd-windows-64@1.20261109.1 || 1.20261208.1 || 1.20261210.1 || 1.20261211.1 || 1.20261217.1"
-  - astro@7.4.8 || 7.5.0 || 7.5.1 || 7.5.2
-  - miniflare@5.20261109.0-beta || 5.20261117.0-beta || 5.20261123.1-beta || 5.20261127.1-beta || 5.20261129.0-beta || 5.20261207.1 || 5.20261210.0 || 5.20261216.0
   - workerd@1.20261109.1 || 1.20261208.1 || 1.20261210.1 || 1.20261211.1 || 1.20261217.1
-  - wrangler@4.159.0 || 4.164.0 || 4.168.0 || 4.169.1 || 4.170.0 || 4.172.1 || 4.174.0 || 4.176.0
-  - '@cloudflare/workers-utils@0.59.0 || 0.60.0 || 0.63.0 || 0.65.0 || 0.67.0'
-  - devtools-protocol@0.0.1770789 || 0.0.1774225 || 0.0.1777173 || 0.0.1778351 || 0.0.1778591
+  - devtools-protocol@0.0.1770789 || 0.0.1774225 || 0.0.1777173 || 0.0.1778351 || 0.0.1778591 || 0.0.1779893
   - srvx@1.0.9 || 1.0.11
   - "@rolldown/binding-android-arm-eabi@1.5.0 || 1.5.1"
   - "@rolldown/binding-android-arm64@1.5.0 || 1.5.1"
@@ -66,17 +70,10 @@ minimumReleaseAgeExclude:
   - "@rolldown/binding-win32-x64-msvc@1.5.0 || 1.5.1"
   - rolldown@1.5.0 || 1.5.1
   - "@types/node@26.6.12"
-  - lru-cache@11.6.0 || 11.6.2 || 11.6.3
   - tinyexec@1.6.0
-  - "@astrojs/internal-helpers@0.14.0"
-  - "@astrojs/markdown-satteri@0.5.0"
-  - "@astrojs/runtime@0.1.4"
-  - "@astrojs/vite-plugin-astro@0.1.5 || 0.1.6"
   - "@astrojs/ts-content-mapper@0.2.1"
   - postcss@8.5.35
-  - "@oxc-project/types@0.163.0"
   - es-module-lexer@3.0.6
-  - vite@8.4.3
   - "tinyclip@1.0.4"
   - "@typescript/typescript-win32-arm64@7.1.2"
   - "@typescript/typescript-win32-x64@7.1.2"
@@ -109,7 +106,11 @@ minimumReleaseAgeExclude:
   - "@typescript/typescript-openbsd-x64@7.1.2"
   - "@typescript/typescript-sunos-x64@7.1.2"
   - h3@2.1.2
+  - "@napi-rs/wasm-runtime@1.3.1"
+  - "@tybys/wasm-util@0.11.3"
+  - magicast@0.6.0
 overrides:
+  magicast: 0.6.0
   'satteri': 0.12.0
   sax: 2.0.0
   vite: 8.4.5
@@ -117,16 +118,14 @@ overrides:
   postcss: 8.5.35
   unifont: 1.1.0
   "@types/node": 26.6.12
-  "unstorage>lru-cache": 11.6.4
-  # Wrangler fija el SDK anterior. El parche elimina la carga del adaptador web retirado en la versión 7.
+  "unstorage>lru-cache": 11.6.6
   "@types/node@26.6.12>undici-types": 8.14.1
   '@astrojs/compiler-rs': 0.6.0
-  '@napi-rs/wasm-runtime': 1.3.0
+  '@napi-rs/wasm-runtime': 1.3.1
   '@emnapi/wasi-threads': 2.3.0
-  '@tybys/wasm-util': 0.11.2
-  "wrangler@4.176.2>cloudflare": 7.5.0
+  '@tybys/wasm-util': 0.11.3
   workerd: 1.20261217.1
-  "wrangler@4.176.2>devtools-protocol": 0.0.1778591
+  "wrangler@4.177.0>devtools-protocol": 0.0.1779893
   "@babel/parser": "8.1.9"
   "@babel/types": "8.1.8"
   "@cloudflare/workers-types": "5.20261217.1"
@@ -159,5 +158,3 @@ overrides:
   '@emnapi/runtime': 1.11.3
   '@emnapi/core': 1.11.3
   'css-what': 8.1.0
-patchedDependencies:
-  wrangler@4.176.2: patches/wrangler@4.176.2.patch

@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
-    "wrangler": "^4.176.2"
+    "wrangler": "^4.177.0"
   },
   "packageManager": "pnpm@12.30.1"
 }
