@@ -20,6 +20,19 @@ export interface Project {
 // Orden editorial: proyectos recientes primero; el archivo conserva el recorrido anterior.
 export const projects: Project[] = [
   {
+    slug: 'bartoli-jobs',
+    repositorio: null,
+    privateRepo: true,
+    title: 'Bartoli Jobs',
+    category: 'Web',
+    year: 2026,
+    description: 'Organizo las ofertas de trabajo, adapto mi CV a cada puesto y practico entrevistas técnicas. En una misma agenda veo las reuniones y el próximo paso de cada postulación.',
+    stack: [],
+    image: '/images/bartoli-jobs.png',
+    imageNote: 'Vista de Bartoli Jobs con datos de ejemplo.',
+    featured: true,
+  },
+  {
     slug: 'cupido-estudio',
     title: 'Cupido Estudio',
     category: 'Software',
