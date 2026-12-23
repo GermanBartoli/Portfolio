@@ -2,6 +2,5 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "germanbartoli",
   "pages_build_output_dir": "dist",
-  "compatibility_date": "2026-10-21",
-  "d1_databases": [{ "binding": "CUPO_CONTACTO", "database_name": "portfolio-contacto", "database_id": "8ed6f4cb-8ec0-431d-85ea-9bf4fae83894" }]
+  "compatibility_date": "2026-10-21"
 }
