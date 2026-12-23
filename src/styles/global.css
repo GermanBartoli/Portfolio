@@ -1934,8 +1934,8 @@ dialog > p {
 .retrato-analitica { grid-area: 1 / 1 / 4 / 2; }
 .codex-portrait { width: 68px; height: 85px; object-fit: cover; border-radius: 80px; border: 1px solid var(--line); }
 .activity-profile h2 { font-size: 26px; letter-spacing: -.04em; }
-.activity-profile > a { color: var(--muted); font-size: 13px; }
-.activity-profile .text-link { grid-area: 1 / 3 / 4 / 4; }
+.activity-profile > a, .enlaces-codex a { color: var(--muted); font-size: 13px; }
+.enlaces-codex { grid-area: 1 / 3 / 4 / 4; display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .activity-panel { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 18px 24px; }
 .activity-totals { display: grid; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 0; }
 .codex-totals { grid-template-columns: repeat(5,minmax(0,1fr)); }
@@ -1991,7 +1991,7 @@ dialog > p {
 .metric-row i::after { content: ''; display: block; height: 100%; width: var(--percent); background: var(--accent); border-radius: inherit; }
 @media (min-width: 1001px) and (min-height: 740px) {
   .activity-profile h2 { font-size: clamp(28px, 3.5svh, 32px); }
-  .activity-profile > a { font-size: 14px; }
+  .activity-profile > a, .enlaces-codex a { font-size: 14px; }
   .codex-totals dd { font-size: clamp(17px, 1.65vw, 24px); }
   .codex-totals dt, .codex-panel .activity-source { font-size: 12px; }
   .codex-panel h3 { font-size: 16px; }
@@ -2015,7 +2015,8 @@ dialog > p {
   .activity-section { padding: 18px 0; }
   .activity-profile { grid-template-columns: auto 1fr; gap: 2px 12px; margin-bottom: 10px; }
   .activity-profile h2 { font-size: 22px; }
-  .activity-profile .text-link { grid-area: auto; padding-bottom: 2px; }
+  .enlaces-codex { grid-area: 4 / 2; gap: 4px 12px; }
+  .enlaces-codex a { padding-bottom: 2px; }
   .retrato-analitica { grid-row: 1 / 5; }
   .activity-panel { padding: 12px; border-radius: 14px; }
   .activity-totals { margin-bottom: 10px; }

@@ -1,0 +1,161 @@
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../assets/fuentes/dmsans-latin.woff2) format('woff2');
+}
+* { box-sizing: border-box; }
+body {
+  --gris: #f7f7f8;
+  --texto: #68676e;
+  --borde: #e7e6e9;
+  --aire: clamp(14px, 2.6dvh, 26px);
+  --espacio: clamp(8px, 1.8dvh, 18px);
+  --radio: clamp(18px, 3dvh, 28px);
+  --foto: clamp(60px, 11dvh, 96px);
+  margin: 0;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  color: #17161b;
+  background: white;
+  font: 400 clamp(13px, 1.7dvh, 16px)/1.25 'DM Sans', sans-serif;
+}
+main, article, .perfil, .graficos, .grafico, .actividad { display: grid; min-width: 0; min-height: 0; }
+main {
+  width: min(96vw, 126dvh, 1120px);
+  height: min(94dvh, 840px);
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--espacio);
+}
+a, button { color: inherit; font: inherit; text-decoration: none; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+button:disabled { opacity: .3; cursor: default; }
+:focus-visible { outline: 2px solid #7524dc; outline-offset: 2px; }
+h1, h2, dl, dd { margin: 0; }
+h1 { font-size: 1.65em; font-weight: 600; letter-spacing: -.04em; }
+h2, dt, .nombre a, .fechas { color: var(--texto); font-weight: 400; font-size: 1em; }
+article { grid-template-rows: 26% 1fr; border: 1px solid var(--borde); border-radius: var(--radio); }
+.portada { position: relative; border-radius: var(--radio) var(--radio) 0 0; overflow: hidden; }
+.portada img { width: 100%; height: 138%; object-fit: cover; object-position: 68% 50%; transform: translateY(-9%); }
+.portada a {
+  position: absolute; left: var(--espacio); top: var(--espacio); width: 36px; height: 36px;
+  display: grid; place-items: center; background: white; border-radius: 50%; box-shadow: 0 1px 5px #0002;
+}
+.perfil {
+  padding: 0 var(--aire) var(--aire);
+  grid-template-rows: auto auto auto auto 1fr;
+  gap: var(--espacio);
+}
+.fila, .fechas, .valor, .mes, .compartir { display: flex; align-items: center; justify-content: space-between; }
+.identidad { margin-top: calc(var(--foto) * -.5); align-items: end; position: relative; }
+.foto { width: var(--foto); height: var(--foto); border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 4px white; }
+.foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 23%; }
+.mes, .compartir {
+  border: 1px solid var(--borde); border-radius: 10px; font-size: .95em; background: white;
+  box-shadow: 0 1px 3px #1911270a; font-weight: 500; min-height: 34px;
+}
+.compartir { gap: 6px; padding: 0 12px; }
+.compartir:hover, .mes button:enabled:hover, .portada a:hover { background: #f4edff; }
+.nombre a:hover { text-decoration: underline; }
+.valor { justify-content: start; gap: 10px; }
+strong, dd { font-weight: 550; letter-spacing: -.035em; }
+strong { font-size: 1.65em; }
+.chats strong { font-size: 2em; }
+small { background: #f2e8ff; color: #8521d8; border-radius: 6px; padding: .25em .5em; font-size: .88em; font-weight: 600; }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--espacio) * .6); }
+dl div { display: flex; flex-direction: column-reverse; background: var(--gris); border-radius: 12px; padding: min(1.45dvh, 14px) .85em; gap: 3px; }
+dd { font-size: 1.1em; }
+.actividad { grid-template-rows: auto 1fr auto; gap: min(.85dvh, 8px); }
+.periodos { display: flex; gap: 2px; }
+.periodos button { padding: .4em .65em; color: var(--texto); border-radius: 7px; }
+.periodos button[data-selected] { color: #17161b; font-weight: 600; }
+.periodos button:hover { background: var(--gris); }
+.mapa { display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; grid-auto-columns: 1fr; gap: min(.48dvh, .8vw, 5px); }
+.mapa a { min-width: 0; border-radius: min(.4dvh, .7vw); background: #e1e0e4; }
+.mapa [data-nivel="1"] { background: #dcd3ff; }
+.mapa [data-nivel="2"] { background: #b79bff; }
+.mapa [data-nivel="3"] { background: #985dff; }
+.mapa [data-nivel="4"] { background: #7825fa; }
+.mapa a:hover { outline: 2px solid #351c61; }
+.fechas { font-size: .84em; color: #75747b; }
+.graficos { gap: var(--espacio); grid-template-rows: 1fr 1fr; }
+.grafico { grid-template-rows: auto auto 1fr auto; background: var(--gris); border-radius: var(--radio); padding: var(--aire); }
+.grafico .fila { grid-row: span 2; align-items: start; }
+.grafico { container-type: inline-size; }
+@container (width < 300px) {
+  .grafico .fila h2 { font-size: .85em; }
+  .grafico .mes { font-size: min(.85em, 4.2cqw); }
+  .grafico .mes button { width: 9cqw; }
+}
+.mes { text-transform: capitalize; }
+.mes span { text-align: center; min-width: 7.5em; }
+.mes button { display: grid; place-items: center; border-radius: 9px; width: 32px; height: 32px; }
+.barras, .linea { display: flex; position: relative; margin-block: 1.4dvh; }
+.barras button, .linea span { flex: 1; position: relative; }
+.barras button { display: flex; justify-content: center; align-items: end; }
+.barras i { max-width: 9px; background: #d6adff; border-radius: 12px; width: 44%; }
+.barras [data-activo=true] i { background: #9239fa; }
+.linea svg { width: 100%; height: 100%; position: absolute; pointer-events: none; }
+.linea [data-activo=true] { background: radial-gradient(circle, #943afa 4px, transparent 5px) center / 100% 10px no-repeat; }
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  body { --aire: min(4vw, 1.9dvh); --espacio: min(3.4vw, 1.4dvh); --foto: min(19vw, 8dvh); font-size: clamp(11px, min(1.56dvh, 3.5vw), 16px); }
+  main { width: min(95vw, 600px); height: 98dvh; grid-template-columns: 1fr; grid-template-rows: 61% 1fr; }
+  article { grid-template-rows: 23% 1fr; }
+  .perfil { grid-template-columns: 1fr auto; grid-template-rows: auto auto auto 1fr; row-gap: min(1dvh, 10px); }
+  .identidad, dl, .actividad { grid-column: 1/-1; }
+  .chats { text-align: right; align-self: center; }
+  .chats strong { font-size: 1.55em; }
+  .chats .valor { justify-content: end; }
+  .chats small { display: none; }
+  .identidad { margin-top: calc(var(--foto) * -.42); }
+  .compartir { min-height: min(3.6dvh, 34px); }
+  .foto { margin-top: calc(var(--foto) * -.1); }
+  dl div { padding: min(.9dvh, 11px) .85em; gap: 1px; }
+  .periodos button { padding-inline: .45em; }
+  .grafico { padding-block: 1.3dvh; }
+  .barras, .linea { margin-block: .65dvh; }
+  .mes, .mes button { min-height: 28px; height: 28px; }
+  .mapa:has(> :nth-child(170)) { gap: 2px; }
+  .mapa:has(> :nth-child(300)) { gap: 1px; }
+}
+@media (min-width: 521px) and (max-aspect-ratio: 4/5) {
+  main { height: min(95dvh, 1050px); grid-template-rows: 69% 1fr; }
+  .graficos { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+  .mes { font-size: .8em; }
+  .mes button { width: 24px; }
+  .grafico h2 { font-size: .85em; }
+  .grafico .mes { align-self: end; }
+}
+@media (max-height: 730px) {
+  body { --espacio: 1.2dvh; --aire: 1.7dvh; }
+  .perfil { row-gap: .8dvh; }
+  article { grid-template-rows: 24% 1fr; }
+  h1 { font-size: 1.45em; }
+  strong, .chats strong { font-size: 1.45em; }
+  dl div { padding-block: .8dvh; }
+  .actividad { gap: .45dvh; }
+  .portada a { width: 29px; height: 29px; }
+}
+@media (orientation: landscape) and (max-height: 600px), (max-width: 760px) and (orientation: landscape) {
+  body { --aire: 2dvh; --foto: min(12dvh, 54px); font-size: clamp(10px, 2.8dvh, 13px); }
+  main { width: min(97vw, 950px); height: 96dvh; }
+  .perfil { grid-template-columns: 1fr auto; grid-template-rows: auto auto auto 1fr; }
+  .identidad, dl, .actividad { grid-column: 1/-1; }
+  .chats small { display: none; }
+  .mes, .mes button, .compartir { min-height: 23px; height: 23px; }
+  .mes button { width: 22px; }
+  .compartir { padding-inline: 6px; }
+  .periodos button { padding: .3em; }
+  .mapa { gap: 2px; }
+}
+@media (orientation: portrait) and (max-height: 730px) {
+  article { grid-template-rows: 21% 1fr; }
+  .mapa { gap: 2px; }
+  .perfil { row-gap: .7dvh; }
+  .periodos button { padding-block: .2em; }
+}
+@media (max-height: 580px) and (orientation: portrait) {
+  dl div { padding-block: .55dvh; }
+  .compartir { min-height: 22px; }
+}

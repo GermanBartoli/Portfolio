@@ -1,0 +1,29 @@
+---
+import PerfilIA from '../components/PerfilIA';
+import perfil from '../data/codex.json';
+import analitica from '../data/codex-analitica.json';
+import '../styles/perfil-ia.css';
+
+// Al navegador solo llegan los totales diarios que usan los gráficos.
+const mensajes: Record<string, number> = {};
+for (const [fecha, dia] of Object.entries(analitica.dias)) {
+  if ('mensajes' in dia) mensajes[fecha] = Object.values(dia.mensajes.superficie).reduce((a, b) => a + b, 0);
+}
+const chats = perfil.facts.find(([nombre]) => nombre === 'Chats de Codex')?.[1] ?? '—';
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Profile · Germán Bartoli</title>
+    <meta name="description" content="Mi actividad en Codex. Chats, mensajes, rachas y consumo diario de tokens." />
+    <meta property="og:title" content="AI Profile · Germán Bartoli" />
+    <meta property="og:image" content={new URL('/images/profile/ai-profile.png', Astro.site)} />
+    <link rel="canonical" href={new URL('/ai-profile/', Astro.site)} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body>
+    <PerfilIA client:load mensajes={mensajes} chats={chats} />
+  </body>
+</html>

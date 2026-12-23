@@ -14,11 +14,17 @@
     "node": ">=24.0.0"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.11",
     "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "^19.3.1",
     "typescript": "7.1.2"
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "wrangler": "^4.177.0"
   },
   "packageManager": "pnpm@12.30.1"

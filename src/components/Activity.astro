@@ -11,7 +11,10 @@ const iconos: Record<string, string> = {
     <a class="retrato-analitica" href="/codex/" aria-label="Ver el historial de uso de Codex"><img class="codex-portrait" src="/images/profile/german-codex.jpeg" alt="Retrato de German Bartoli" width="140" height="175" loading="lazy" /></a>
     <h2>German Bartoli</h2>
     <a href="https://chatgpt.com/u/bartoligerman497" target="_blank" rel="noreferrer">@bartoligerman497 ↗</a>
-    <a class="text-link" href="/codex/">Explorar mi consumo de Codex ↗</a>
+    <div class="enlaces-codex">
+      <a class="text-link" href="/codex/">Explorar mi consumo de Codex ↗</a>
+      <a class="text-link" href="/ai-profile/" data-astro-reload>AI Profile ↗</a>
+    </div>
   </div>
   <div class="activity-panel codex-panel" data-codex={JSON.stringify(codex)}>
     <dl class="activity-totals codex-totals">
