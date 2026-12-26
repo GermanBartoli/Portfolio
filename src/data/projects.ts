@@ -19,6 +19,18 @@ export interface Project {
 // Proyectos activos, con los más recientes primero.
 export const proyectosActivos: Project[] = [
   {
+    slug: 'aqw-atlas',
+    title: 'AQW Atlas',
+    category: 'Web',
+    year: 2026,
+    description:
+      'Un diario para jugadores de AdventureQuest Worlds. Compara las insignias y el inventario del personaje con la wiki, organiza el farmeo y guarda el avance de cada misión en una cuenta privada.',
+    stack: ['TypeScript', 'JavaScript', 'Cloudflare Workers', 'Durable Objects'],
+    image: '/images/aqw-atlas.png',
+    imageNote: 'Ilustración de portada de AQW Atlas con un caballero frente al castillo de Lore.',
+    website: 'https://aqw-atlas.bartoligerman497.workers.dev/',
+  },
+  {
     slug: 'cupido-estudio',
     title: 'Cupido Estudio',
     category: 'Software',
