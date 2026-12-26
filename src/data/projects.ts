@@ -17,7 +17,7 @@ export interface Project {
 }
 
 // Proyectos activos, con los más recientes primero.
-export const projects: Project[] = [
+export const proyectosActivos: Project[] = [
   {
     slug: 'cupido-estudio',
     title: 'Cupido Estudio',
@@ -390,3 +390,84 @@ export const projects: Project[] = [
     website: 'https://germanbartoli.pages.dev/',
   },
 ];
+
+export const archivo: Project[] = [
+  {
+    slug: 'SqlBulkCopy-Adapter-CSharp',
+    title: 'SqlBulkCopy Adapter',
+    category: 'Software',
+    year: 2024,
+    description:
+      'Proyecto en C# sobre SQLDataAdapter y SqlBulkCopy, acompañado por una comparación en video.',
+    stack: ['C#', 'SQL Server', 'SQLDataAdapter'],
+  },
+  {
+    slug: 'Bootstrap4-Course-Platzi',
+    title: 'Bootstrap · Platzi',
+    category: 'Web',
+    year: 2022,
+    description:
+      'Proyecto de aprendizaje de interfaces web y diseño adaptable con Bootstrap.',
+    stack: ['HTML', 'CSS', 'Bootstrap'],
+    website: 'https://germanbartoli.github.io/Bootstrap4-Course-Platzi/',
+  },
+  {
+    slug: 'Library-CSharp-MySQL',
+    title: 'Library',
+    category: 'Software',
+    year: 2022,
+    description:
+      'Aplicación web de biblioteca construida con ASP.NET 6, Razor MVC y MySQL.',
+    stack: ['C#', 'ASP.NET', 'MySQL'],
+  },
+  {
+    slug: 'Academic-System-DevSpirit',
+    title: 'Academic System',
+    category: 'Software',
+    year: 2022,
+    description:
+      'Sistema académico web desarrollado con C#, ASP.NET MVC y MySQL.',
+    stack: ['C#', '.NET 6', 'MySQL'],
+  },
+  {
+    slug: 'Final-Project-TUP-UTN',
+    title: 'Proyecto final · UTN',
+    category: 'Software',
+    year: 2022,
+    description:
+      'Aplicación de escritorio realizada como proyecto final de la Tecnicatura Universitaria en Programación.',
+    stack: ['Java', 'SQL Server'],
+  },
+  {
+    slug: 'UTN-Academy',
+    title: 'UTN Academy',
+    category: 'Software',
+    year: 2022,
+    description:
+      'Aplicación web de academia desarrollada con Java y SQL Server.',
+    stack: ['Java', 'SQL Server'],
+  },
+  {
+    slug: 'Bitsion-Fictitious-SA',
+    repositorio: 'Fictitious-SA',
+    privateRepo: true,
+    title: 'Empresa Ficticia S.A.',
+    category: 'Software',
+    year: 2022,
+    description:
+      'Proyecto del portfolio original. Se conserva como parte de mi recorrido de desarrollo.',
+    stack: ['Proyecto de archivo'],
+  },
+  {
+    slug: 'Da-Vinci-Code-Manager',
+    privateRepo: true,
+    title: 'Da Vinci Code Manager',
+    category: 'Software',
+    year: 2022,
+    description:
+      'Proyecto de gestión de museo del portfolio original. Una pieza de mis primeros trabajos.',
+    stack: ['Proyecto de archivo'],
+  },
+];
+
+export const projects = [...proyectosActivos, ...archivo];

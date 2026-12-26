@@ -22,6 +22,7 @@ export const experience = [
     title: 'DevSpirit',
     role: 'Desarrollo de software',
     text: 'Como freelancer full-time, desarrollé desde cero un software a medida para un instituto educativo: gestión de profesores y alumnos, pagos, documentación, inscripción a materias y calificaciones. Modelé la base de datos, implementé el acceso a los datos y participé en la migración del sistema anterior. También colaboré en la interfaz de usuario y su integración con el backend.',
+    url: '/proyectos/Academic-System-DevSpirit/',
   },
 ];
 

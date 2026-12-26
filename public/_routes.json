@@ -4,23 +4,7 @@
     "/api/*",
     "/images/bartoli-jobs.png",
     "/proyectos/bartoli-jobs",
-    "/proyectos/bartoli-jobs/*",
-    "/proyectos/SqlBulkCopy-Adapter-CSharp",
-    "/proyectos/SqlBulkCopy-Adapter-CSharp/*",
-    "/proyectos/Bootstrap4-Course-Platzi",
-    "/proyectos/Bootstrap4-Course-Platzi/*",
-    "/proyectos/Library-CSharp-MySQL",
-    "/proyectos/Library-CSharp-MySQL/*",
-    "/proyectos/Academic-System-DevSpirit",
-    "/proyectos/Academic-System-DevSpirit/*",
-    "/proyectos/Final-Project-TUP-UTN",
-    "/proyectos/Final-Project-TUP-UTN/*",
-    "/proyectos/UTN-Academy",
-    "/proyectos/UTN-Academy/*",
-    "/proyectos/Bitsion-Fictitious-SA",
-    "/proyectos/Bitsion-Fictitious-SA/*",
-    "/proyectos/Da-Vinci-Code-Manager",
-    "/proyectos/Da-Vinci-Code-Manager/*"
+    "/proyectos/bartoli-jobs/*"
   ],
   "exclude": []
 }

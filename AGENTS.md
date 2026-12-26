@@ -6,7 +6,9 @@ Cada push a main publica automáticamente en Cloudflare Pages después de las pr
 
 ## Proyectos visibles
 
-Mostrá solo proyectos en los que Germán siga trabajando. Mantené fuera del sitio a Bartoli Jobs, incluida su captura, y a los proyectos del antiguo archivo de 2022 y 2024. No los vuelvas a publicar sin un pedido expreso de Germán.
+Mantené a Bartoli Jobs y su captura fuera del sitio salvo pedido expreso de Germán.
+
+Mostrá por separado los proyectos activos y las ocho fichas históricas de «Otros proyectos» (2022 y 2024). Conservá esas fichas tal cual. Los repositorios históricos quedan fuera del mantenimiento y del trabajo con IA. No modifiques su código ni hagas commits en ellos.
 
 ## Desarrollo y verificación
 

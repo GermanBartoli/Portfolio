@@ -70,8 +70,8 @@ export default {
     if (url.pathname === '/api/contact') {
       return json({ ok: false, error: 'Esta ruta se retiró. Usá el formulario de contacto del sitio.' }, 410);
     }
-    // _routes.json solo deriva al Worker las fichas retiradas y la captura anterior.
-    if (url.pathname.startsWith('/proyectos/') || url.pathname === '/images/bartoli-jobs.png') {
+    // Evitar que Cloudflare entregue copias anteriores de la ficha o la captura.
+    if (/^\/proyectos\/bartoli-jobs(?:\/|$)/.test(url.pathname) || url.pathname === '/images/bartoli-jobs.png') {
       return new Response('Contenido retirado.', { status: 410, headers: { 'Cache-Control': 'no-store' } });
     }
     return env.ASSETS.fetch(request);
