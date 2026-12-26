@@ -221,14 +221,6 @@ function setup() {
                 card.classList.add('is-visible');
               }
             });
-          const archive =
-            document.querySelector<HTMLDetailsElement>('.project-archive');
-          if (archive) {
-            archive.open = true;
-            archive.hidden = !archive.querySelector(
-              '[data-category]:not([hidden])',
-            );
-          }
           const status = document.getElementById('filter-status');
           if (status) status.textContent = `${count} ${count === 1 ? 'proyecto' : 'proyectos'} en ${filter}.`;
         },

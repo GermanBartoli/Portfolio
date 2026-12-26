@@ -3,10 +3,7 @@ import type { Project } from '../data/projects';
 interface Props { project: Project; index: number; }
 const { project, index } = Astro.props;
 const numero = String(index + 1).padStart(2, '0');
-const archivo = 'ARCHIVO DE PROYECTOS';
-const etiqueta = project.image
-  ? `${numero} · Ver proyecto ${project.title}`
-  : `${project.stack[0]} ${project.title} ${archivo}`;
+const etiqueta = `${numero} · Ver proyecto ${project.title}`;
 ---
 <article class="project-card reveal" data-category={project.category}>
   <a class:list={['project-image', `visual-${project.slug.toLowerCase()}`]} href={`/proyectos/${project.slug}/`} aria-label={etiqueta}>
@@ -17,7 +14,7 @@ const etiqueta = project.image
           <img src={project.image} alt={`${project.title}: ${project.imageNote || 'captura del proyecto'}`} loading="lazy" width="1000" height="650" />
         </noscript>
       </>
-    ) : <div class="project-placeholder"><span>{project.stack[0]}</span><strong>{project.title}</strong><small>{archivo}</small></div>}
+    ) : <div class="project-placeholder"><span>{project.stack[0]}</span><strong>{project.title}</strong><small>{project.category}</small></div>}
     <span class="image-corner" aria-hidden="true">{numero}</span><span class="project-open" aria-hidden="true">↗</span>
   </a>
   <div class="project-meta"><span>{project.category} <i> / </i> {project.year}</span><span>{project.stack.slice(0, 2).join(' + ')}</span></div>

@@ -13,25 +13,11 @@ export interface Project {
   imageNote?: string;
   website?: string;
   etiquetaEnlace?: string;
-  featured?: boolean;
   privateRepo?: boolean;
 }
 
-// Orden editorial: proyectos recientes primero; el archivo conserva el recorrido anterior.
+// Proyectos activos, con los más recientes primero.
 export const projects: Project[] = [
-  {
-    slug: 'bartoli-jobs',
-    repositorio: null,
-    privateRepo: true,
-    title: 'Bartoli Jobs',
-    category: 'Web',
-    year: 2026,
-    description: 'Organizo las ofertas de trabajo, adapto mi CV a cada puesto y practico entrevistas técnicas. En una misma agenda veo las reuniones y el próximo paso de cada postulación.',
-    stack: [],
-    image: '/images/bartoli-jobs.png',
-    imageNote: 'Vista de Bartoli Jobs con datos de ejemplo.',
-    featured: true,
-  },
   {
     slug: 'cupido-estudio',
     title: 'Cupido Estudio',
@@ -43,7 +29,6 @@ export const projects: Project[] = [
     imageNote: 'Ilustración de bienvenida de Cupido Estudio.',
     website: 'https://cupido-estudio.bartoligerman497.workers.dev/',
     etiquetaEnlace: 'Ingresar con una cuenta autorizada',
-    featured: true,
     privateRepo: true,
     repositorio: null,
   },
@@ -58,7 +43,6 @@ export const projects: Project[] = [
     imageNote: 'Portada del archivo de reflexiones de Juanjo Vargas.',
     website: 'https://un-mensaje-en-la-botella.pages.dev/',
     etiquetaEnlace: 'Explorar el archivo',
-    featured: true,
     privateRepo: true,
     repositorio: null,
   },
@@ -73,7 +57,6 @@ export const projects: Project[] = [
     imageNote: 'A Dúo con la lista vacía y el panel de notitas. Captura de prueba con un nombre ficticio.',
     website: 'https://a-duo.bartoligerman497.workers.dev/',
     etiquetaEnlace: 'Ingresar con una cuenta autorizada',
-    featured: true,
   },
   {
     slug: 'german-rewind',
@@ -86,7 +69,6 @@ export const projects: Project[] = [
     imageNote: 'Portada de Germán Rewind con el resumen de League of Legends de KillerBiss de 2026.',
     website: 'https://german-rewind.pages.dev/',
     etiquetaEnlace: 'Ver mis recaps',
-    featured: true,
     privateRepo: true,
     repositorio: null,
   },
@@ -101,7 +83,6 @@ export const projects: Project[] = [
     imageNote: 'Ilustración creada con IA de tres paisajes en marcos de vidrio junto a un cable y una flecha de descarga.',
     website: 'https://github.com/GermanBartoli/google-fotos-mcp/releases/latest',
     etiquetaEnlace: 'Ver descargas',
-    featured: true,
   },
   {
     slug: 'boveda-bartoli',
@@ -112,7 +93,6 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'Cloudflare Workers', 'D1'],
     image: '/images/boveda-bartoli.png',
     imageNote: 'Ilustración creada con IA de una caja fuerte con fichas de vidrio.',
-    featured: true,
     privateRepo: true,
     repositorio: null,
   },
@@ -125,7 +105,6 @@ export const projects: Project[] = [
     stack: ['Node.js', 'JavaScript'],
     image: '/images/actualizador-codex.png',
     imageNote: 'Ilustración creada con IA de un gráfico de barras rodeado por una flecha de actualización.',
-    featured: true,
     privateRepo: true,
     repositorio: null,
   },
@@ -138,7 +117,6 @@ export const projects: Project[] = [
     stack: ['JavaScript', 'Cloudflare Workers', 'Telegram'],
     image: '/images/secretaria-german.png',
     imageNote: 'Ilustración creada con IA de una agenda de tareas y un avión de papel azul.',
-    featured: true,
     privateRepo: true,
     repositorio: null,
   },
@@ -152,7 +130,6 @@ export const projects: Project[] = [
     image: '/images/german-pulso-windows.svg',
     imageNote: 'Widgets de Germán Pulso en el escritorio, la bandeja y el panel de Windows.',
     website: 'https://github.com/GermanBartoli/GermanPulsoWindows/releases/latest',
-    featured: true,
   },
   {
     slug: 'german-opgg-refresh',
@@ -162,7 +139,6 @@ export const projects: Project[] = [
     description: 'Pulsa Actualizar al visitar un perfil de League of Legends en OP.GG. Reconoce los cambios de jugador en la misma pestaña y respeta el tiempo de espera del sitio.',
     stack: ['JavaScript', 'Manifest V3'],
     website: 'https://github.com/GermanBartoli/german-opgg-refresh/releases/latest',
-    featured: true,
   },
   {
     slug: 'franco-a-platino',
@@ -174,7 +150,6 @@ export const projects: Project[] = [
     image: '/images/franco-a-platino.png',
     imageNote: 'Portada de Franco a Platino con Leona de fondo, el título del ascenso y los once participantes de Discord',
     website: 'https://franco-a-platino.pages.dev/',
-    featured: true,
   },
   {
     slug: 'marco-rifa',
@@ -186,7 +161,6 @@ export const projects: Project[] = [
     image: '/images/marco-rifa.png',
     imageNote: 'Retrato de Marco Bartoli utilizado en la portada de la rifa',
     website: 'https://marco-sorteo.bartoligerman497.workers.dev/',
-    featured: true,
   },
   {
     slug: 'CodexPulse',
@@ -200,7 +174,6 @@ export const projects: Project[] = [
     imageNote: 'Presentación ilustrativa de Codex Pulse con datos de ejemplo; no muestra una cuenta real',
     website: 'https://github.com/GermanBartoli/CodexPulse/releases/tag/v0.5.1',
     etiquetaEnlace: 'Descargar APK',
-    featured: true,
   },
   {
     slug: 'WinGer',
@@ -213,7 +186,6 @@ export const projects: Project[] = [
     image: '/images/winger.svg',
     imageNote: 'Guía visual de WinGer; esquema de funciones, no una captura de la aplicación',
     website: 'https://github.com/GermanBartoli/WinGer/releases',
-    featured: true,
   },
   {
     slug: 'german-gastos',
@@ -227,7 +199,6 @@ export const projects: Project[] = [
     imageNote: 'Cabecera de Germán Gastos, sin importes ni datos financieros personales',
     website: 'https://german-gastos.bartoligerman497.workers.dev/',
     etiquetaEnlace: 'Ingresar con una cuenta autorizada',
-    featured: true,
     privateRepo: true,
   },
   {
@@ -241,7 +212,6 @@ export const projects: Project[] = [
     image: '/images/trello-focus.png',
     imageNote: 'Panel de Trello Focus con una tarjeta y datos de demostración',
     website: 'https://trello-focus.pages.dev/',
-    featured: true,
   },
   {
     slug: 'brujula-bursatil',
@@ -254,7 +224,6 @@ export const projects: Project[] = [
     image: '/images/brujula-bursatil.png',
     imageNote: 'Captura del panel de mercados de Brújula Bursátil',
     website: 'https://brujula-bursatil.pages.dev/',
-    featured: true,
   },
   {
     slug: 'rift-sanctum',
@@ -267,7 +236,6 @@ export const projects: Project[] = [
     image: '/images/rift-sanctum.png',
     imageNote: 'Captura del perfil personalizable de Rift Sanctum',
     website: 'https://rift-sanctum.pages.dev/',
-    featured: true,
   },
   {
     slug: 'forja-del-invocador',
@@ -280,7 +248,6 @@ export const projects: Project[] = [
     image: '/images/forja-del-invocador.png',
     imageNote: 'Captura del sitio Forja del Invocador',
     website: 'https://forja-del-invocador.pages.dev/',
-    featured: true,
   },
   {
     slug: 'obs-recording-beep',
@@ -291,7 +258,6 @@ export const projects: Project[] = [
       'Un aviso sonoro para saber cuándo empieza, se pausa y termina una grabación en OBS Studio. Pequeña herramienta, una necesidad concreta.',
     stack: ['Lua', 'OBS Studio', 'Windows'],
     image: '/images/obs.png',
-    featured: true,
   },
   {
     slug: 'MarcoBartoliFit',
@@ -303,7 +269,6 @@ export const projects: Project[] = [
     stack: ['JavaScript', 'CSS', 'Cloudflare'],
     image: '/images/marco.png',
     website: 'https://marcobartolifit.pages.dev',
-    featured: true,
   },
   {
     slug: 'crecer-coach-laboral',
@@ -316,7 +281,6 @@ export const projects: Project[] = [
     image: '/images/crecer.png',
     imageNote: 'Captura del sitio CRecer',
     website: 'https://crecer-coach-laboral.pages.dev',
-    featured: true,
   },
   {
     slug: 'CupidoDigitttal',
@@ -328,7 +292,6 @@ export const projects: Project[] = [
     stack: ['HTML', 'JavaScript', 'Cloudflare'],
     image: '/images/cupido.png',
     website: 'https://cupido-digitttal.pages.dev',
-    featured: true,
   },
   {
     slug: 'Discord-Rich-Presence',
@@ -340,7 +303,6 @@ export const projects: Project[] = [
     stack: ['JavaScript', 'Node.js', '.NET'],
     image: '/images/discord.png',
     imageNote: 'Identidad de la extensión',
-    featured: true,
   },
   {
     slug: 'aqw-wiki-item-preview',
@@ -351,7 +313,6 @@ export const projects: Project[] = [
       'Descubrir objetos sin abrir decenas de pestañas. Vistas previas y miniaturas directamente en las tablas de AQW Wiki.',
     stack: ['JavaScript', 'Chrome MV3'],
     image: '/images/aqw.png',
-    featured: true,
   },
   {
     slug: 'premid-youtube-music-sync',
@@ -363,7 +324,6 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'PreMiD'],
     image: '/images/premid.png',
     imageNote: 'Interfaz de PreMiD utilizada como referencia',
-    featured: true,
   },
   {
     slug: 'gallerypro',
@@ -375,7 +335,6 @@ export const projects: Project[] = [
     stack: ['JavaScript', 'Chrome MV3'],
     image: '/images/gallery.png',
     imageNote: 'Identidad visual de GalleryPRO',
-    featured: true,
   },
   {
     slug: 'german-siglo21',
@@ -386,7 +345,6 @@ export const projects: Project[] = [
     stack: ['PowerShell', 'Windows'],
     image: '/images/german-siglo21.svg',
     imageNote: 'Preparación del equipo, prueba de cámara y modo simulación.',
-    featured: true,
   },
   {
     slug: 'discord-vscode',
@@ -397,7 +355,6 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'Visual Studio Code', 'Discord'],
     image: '/images/discord-vscode.svg',
     imageNote: 'Cómo llega la actividad de VS Code a Discord.',
-    featured: true,
   },
   {
     slug: 'tini-fanpage',
@@ -409,7 +366,6 @@ export const projects: Project[] = [
     image: '/images/tini-fanpage.jpg',
     imageNote: 'Portada de la fanpage de TINI.',
     website: 'https://tini-fanpage.bartoligerman497.workers.dev/',
-    featured: true,
   },
   {
     slug: 'sobre-mi',
@@ -421,7 +377,6 @@ export const projects: Project[] = [
     image: '/images/sobre-mi.svg',
     imageNote: 'Perfiles, juegos y colecciones del sitio personal.',
     website: 'https://germanbartoli-sobre-mi.pages.dev/',
-    featured: true,
   },
   {
     slug: 'Portfolio',
@@ -433,82 +388,5 @@ export const projects: Project[] = [
     image: '/images/brand/german-bartoli-social.png',
     imageNote: 'Imagen de presentación del portfolio de Germán Bartoli.',
     website: 'https://germanbartoli.pages.dev/',
-    featured: true,
-  },
-  {
-    slug: 'SqlBulkCopy-Adapter-CSharp',
-    title: 'SqlBulkCopy Adapter',
-    category: 'Software',
-    year: 2024,
-    description:
-      'Proyecto en C# sobre SQLDataAdapter y SqlBulkCopy, acompañado por una comparación en video.',
-    stack: ['C#', 'SQL Server', 'SQLDataAdapter'],
-  },
-  {
-    slug: 'Bootstrap4-Course-Platzi',
-    title: 'Bootstrap · Platzi',
-    category: 'Web',
-    year: 2022,
-    description:
-      'Proyecto de aprendizaje de interfaces web y diseño adaptable con Bootstrap.',
-    stack: ['HTML', 'CSS', 'Bootstrap'],
-    website: 'https://germanbartoli.github.io/Bootstrap4-Course-Platzi/',
-  },
-  {
-    slug: 'Library-CSharp-MySQL',
-    title: 'Library',
-    category: 'Software',
-    year: 2022,
-    description:
-      'Aplicación web de biblioteca construida con ASP.NET 6, Razor MVC y MySQL.',
-    stack: ['C#', 'ASP.NET', 'MySQL'],
-  },
-  {
-    slug: 'Academic-System-DevSpirit',
-    title: 'Academic System',
-    category: 'Software',
-    year: 2022,
-    description:
-      'Sistema académico web desarrollado con C#, ASP.NET MVC y MySQL.',
-    stack: ['C#', '.NET 6', 'MySQL'],
-  },
-  {
-    slug: 'Final-Project-TUP-UTN',
-    title: 'Proyecto final · UTN',
-    category: 'Software',
-    year: 2022,
-    description:
-      'Aplicación de escritorio realizada como proyecto final de la Tecnicatura Universitaria en Programación.',
-    stack: ['Java', 'SQL Server'],
-  },
-  {
-    slug: 'UTN-Academy',
-    title: 'UTN Academy',
-    category: 'Software',
-    year: 2022,
-    description:
-      'Aplicación web de academia desarrollada con Java y SQL Server.',
-    stack: ['Java', 'SQL Server'],
-  },
-  {
-    slug: 'Bitsion-Fictitious-SA',
-    repositorio: 'Fictitious-SA',
-    privateRepo: true,
-    title: 'Empresa Ficticia S.A.',
-    category: 'Software',
-    year: 2022,
-    description:
-      'Proyecto del portfolio original. Se conserva como parte de mi recorrido de desarrollo.',
-    stack: ['Proyecto de archivo'],
-  },
-  {
-    slug: 'Da-Vinci-Code-Manager',
-    privateRepo: true,
-    title: 'Da Vinci Code Manager',
-    category: 'Software',
-    year: 2022,
-    description:
-      'Proyecto de gestión de museo del portfolio original. Una pieza de mis primeros trabajos.',
-    stack: ['Proyecto de archivo'],
   },
 ];
