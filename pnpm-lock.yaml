@@ -182,9 +182,11 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  '@clack/core': 1.6.1
+  '@clack/prompts': 1.9.1
   magicast: 0.6.0
   satteri: 0.12.0
-  sax: 2.0.0
+  sax: 2.0.1
   vite: 8.4.6
   diff: 10.0.1
   es-module-lexer: 3.0.6
@@ -195,7 +197,7 @@ overrides:
   '@types/node@26.6.12>undici-types': 8.14.1
   '@astrojs/compiler-rs': 0.6.0
   '@napi-rs/wasm-runtime': 1.3.1
-  '@emnapi/wasi-threads': 2.3.0
+  '@emnapi/wasi-threads': 2.3.1
   '@tybys/wasm-util': 0.11.3
   workerd: 1.20261223.1
   wrangler@4.177.0>devtools-protocol: 0.0.1781925
@@ -205,7 +207,7 @@ overrides:
   '@jridgewell/trace-mapping': 0.3.31
   '@oxc-project/types': 0.164.0
   '@sindresorhus/is': 8.1.0
-  '@speed-highlight/core': 2.2.4
+  '@speed-highlight/core': 2.2.5
   '@types/ws': 8.18.2
   '@types/yargs': 17.0.35
   chalk: 6.0.1
@@ -467,12 +469,12 @@ packages:
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
     engines: {node: '>=18'}
 
-  '@clack/core@1.6.0':
-    resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
+  '@clack/core@1.6.1':
+    resolution: {integrity: sha512-/bJEvzXcgWuN0epIL1CEnGArWZFRa4wtLYKwI+yQzt/61sJUA6kpsF+Aj+bRIExVgmPBY5vC7ewMQGjMs+sKUg==}
     engines: {node: '>= 20.12.0'}
 
-  '@clack/prompts@1.9.0':
-    resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
+  '@clack/prompts@1.9.1':
+    resolution: {integrity: sha512-5eV7ldegYWfCsRp0N0Bb0UnK2N8hTZsxb9KfidjIGPHb1Q6boPAV2IIHtytHPltB3DFlmCJ/LtYT6iesjSiaGg==}
     engines: {node: '>= 20.12.0'}
 
   '@cloudflare/kv-asset-handler@0.5.1':
@@ -540,8 +542,8 @@ packages:
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
 
-  '@emnapi/wasi-threads@2.3.0':
-    resolution: {integrity: sha512-fROxOJj+d7zgWn3oX53EV7ivZoHXQh6JxmtKKp5WmbiymusFC9aZSEujS1LjHHgxxCwxLhGn2Mtb+KknBq1ICw==}
+  '@emnapi/wasi-threads@2.3.1':
+    resolution: {integrity: sha512-Id9go1noq7noT7ry051p7iHCyh7aEdLMevCIg5nHzPwdTeUzTczgohU0kvwhAoyNy2B6UPoS3ra2Xyx6wiJITw==}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -1050,8 +1052,8 @@ packages:
     resolution: {integrity: sha512-2SX/1jW6CIMAiebvVv5ZInoCEuWQmMyBoJXXGC6Vjakjp/fpxP5eHs7/V6WKuPEIbuK06+VpjH+vjLQhr98rDQ==}
     engines: {node: '>=22'}
 
-  '@speed-highlight/core@2.2.4':
-    resolution: {integrity: sha512-n552MWMAToikqwMamXYQPfkXUGkt2EMVM8r2wdcIwtmz367ZZ6fLVk0w+2WYn4fJVeuhaefsrnYNPGrUUym9IA==}
+  '@speed-highlight/core@2.2.5':
+    resolution: {integrity: sha512-zFzNZBskHDkiUcDqj7p2GwAxx3xR9GLZlkyLd3PcicbjW3LZpdMUTe3kNJzVykYziIc0iPn4cGqeA4NZuE02BQ==}
 
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
@@ -1787,8 +1789,8 @@ packages:
       '@bruits/satteri-wasm32-wasip1':
         optional: true
 
-  sax@2.0.0:
-    resolution: {integrity: sha512-/uNnF3CshqWeVUk22AKAqN8GSYZL0zUX8dO1IB3GaR+cBHQjCMf41GoQWXX0HIKvUK4AxLhcsY6EYxOVxSzIfg==}
+  sax@2.0.1:
+    resolution: {integrity: sha512-3EGFTcmUfMSr5kv7XkRjsSAGgSza416ZQltLa777RtdT3vQeOO9FIisJzqe/u9dE3/MgFUg9uG5j7T+rHnJrvA==}
     engines: {node: '>=22'}
 
   scheduler@0.28.0:
@@ -2288,15 +2290,15 @@ snapshots:
     dependencies:
       fontkitten: 1.0.3
 
-  '@clack/core@1.6.0':
+  '@clack/core@1.6.1':
     dependencies:
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
 
-  '@clack/prompts@1.9.0':
+  '@clack/prompts@1.9.1':
     dependencies:
-      '@clack/core': 1.6.0
+      '@clack/core': 1.6.1
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
@@ -2339,16 +2341,14 @@ snapshots:
 
   '@emnapi/core@1.11.3':
     dependencies:
-      '@emnapi/wasi-threads': 2.3.0
+      '@emnapi/wasi-threads': 2.3.1
       tslib: 2.9.1
 
   '@emnapi/runtime@1.11.3':
     dependencies:
       tslib: 2.9.1
 
-  '@emnapi/wasi-threads@2.3.0':
-    dependencies:
-      tslib: 2.9.1
+  '@emnapi/wasi-threads@2.3.1': {}
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -2677,7 +2677,7 @@ snapshots:
 
   '@sindresorhus/is@8.1.0': {}
 
-  '@speed-highlight/core@2.2.4': {}
+  '@speed-highlight/core@2.2.5': {}
 
   '@swc/helpers@0.5.24': {}
 
@@ -2819,7 +2819,7 @@ snapshots:
       '@astrojs/telemetry': 3.4.2
       '@astrojs/vite-plugin-astro': 0.1.8(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
       '@capsizecss/unpack': 4.0.1
-      '@clack/prompts': 1.9.0
+      '@clack/prompts': 1.9.1
       '@oslojs/encoding': 1.1.0
       am-i-vibing: 0.5.0
       aria-query: 5.3.2
@@ -3398,7 +3398,7 @@ snapshots:
       '@bruits/satteri-win32-arm64-msvc': 0.12.0
       '@bruits/satteri-win32-x64-msvc': 0.12.0
 
-  sax@2.0.0: {}
+  sax@2.0.1: {}
 
   scheduler@0.28.0: {}
 
@@ -3473,7 +3473,7 @@ snapshots:
       css-what: 8.1.0
       csso: 5.0.5
       picocolors: 1.1.1
-      sax: 2.0.0
+      sax: 2.0.1
 
   tiny-inflate@1.0.3: {}
 
@@ -3668,7 +3668,7 @@ snapshots:
     dependencies:
       '@poppinss/colors': 4.1.6
       '@poppinss/dumper': 0.7.0
-      '@speed-highlight/core': 2.2.4
+      '@speed-highlight/core': 2.2.5
       cookie-es: 3.1.1
       youch-core: 0.3.3
 
