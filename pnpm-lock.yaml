@@ -207,7 +207,7 @@ overrides:
   '@jridgewell/trace-mapping': 0.3.31
   '@oxc-project/types': 0.164.0
   '@sindresorhus/is': 8.1.0
-  '@speed-highlight/core': 2.2.5
+  '@speed-highlight/core': 2.2.6
   '@types/ws': 8.18.2
   '@types/yargs': 17.0.35
   chalk: 6.0.1
@@ -1052,8 +1052,8 @@ packages:
     resolution: {integrity: sha512-2SX/1jW6CIMAiebvVv5ZInoCEuWQmMyBoJXXGC6Vjakjp/fpxP5eHs7/V6WKuPEIbuK06+VpjH+vjLQhr98rDQ==}
     engines: {node: '>=22'}
 
-  '@speed-highlight/core@2.2.5':
-    resolution: {integrity: sha512-zFzNZBskHDkiUcDqj7p2GwAxx3xR9GLZlkyLd3PcicbjW3LZpdMUTe3kNJzVykYziIc0iPn4cGqeA4NZuE02BQ==}
+  '@speed-highlight/core@2.2.6':
+    resolution: {integrity: sha512-T1OwWCInZzawP+WKYLXsCA6zrEPSVzfT2M64sRO6ev5D+gcL0JyhTVeJBaPm0Ck9DbHFhFo8de4UCgqHrNNvDQ==}
 
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
@@ -2677,7 +2677,7 @@ snapshots:
 
   '@sindresorhus/is@8.1.0': {}
 
-  '@speed-highlight/core@2.2.5': {}
+  '@speed-highlight/core@2.2.6': {}
 
   '@swc/helpers@0.5.24': {}
 
@@ -3668,7 +3668,7 @@ snapshots:
     dependencies:
       '@poppinss/colors': 4.1.6
       '@poppinss/dumper': 0.7.0
-      '@speed-highlight/core': 2.2.5
+      '@speed-highlight/core': 2.2.6
       cookie-es: 3.1.1
       youch-core: 0.3.3
 

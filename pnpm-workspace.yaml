@@ -103,7 +103,7 @@ minimumReleaseAgeExclude:
   - "@tybys/wasm-util@0.11.3"
   - magicast@0.6.0
   - diff@10.0.1
-  - "@speed-highlight/core@2.2.5"
+  - "@speed-highlight/core@2.2.6"
   - "@emnapi/wasi-threads@2.3.1"
   - "@clack/core@1.6.1"
   - "@clack/prompts@1.9.1"
@@ -133,7 +133,7 @@ overrides:
   "@jridgewell/trace-mapping": "0.3.31"
   "@oxc-project/types": "0.164.0"
   "@sindresorhus/is": "8.1.0"
-  "@speed-highlight/core": "2.2.5"
+  "@speed-highlight/core": "2.2.6"
   "@types/ws": "8.18.2"
   "@types/yargs": "17.0.35"
   "chalk": "6.0.1"
