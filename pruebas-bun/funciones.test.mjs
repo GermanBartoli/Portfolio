@@ -168,6 +168,28 @@ test('Los calendarios muestran valores diarios y semanales, se recorren con flec
   assert.match(grid.querySelectorAll('.heatmap-day')[1].title, /acumulado/);
   await esperar(reloj);
   await esperar(waka.querySelector('[data-waka-retry]').acciones.click);
-  doc.acciones['astro:before-swap']({ newDocument: { querySelector: () => null } });
   assert.equal(veces, 4);
+  globalThis.fetch = async () => new Response(null, { status: 503 });
+  await esperar(reloj);
+  assert.match(waka.querySelector('[data-waka-status]').textContent, /últimos datos/);
+  assert.equal(waka.querySelector('[data-waka-retry]').hidden, false);
+  waka.querySelector('[data-waka-content]').hidden = true;
+  await esperar(reloj);
+  assert.match(waka.querySelector('[data-waka-status]').textContent, /reintentar/);
+  doc.acciones['astro:before-swap']({ newDocument: { querySelector: () => null } });
+  assert.equal(waka.querySelector('[data-waka-total]').textContent, '1 h 1 min');
+});
+
+import worker from '../public/_worker.js';
+test('El Worker delega las rutas públicas ordinarias al servidor de archivos', async () => {
+  const pedido = new Request('https://ejemplo.invalid/estilos.css');
+  const r = await worker.fetch(pedido, {
+    ASSETS: {
+      fetch: async (req) => {
+        assert.equal(req.url, pedido.url);
+        return new Response('estilos');
+      },
+    },
+  });
+  assert.equal(await r.text(), 'estilos');
 });
